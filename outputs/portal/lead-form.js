@@ -122,9 +122,9 @@ if(viewport&&matchMedia('(max-width: 760px), (pointer: coarse)').matches){
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
-
 // END GENERATED SHARED QUICK ACTIONS
 
+// BEGIN GENERATED BORAWARE PROTECTION
 /* boraware-restore-k390: shared protection for bunyang-alimi sites. */
 (function () {
   if (!/(^|\.)bunyang-alimi\.com$/i.test(location.hostname)) return;
@@ -138,3 +138,4 @@ if(viewport&&matchMedia('(max-width: 760px), (pointer: coarse)').matches){
   script.src = 'https://script.boraware.kr/protect_script_v2.js';
   document.head.appendChild(script);
 })();
+// END GENERATED BORAWARE PROTECTION

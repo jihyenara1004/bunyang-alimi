@@ -1,5 +1,13 @@
 # 작업 기준과 저장 위치
 
+## 보라웨어 코드 보존 — 2026-12-03
+
+- 분양알리미 공통 보라웨어 원본은 `outputs/portal/boraware-protection.js`다. `k390`을 다른 사이트 ID로 변경하지 않는다.
+- `node scripts/build-quick-actions.mjs`는 메뉴와 보라웨어를 공통 `lead-form.js`에 함께 생성하며, 생성 구간 밖의 코드를 보존해야 한다.
+- 공용 JS 수정·배포 전 `node scripts/test-shared-build.mjs`와 `node scripts/check-boraware.mjs`를 통과시킨다. 코드 누락·중복·빌드 불일치 시 배포를 중단한다.
+- 이번 복구는 `python3 scripts/deploy-boraware.py`로 운영본을 읽고, `--apply`로 운영 공용 JS에 코드만 덧붙인다. 전체 사이트나 저장소의 오래된 공용 JS로 운영본을 덮어쓰지 않는다.
+- GitHub 검사 통과만으로 운영 배포 완료라고 보고하지 않는다. S3·공개 파일 및 보라웨어의 새 접속 수집까지 확인한다. 서초 PH1603 독립사이트의 k419 설정은 별개이며 변경하지 않는다.
+
 사용자 확인: 2026-11-22
 
 - 최신 소스는 GitHub `jihyenara1004/bunyang-alimi`의 최신 브랜치/커밋과 Google Drive `분양알리미_최신` 폴더에서 확인한다.
