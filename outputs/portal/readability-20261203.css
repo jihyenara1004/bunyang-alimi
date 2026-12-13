@@ -1,0 +1,26 @@
+/* PC readability: presentation only; mobile, forms and legal copy keep their layout. */
+@media (min-width: 768px) {
+  body .property-section > h2 { font-size: 34px !important; font-weight: 800; line-height: 1.4; }
+  body .property-section .detail-intro,
+  body .property-section .gd-rich-lead,
+  body .property-section.seo-summary > p:not(.eyebrow):not(.seo-contact) {
+    font-size: 20px !important; font-weight: 500; line-height: 1.85; overflow-wrap: anywhere;
+  }
+  body .property-section .detail-overview > div { padding: 23px 18px; min-height: 86px; align-items: center; }
+  body .property-section .detail-overview dt { font-size: 18px !important; font-weight: 650; line-height: 1.65; }
+  body .property-section .detail-overview dd { font-size: 22px !important; font-weight: 750; line-height: 1.65; overflow-wrap: anywhere; min-width: 0; }
+  body .detail-highlights h3,
+  body .gd-premium-points h3,
+  body .property-section .ins-subtitle { font-size: 26px !important; font-weight: 800; line-height: 1.5; }
+  body .detail-highlights p,
+  body .gd-premium-points p { font-size: 19px !important; font-weight: 500; line-height: 1.8; }
+  body .property-address > span { font-size: 18px !important; font-weight: 650; }
+  body .property-address > b { font-size: 21px !important; font-weight: 750; line-height: 1.7; }
+  body .portal-hero .hero-description,
+  body .portal-hero .hero-subtitle,
+  body .section > .muted,
+  body .section-heading p,
+  body .section-head p { font-size: 19px !important; line-height: 1.8; }
+  body .property-card .property-description,
+  body .property-card .card-description { font-size: 18px !important; line-height: 1.7; }
+}

@@ -165,7 +165,6 @@ window.PORTAL_PROPERTIES=[
     "supplyImage": "assets/gd-supply-price.jpg",
     "promotion": "청약 시작",
     "promotionLabel": "청약 시작",
-    "pinned": 3,
     "keywords": [
       "지디메트로",
       "지디메트로타워",
@@ -284,7 +283,7 @@ window.PORTAL_PROPERTIES=[
         "height": 594
       }
     ],
-    "pinned": 1,
+    "pinned": 3,
     "keywords": [
       "별내자이",
       "별내자이 더스타",
@@ -302,6 +301,7 @@ window.PORTAL_PROPERTIES=[
     "checked": "2026.10.28",
     "status": "현장 안내",
     "id": "insignia",
+    "pinned": 1,
     "name": "사평대로12",
     "buildingLabel": "인시그니아 반포",
     "buildingName": "인시그니아반포",
@@ -912,6 +912,7 @@ window.PORTAL_PROPERTIES=[
     "checked": "2026.10.28",
     "status": "현장 안내",
     "id": "ph1603",
+    "pinned": 2,
     "name": "서초 PH1603",
     "region": "서울",
     "area": "서울 · 서초구 서초동",
@@ -1158,6 +1159,28 @@ window.PORTAL_PROPERTIES=[
         "height": 884
       }
     ],
+    "interiorPlan": {
+      "label": "59A 기본옵션",
+      "src": "assets/ph1603-interior-plan-59a.webp",
+      "width": 1289,
+      "height": 888
+    },
+    "interiorPhotos": [
+{"src": "assets/ph1603-interior-01.jpg", "caption": "주방과 거실", "width": 1600, "height": 1200},
+      {"src": "assets/ph1603-interior-02.jpg", "caption": "거실", "width": 1600, "height": 1200},
+      {"src": "assets/ph1603-interior-03.jpg", "caption": "거실 수납장", "width": 1600, "height": 1200},
+      {"src": "assets/ph1603-interior-04.jpg", "caption": "안방", "width": 1600, "height": 1200},
+      {"src": "assets/ph1603-interior-05.jpg", "caption": "욕실", "width": 1600, "height": 1200},
+      {"src": "assets/ph1603-interior-14.jpg", "caption": "욕실과 드레스룸", "width": 1600, "height": 1200},
+      {"src": "assets/ph1603-interior-06.jpg", "caption": "서재", "width": 1600, "height": 1200},
+      {"src": "assets/ph1603-interior-07.jpg", "caption": "거실 전경", "width": 1600, "height": 1200},
+      {"src": "assets/ph1603-interior-08.jpg", "caption": "거실 소파", "width": 1600, "height": 1200},
+      {"src": "assets/ph1603-interior-09.jpg", "caption": "서재 데스크", "width": 1600, "height": 1200},
+      {"src": "assets/ph1603-interior-10.jpg", "caption": "다이닝", "width": 1600, "height": 1200},
+      {"src": "assets/ph1603-interior-11.jpg", "caption": "주방 상판", "width": 1600, "height": 1200},
+      {"src": "assets/ph1603-interior-12.jpg", "caption": "거실 장식장", "width": 1600, "height": 1200},
+      {"src": "assets/ph1603-interior-13.jpg", "caption": "가구 없는 거실", "width": 1200, "height": 1600}
+    ],
     "promotion": "프로모션 진행중",
     "promotionSource": "사용자 제공",
     "seo": {
@@ -1311,7 +1334,7 @@ window.PORTAL_PROPERTIES=[
     "sort": 6,
     "promotion": "특별혜택",
     "promotionLabel": "특별혜택",
-    "pinned": 2,
+    "pinned": 4,
     "keywords": [
       "디케이밸리뷰",
       "DK밸리뷰",
@@ -3571,7 +3594,6 @@ window.PORTAL_PROPERTIES=[
       "types": null,
       "typesHead": null
     },
-    "pinned": 4,
     "keywords": [
       "송파더그리드",
       "힐스테이트 송파 더 그리드",
