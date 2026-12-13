@@ -40,4 +40,31 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', followHash);
   else followHash();
 })();
-</script></body></html>
+</script>
+<style id="gd-header-contact-layout">
+body .property-detail.gd-detail .gd-header{gap:20px}
+body .property-detail.gd-detail .gd-header .gd-header-contact{display:flex;align-items:center;gap:14px;flex:none;white-space:nowrap}
+body .property-detail.gd-detail .gd-header .gd-header-register{display:inline-flex;align-items:center;justify-content:center;min-height:40px;box-sizing:border-box;padding:10px 15px;border:0;border-radius:8px;background:#2050ad;color:#fff;font:700 14px/1.4 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+body .property-detail.gd-detail .gd-header .gd-header-register:hover{background:#17418f}
+body .property-detail.gd-detail .gd-header .gd-header-register:focus-visible{outline:3px solid #b4955c;outline-offset:3px}
+body .property-detail.gd-detail.detail-ready .gd-header nav.project-menu a:last-child{background:transparent!important;color:#152640!important;border-radius:0;padding:9px 0}
+@media(min-width:1101px){body .property-detail.gd-detail .gd-header nav{width:auto!important;flex:1;min-width:0}}
+@media(max-width:1100px){body .property-detail.gd-detail .gd-header{flex-wrap:wrap}body .property-detail.gd-detail .gd-header nav{order:3;width:100%!important}}
+@media(max-width:600px){body .property-detail.gd-detail .gd-header{padding:12px 4% 6px;gap:10px}body .property-detail.gd-detail .gd-header .gd-wordmark{font-size:20px;max-width:none}body .property-detail.gd-detail .gd-header .gd-header-contact{margin-left:auto;gap:9px}body .property-detail.gd-detail .gd-header .gd-header-contact .gd-phone{font-size:18px}body .property-detail.gd-detail .gd-header .gd-header-register{font-size:12px;padding:8px 11px;min-height:36px}}
+</style>
+<script id="gd-header-contact-layout-script">
+(function(){
+ function arrangeContact(){
+  var header=document.querySelector('.gd-detail .gd-header');
+  if(!header)return;
+  var phone=header.querySelector('.gd-phone'), menu=header.querySelector('nav');
+  var register=menu&&Array.from(menu.querySelectorAll('a,button')).find(function(node){return /관심고객/.test(node.textContent);});
+  if(!phone||!register)return;
+  var contact=document.createElement('div');contact.className='gd-header-contact';
+  phone.before(contact);contact.append(phone,register);
+  register.classList.add('gd-header-register');register.textContent='관심고객 등록';
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrangeContact,{once:true});else arrangeContact();
+})();
+</script>
+</body></html>
