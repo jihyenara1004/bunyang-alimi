@@ -2261,7 +2261,7 @@
    site.append(fig)
   }
  }
- ensure('types',6,'RESIDENCE','세대안내',site);
+ ensure('types',6,project.id==='ninebanpo'?'FLOOR PLAN':'RESIDENCE',project.id==='ninebanpo'?'층별안내':'세대안내',site);
  if(!types.querySelector('[data-field="sizes"]'))info(types,[['타입별 평면',facts['타입']]]);
  if(sections.interior)sections.gallery=sections.interior;
  const gallery=ensure('gallery',7,'PHOTO GALLERY','사진으로 보는 현장',types);
