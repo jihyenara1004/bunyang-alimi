@@ -1,0 +1,42 @@
+[
+  {
+    "path": "index.html",
+    "bytes": 37620,
+    "sha256": "237e448613c73a8efb28e94292a6b13d32fcf647fdc1f89483e1cb47138cd947"
+  },
+  {
+    "path": "outputs/portal/index.html",
+    "bytes": 36591,
+    "sha256": "902b029669b75c70f5124fc31b03ed5fec215c367a88759123dc42f4d820205e"
+  },
+  {
+    "path": "outputs/portal/app.js",
+    "bytes": 35265,
+    "sha256": "d53518b63aa17a60c5128e1862139e335949aea9ce9a374ca08b111719bffffa"
+  },
+  {
+    "path": "news/index.html",
+    "bytes": 63554,
+    "sha256": "3ffb71ab4ca480b52d6d778e970a35ea24945920bb3ed0da83fb790b3de082b8"
+  },
+  {
+    "path": "guide/index.html",
+    "bytes": 150109,
+    "sha256": "bc69ab71155d026ca38042db85634771bad711c4bcfacb6106bb22e842b30e91"
+  },
+  {
+    "path": "cheongyak/index.html",
+    "bytes": 13599,
+    "sha256": "878348d20973e78f606a0899d433b1683ea732a3b9b09ae3be5c906721d98eba"
+  },
+  {
+    "path": "scripts/editorial-template.html",
+    "bytes": 13610,
+    "sha256": "e6cf5acc886929f3f5335ee344d258811833f8e056f0b7dcadbdd8071fc8753e"
+  },
+  {
+    "path": "scripts/sync-content.py",
+    "bytes": 12741,
+    "sha256": "b5e52df358375d825820d3130b01df99342793fe6550844c90d564ffee679a84"
+  }
+]
