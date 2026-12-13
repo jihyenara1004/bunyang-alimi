@@ -13,6 +13,12 @@ if(totalLink){
   const number=document.createElement('b');
   number.textContent=all.filter(x=>!key||(key==='상가'?x.category===key:x.region===key)).length;
   button.append(number);areas.append(button);
+  const filter=button.cloneNode(true);
+  delete filter.dataset.mapRegion;
+  filter.dataset.featuredRegion=key;
+  filter.type='button';
+  filter.setAttribute('aria-controls','featured-cards');
+  document.querySelector('#featured .featured-region-tabs')?.append(filter);
  }
  const refreshMap=()=>requestAnimationFrame(()=>{
   if(liveMap) window.naver.maps.Event.trigger(liveMap,'resize');
@@ -58,12 +64,20 @@ function renderFeatured(){
  const list=properties.filter(p=>(featuredRegion==='상가'?isRetail(p):((!featuredRegion||p.region===featuredRegion)))&&(!tokens.length||tokens.every(t=>hay(p).includes(t)))).sort((a,b)=>(a.sort??99)-(b.sort??99));
  $('#featured-cards').innerHTML=list.length?list.map(card).join(''):'<p role="status">일치하는 단지가 없습니다.</p>';
  document.querySelectorAll('[data-featured-region]').forEach(b=>{const on=b.dataset.featuredRegion===featuredRegion;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)})}
-renderFeatured();document.addEventListener('click',e=>{const b=e.target.closest('[data-featured-region]');if(!b)return;featuredRegion=featuredRegion===b.dataset.featuredRegion?'':b.dataset.featuredRegion;renderFeatured()});
-/* 이번 주 추천현장: 매주 월요일(한국시간) 4곳씩 자동 교체. p.pinned=true인 현장은 항상 먼저 고정 노출 */
-(function(){const box=$('#pick-cards');if(!box)return;const N=4,pinned=properties.filter(p=>p.pinned).sort((a,b)=>(+a.pinned||99)-(+b.pinned||99)).slice(0,N),pool=properties.filter(p=>!p.pinned&&!isRetail(p)).sort((a,b)=>(a.sort??99)-(b.sort??99)),need=N-pinned.length;
-const week=Math.floor((Date.now()+9*36e5-Date.UTC(2026,0,5))/(7*864e5));const picks=[...pinned];
-if(pool.length&&need>0){const start=((week*need)%pool.length+pool.length)%pool.length;for(let i=0;i<Math.min(need,pool.length);i++)picks.push(pool[(start+i)%pool.length])}
-box.innerHTML=picks.map(card).join('')})();
+renderFeatured();document.addEventListener('click',e=>{const b=e.target.closest('[data-featured-region]');if(!b)return;if(!b.dataset.featuredRegion&&featuredSearch)featuredSearch.value='';featuredRegion=featuredRegion===b.dataset.featuredRegion?'':b.dataset.featuredRegion;renderFeatured()});
+/* 매주 월요일 한국시간 기준으로 아파트 두 곳을 순환하고 기존 고정 현장도 유지한다. */
+(function(){
+ const box=$('#pick-cards');if(!box)return;
+ const apartments=properties.filter(p=>p.type==='아파트'&&!isRetail(p));
+ const week=Math.floor((Date.now()+9*36e5-Date.UTC(2026,0,5))/(7*864e5));
+ const picks=[];
+ for(let i=0;i<Math.min(2,apartments.length);i++){
+  const n=apartments.length;
+  picks.push(apartments[((week*2+i)%n+n)%n]);
+ }
+ const pinned=properties.filter(p=>p.pinned&&!picks.includes(p)).sort((a,b)=>Number(a.pinned)-Number(b.pinned));
+ box.innerHTML=picks.concat(pinned).map(card).join('');
+})();
 $('#property').innerHTML='<option value="">관심 현장을 선택해 주세요</option>'+properties.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
 let mapRegion='',mapQuery='',mapSort='recommended',selected=null,hoverTimer=null,liveMap=null,liveMarkers=[];
 function filtered(){let out=properties.filter(p=>(mapRegion==='상가'?isRetail(p):((!mapRegion||p.region===mapRegion)))&&(!mapQuery||[p.name+" "+(p.buildingLabel||""),p.region,p.area,p.type,p.tag,p.address,p.buildingName,p.builder,p.intro,p.location,p.keywords].flat().join(' ').replace(/[\s·\/\-_.(),]+/g,'').toLowerCase().includes(mapQuery.replace(/[\s·\/\-_.(),]+/g,'').toLowerCase())));return out.sort((a,b)=>mapSort==='name'?a.name.localeCompare(b.name,'ko'):mapSort==='region'?a.region.localeCompare(b.region,'ko')||a.sort-b.sort:a.sort-b.sort)}
@@ -152,7 +166,7 @@ if(window.PORTAL_MAP_CONFIG?.clientId){window.initBunyangMap=()=>{const alreadyI
 (()=>{const key='bunyang-preview-refresh-scroll';try{const saved=sessionStorage.getItem(key);if(saved!==null){sessionStorage.removeItem(key);window.addEventListener('load',()=>requestAnimationFrame(()=>window.scrollTo(0,Number(saved)||0)),{once:true})}}catch{ }function hasInquiry(){return [...document.querySelectorAll('#registration input:not([type=checkbox]),#registration textarea')].some(i=>i.value.trim())||!!document.querySelector('#registration input[type=checkbox]:checked')||!!document.querySelector('#registration select')?.value}setInterval(()=>{if(document.visibilityState!=='visible'||hasInquiry()||document.querySelector('dialog[open]')||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||''))return;try{sessionStorage.setItem(key,String(window.scrollY))}catch{ }window.location.reload()},15*60*1000)})();
 
 
-(()=>{const params=new URLSearchParams(location.search);const id=params.get('property');if(id&&properties.some(p=>p.id===id)){if(location.hash==='#register')register(id);else openDetail(id)}else if(location.hash==='#register')register('')})();
+(()=>{const params=new URLSearchParams(location.search);const id=params.get('property');if(id&&properties.some(p=>p.id===id)){if(location.hash==='#register')$('#property').value=id;else openDetail(id)}})();
 
 document.addEventListener('click',e=>{const d=e.target.closest('dialog.property-page-dialog');if(!d)return;const b=e.target.closest('[data-detail-size]');
  /* 최소화(아래로 내리기) 상태: 막대를 누르면 원래 창으로 복원. 닫기(×)는 그대로 닫힘 */

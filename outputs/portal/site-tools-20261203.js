@@ -157,3 +157,5 @@
 })();
 
 
+
+;document.querySelectorAll('.detail-popup-layer[data-popup-layer]').forEach(layer=>layer.remove());

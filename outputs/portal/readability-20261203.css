@@ -24,3 +24,6 @@
   body .property-card .property-description,
   body .property-card .card-description { font-size: 18px !important; line-height: 1.7; }
 }
+
+/* 현장 홍보 팝업 표시 중지 */
+html body .detail-popup-layer[data-popup-layer]{display:none!important}
