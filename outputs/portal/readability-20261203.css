@@ -27,3 +27,8 @@
 
 /* 현장 홍보 팝업 표시 중지 */
 html body .detail-popup-layer[data-popup-layer]{display:none!important}
+
+/* Detail pages start with the four key facts and project overview. */
+.property-detail section.seo-summary{display:none!important}
+body .property-detail.detail-ready .project-summary{max-width:1120px;margin-inline:auto;width:100%;box-sizing:border-box;background:#fff;align-items:center}
+body .property-detail.detail-ready .project-summary>div{min-width:0;overflow-wrap:anywhere}

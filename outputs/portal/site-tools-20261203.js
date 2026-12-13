@@ -132,6 +132,14 @@
   if(menu){menu.textContent=key==='interest'?'관심고객':labels[key][1];nav.append(menu)}
  }
  function finishDetail(project,section,el){
+ root.querySelectorAll('.seo-summary').forEach(block=>block.remove());
+ for(const lead of root.querySelectorAll('.gd-rich-lead')){
+  for(const node of [...lead.childNodes]){
+   if(node.nodeType===3&&/한\s*눈에/.test(node.data)){
+    node.data=node.data.replace(/한\s*눈에 보는\s*/g,'').replace(/\s*한\s*눈에/g,'');
+   }
+  }
+ }
  const facts=Object.fromEntries([...section.querySelectorAll('.ov-facts>div')].map(r=>[r.firstChild.textContent,r.lastChild.textContent]));
  const heading=(node,n,en,ko)=>{
   let tag=node.querySelector(':scope>.edition-tag'),title=node.querySelector(':scope>h2');
@@ -232,13 +240,23 @@
   }
   if(bar.childElementCount===3)gallery.querySelector('h2').after(bar)
  }
+ function compactArea(sizes){
+  const text=sizes.join(' · ').replace(/^전용\s*/,'');
+  if(text.length<=22)return text;
+  if(!text.includes('평')&&!/아파트.*오피스텔/.test(text)){
+   const numbers=Array.from(text.matchAll(/(\d+(?:\.\d+)?)(?=㎡|~|[A-Z]+[·~㎡]|[A-Z]*\s*(?:·|$))/g),m=>Number(m[1]));
+   if(numbers.length>=2&&text.includes('㎡'))return [...new Set([Math.min(...numbers),Math.max(...numbers)])].join('~')+'㎡';
+  }
+  return '타입별 안내';
+ }
  const summary=el('div','project-summary');
  const money=/^계약금/.test(price)?'계약금':/^입소보증금/.test(price)?'입소보증금':/^원분양가/.test(price)?'원분양가':'분양가';
- for(const [key,value] of [[money,price?.replace(/^(원?분양가|입소보증금|계약금)[: ]*/,'')||'상담 문의'],[project.type,project.count||facts['규모']],['전용면적',project.sizes.join(' · ')],['입주',facts['입주']||'일정 문의']]){
+ for(const [key,value] of [[money,price?.replace(/^(원?분양가|입소보증금|계약금)[: ]*/,'')||'상담 문의'],['공급 규모',project.count||facts['규모']],[project.sizes.join('').includes('㎡')?'전용면적':'공급 타입',compactArea(project.sizes)],['입주',facts['입주']||(project.id==='ph1603'?'준공 완료':'일정 문의')]]){
   const item=el('div');item.append(el('small','',key),el('strong','',value));summary.append(item)
  }
- if(!root.querySelector('.gd-stats'))section.before(summary);
- else root.querySelector('.gd-stats').classList.add('existing-summary');
+ const stats=root.querySelector('.gd-stats');
+ if(stats)stats.replaceWith(summary);
+ else section.before(summary);
  
 root.classList.add('detail-ready')
 }
