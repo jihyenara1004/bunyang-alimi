@@ -24,7 +24,6 @@ export function renderPages(source){
  dedicated=dedicated.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':origin+'/#website',name:'GD메트로타워',alternateName:['GD메트로타워','GD METRO TOWER'],url:origin+'/'},{'@type':'WebPage','@id':origin+'/#webpage',url:origin+'/',name:'GD메트로타워 분양 상담',isPartOf:{'@id':origin+'/#website'}}]})}</script>`);
  dedicated=dedicated.replace(/\b(src|href)="\/(?!\/)([^"]*)"/g,(all,attr,value)=>value==='favicon.svg'?all:`${attr}="https://bunyang-alimi.com/${value}"`)
   .replace('<a href="https://bunyang-alimi.com/">분양알리미</a>','<a href="/">GD메트로타워</a>')
-  .replace(/(<a class="gd-footer-brand" href=")https:\/\/bunyang-alimi.com\/("[^>]*>[\s\S]*?<\/svg>)분양알리미<\/a>/,'$1/$2GD메트로타워</a>')
   .replace("if(b)location.href='/?property='+encodeURIComponent(b.dataset.register)+'#register'","if(b)document.getElementById('gd-inline-interest')?.scrollIntoView({behavior:'smooth'})")
   .replaceAll('지디메트로타워','GD메트로타워');
  if(JSON.stringify(beforeForm)!==JSON.stringify(dedicated.match(/<form\b[\s\S]*?<\/form>/g)))throw Error('Lead form changed');
