@@ -20,7 +20,7 @@ if(totalLink){
   filter.dataset.featuredRegion=key;
   filter.type='button';
   filter.setAttribute('aria-controls','featured-cards');
-  document.querySelector('#featured .featured-region-tabs')?.append(filter);
+  if(key!=='상가')document.querySelector('#featured .featured-region-tabs')?.append(filter);
  }
  const refreshMap=()=>requestAnimationFrame(()=>{
   if(liveMap) window.naver.maps.Event.trigger(liveMap,'resize');
@@ -58,8 +58,8 @@ const card=p=>`<article class="compact-property">${thumb(p)}${summary(p)}</artic
 let propertyKind='';
 const projectKinds=['아파트','오피스텔','재개발','사무실·상가'];
 const renewal=new Set(['sangok','gmshops','firstworld']);
-function matchesKind(p){
- switch(propertyKind){
+function matchesKind(p,kind=propertyKind){
+ switch(kind){
  case '아파트':return /아파트|주상복합/.test(p.type);
  case '오피스텔':return /오피스텔/.test(p.type)||p.id==='hanam';
  case '재개발':return renewal.has(p.id);
@@ -68,51 +68,69 @@ function matchesKind(p){
  }
 }
 const quick=document.querySelector('.quick');
-quick.replaceChildren();quick.setAttribute('aria-label','분양현장 유형');quick.setAttribute('role','group');
-for(const kind of projectKinds){
- const b=document.createElement('button');b.type='button';b.textContent=kind;b.dataset.kind=kind;b.setAttribute('aria-controls','featured-cards');
- b.onclick=()=>{
-  propertyKind=kind;featuredRegion='';if(featuredSearch)featuredSearch.value='';renderFeatured();
-  const section=$('#featured');section.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-  section.querySelector('h2').focus({preventScroll:true});
- };
+quick.replaceChildren();quick.className='featured-type-tabs';quick.setAttribute('aria-label','분양정보 유형 선택');quick.setAttribute('role','group');
+const regionTabs=document.querySelector('#featured .featured-region-tabs');
+const filterPanel=document.createElement('div');filterPanel.className='featured-filter-panel';regionTabs.before(filterPanel);
+const typeRow=document.createElement('div');typeRow.className='featured-filter-row';
+const typeLabel=document.createElement('span');typeLabel.className='filter-label';typeLabel.textContent='유형';typeRow.append(typeLabel,quick);
+const regionRow=document.createElement('div');regionRow.className='featured-filter-row';
+const regionLabel=document.createElement('span');regionLabel.className='filter-label';regionLabel.textContent='지역';regionRow.append(regionLabel,regionTabs);
+filterPanel.append(typeRow,regionRow);
+for(const kind of ['',...projectKinds]){
+ const b=document.createElement('button');b.type='button';b.append(document.createTextNode(kind||'전체'),document.createElement('b'));b.dataset.kind=kind;b.setAttribute('aria-controls','featured-cards');
+ b.onclick=()=>{propertyKind=propertyKind===kind?'':kind;renderFeatured()};
  quick.append(b)
 }
 const heading=$('#featured h2');heading.tabIndex=-1;
+heading.setAttribute('aria-live','polite');heading.setAttribute('aria-atomic','true');
 const resetKind=document.createElement('button');resetKind.type='button';resetKind.className='kind-clear';heading.after(resetKind);
 resetKind.onclick=()=>{featuredRegion='';propertyKind='';if(featuredSearch)featuredSearch.value='';renderFeatured();heading.focus({preventScroll:true})};
 const kindStyle=document.createElement('style');
 kindStyle.textContent=`
-body .portal-hero .quick{display:flex!important;flex-wrap:wrap!important;gap:9px!important;max-width:100%!important}
-body .portal-hero .quick button[data-kind]{display:inline-flex!important;justify-content:center;align-items:center;white-space:nowrap;min-width:0!important;width:auto!important;padding:0 21px!important;background:white!important;color:#102746!important;border:0!important;border-radius:32px!important}
-body .portal-hero .quick button[data-kind]:is(:hover,:focus-visible,.active){background:#86263d!important;color:white!important}
 #featured{scroll-margin-top:98px}
 #featured .kind-clear{border:1px solid #b6c8e6;padding:7px 15px;border-radius:22px;color:#164498;background:white;font-size:14px;font-weight:700;margin-top:8px;cursor:pointer}
 #featured .kind-clear[hidden]{display:none!important}
-@media(max-width:650px){body .portal-hero .quick{gap:4px!important;flex-wrap:nowrap!important}body .portal-hero .quick button[data-kind]{font-size:clamp(11px,3.4vw,15px)!important;padding:0 2.3vw!important;height:38px!important;letter-spacing:-.05em!important}}
+body #featured .featured-filter-panel{background:linear-gradient(115deg,#132f66,#214fa8);border-radius:15px;padding:18px;margin-top:16px;width:100%;box-sizing:border-box}
+body #featured .featured-filter-row{display:flex;align-items:flex-start;gap:16px}
+body #featured .featured-filter-row+.featured-filter-row{margin-top:14px;padding-top:14px;border-top:1px solid #ffffff38}
+body #featured .filter-label{flex:0 0 32px;color:#fff;font-size:14px;font-weight:700;padding-top:10px}
+body #featured .featured-filter-panel .featured-region-tabs,body #featured .featured-type-tabs{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0;width:auto;padding:0;margin:0;border:0;background:none;border-radius:0}
+body #featured .featured-filter-panel button{min-width:0;white-space:nowrap;min-height:41px;padding:8px 13px;border:1px solid #ffffff96;background:transparent;color:#fff;border-radius:30px;font-size:15px;font-weight:700;line-height:1.4;cursor:pointer}
+body #featured .featured-filter-panel button b{color:#ffde54;margin-left:5px}
+body #featured .featured-filter-panel button:hover{background:#ffffff22}
+body #featured .featured-filter-panel button[aria-pressed=true]{background:white;color:#153770}
+body #featured .featured-filter-panel button[aria-pressed=true] b{color:#1c55bd}
+body #featured .featured-filter-panel button:focus-visible{outline:2px solid #ffde54;outline-offset:3px}
+@media(max-width:650px){body #featured .featured-filter-panel{padding:14px 12px}body #featured .featured-filter-row{gap:8px}body #featured .filter-label{flex-basis:28px;font-size:12px}body #featured .featured-filter-panel button{font-size:13px;padding:7px 10px;min-height:37px}body #featured .featured-type-tabs,body #featured .featured-filter-panel .featured-region-tabs{gap:7px}}
 `;document.head.append(kindStyle);
-function showKind(list){
- heading.textContent=(propertyKind||'전체')+' 분양현장 '+list.length+'곳';
- resetKind.hidden=!propertyKind;resetKind.textContent='유형 해제 ×';
- quick.querySelectorAll('button').forEach(b=>{const on=b.dataset.kind===propertyKind;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
+function showKind(list,tokens){
+ heading.textContent=(featuredRegion?featuredRegion+' ':'')+(propertyKind||'전체')+' 분양현장 '+list.length+'곳';
+ resetKind.hidden=!propertyKind&&!featuredRegion&&!tokens.length;resetKind.textContent='전체 조건 초기화 ×';
+ quick.querySelectorAll('button').forEach(b=>{
+  const on=b.dataset.kind===propertyKind;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));
+  b.querySelector('b').textContent=properties.filter(p=>matchesKind(p,b.dataset.kind)&&matchesFeaturedRegion(p)&&matchesFeaturedQuery(p,tokens)).length;
+ });
  for(const b of document.querySelectorAll('[data-featured-region]')){
-  const k=b.dataset.featuredRegion;
-  b.querySelector('b').textContent=properties.filter(p=>matchesKind(p)&&(!k||(k==='상가'?isRetail(p):p.region===k))).length;
+  b.querySelector('b').textContent=properties.filter(p=>matchesKind(p)&&matchesFeaturedRegion(p,b.dataset.featuredRegion)&&matchesFeaturedQuery(p,tokens)).length;
  }
 }
 let featuredRegion='';
 const featuredSearch=$('#featured-search');
 const normalizeFeaturedName=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 featuredSearch?.addEventListener('input',()=>renderFeatured());
+function matchesFeaturedRegion(p,region=featuredRegion){return !region||p.region===region}
+function matchesFeaturedQuery(p,tokens){
+ const hay=normalizeFeaturedName([p.name,p.buildingLabel,p.buildingName,p.region,p.area,p.type,p.tag,p.address,p.builder,p.intro,p.location,p.keywords].flat().join(' '));
+ return tokens.every(t=>hay.includes(t));
+}
 function renderFeatured(){
- const query=normalizeFeaturedName(featuredSearch?.value);
  const tokens=String(featuredSearch?.value??'').split(/\s+/).map(normalizeFeaturedName).filter(Boolean);
- const hay=p=>normalizeFeaturedName([p.name,p.buildingLabel,p.buildingName,p.region,p.area,p.type,p.tag,p.address,p.builder,p.intro,p.location,p.keywords].flat().join(' '));
- const list=properties.filter(p=>matchesKind(p)&&(featuredRegion==='상가'?isRetail(p):((!featuredRegion||p.region===featuredRegion)))&&(!tokens.length||tokens.every(t=>hay(p).includes(t)))).sort((a,b)=>(a.sort??99)-(b.sort??99));
- showKind(list);
- $('#featured-cards').innerHTML=list.length?list.map(card).join(''):'<p role="status">일치하는 단지가 없습니다.</p>';
- document.querySelectorAll('[data-featured-region]').forEach(b=>{const on=b.dataset.featuredRegion===featuredRegion;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)})}
-renderFeatured();document.addEventListener('click',e=>{const b=e.target.closest('[data-featured-region]');if(!b)return;if(!b.dataset.featuredRegion){if(featuredSearch)featuredSearch.value='';propertyKind=''}featuredRegion=featuredRegion===b.dataset.featuredRegion?'':b.dataset.featuredRegion;renderFeatured()});
+ const list=properties.filter(p=>matchesKind(p)&&matchesFeaturedRegion(p)&&matchesFeaturedQuery(p,tokens)).sort((a,b)=>(a.sort??99)-(b.sort??99));
+ showKind(list,tokens);
+ $('#featured-cards').innerHTML=list.length?list.map(card).join(''):'<p role="status">선택한 조건에 맞는 현장이 없습니다. 유형이나 지역을 바꾸거나 전체 조건을 초기화해 주세요.</p>';
+ document.querySelectorAll('[data-featured-region]').forEach(b=>{const on=b.dataset.featuredRegion===featuredRegion;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))})
+}
+renderFeatured();document.addEventListener('click',e=>{const b=e.target.closest('[data-featured-region]');if(!b)return;featuredRegion=featuredRegion===b.dataset.featuredRegion?'':b.dataset.featuredRegion;renderFeatured()});
 /* 매주 월요일 한국시간 기준으로 아파트 두 곳을 순환하고 기존 고정 현장도 유지한다. */
 (function(){
  const box=$('#pick-cards');if(!box)return;
