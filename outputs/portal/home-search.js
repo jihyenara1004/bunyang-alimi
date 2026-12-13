@@ -6,19 +6,7 @@
 
   const cards = document.querySelector('#featured-cards');
   const oldLink = document.querySelector('#featured .all-sites');
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.className = oldLink.className;
-  toggle.textContent = '전체보기';
-  toggle.setAttribute('aria-controls', cards.id);
-  toggle.setAttribute('aria-expanded', 'false');
-  oldLink.replaceWith(toggle);
-  toggle.addEventListener('click', () => {
-    const expanded = cards.classList.toggle('is-expanded');
-    toggle.setAttribute('aria-expanded', String(expanded));
-    toggle.textContent = expanded ? '접기' : '전체보기';
-  });
-
+  cards.classList.add('is-expanded');oldLink.textContent='지도로 보기';
   const normalize = value => String(value || '').normalize('NFKC').toLowerCase().replace(/[\s·/\-_.(),]+/g, '');
   const fullName = p => [p.name, p.buildingLabel].filter(Boolean).join(' ');
   const fields = p => [fullName(p), p.region, p.area, p.type, p.tag, p.address, p.buildingName, p.builder, p.intro, p.location, p.keywords].flat().join(' ');

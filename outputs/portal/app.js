@@ -1,10 +1,42 @@
 const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const properties=window.PORTAL_PROPERTIES||[];
-/* 상가: 기본 목록에는 숨기고 '상가' 버튼을 누르거나 검색할 때만 보임 */
+const all = window.PORTAL_PROPERTIES;
+const totalLink = document.querySelector('.jump-list');
+if(totalLink){
+ totalLink.textContent='전체 현장 '+all.length+'곳 목록·지도로 보기 →';
+ document.querySelector('#featured h2').textContent='전체 분양현장 '+all.length+'곳';
+ const areas=document.querySelector('.area-counts');
+ for(const key of ['', '서울','경기','인천','기타','상가']){
+  const button=document.createElement('button');
+  button.dataset.mapRegion=key;
+  button.textContent=key||'전체';
+  const number=document.createElement('b');
+  number.textContent=all.filter(x=>!key||(key==='상가'?x.category===key:x.region===key)).length;
+  button.append(number);areas.append(button);
+ }
+ const refreshMap=()=>requestAnimationFrame(()=>{
+  if(liveMap) window.naver.maps.Event.trigger(liveMap,'resize');
+  fitLiveMap()
+ });
+ const wide=document.querySelector('.map-wide');
+ wide.onclick=()=>{
+  const open=document.querySelector('#map').classList.toggle('large');
+  wide.textContent=open?'원래 크기':'지도 크게 보기 →';
+  wide.setAttribute('aria-pressed',open);
+  document.querySelector('#map').scrollIntoView({block:'start'});refreshMap()
+ };
+ document.querySelector('#sort-list').onchange=e=>{mapSort=e.target.value;renderMap();document.querySelector('#map-list').scrollTop=0};
+ totalLink.onclick=e=>{
+  e.preventDefault();clearMapSelection();applySearch('','');document.querySelector('#map-list').scrollTop=0;
+ };
+ areas.addEventListener('click',()=>{document.querySelector('#map-list').scrollTop=0});
+ document.querySelector('#map-query').addEventListener('input',refreshMap);
+}
+
 const isRetail=p=>p.category==='상가';
 const promotion=p=>p.promotion?`<button type="button" class="property-promotion" data-detail="${p.id}" aria-label="${esc(p.promotion)} · ${esc(p.name)} 상세페이지 열기" title="${esc(p.promotion)}">${esc(p.promotionLabel||'프로모션 진행 중')}</button>`:'';
 const nameButton=p=>`<button class="property-name${p.buildingLabel?" has-building":""}" data-detail="${p.id}">${p.buildingLabel?`<small class="street-label">${esc(p.name)}</small><span class="building-main">${esc(p.buildingLabel)}</span>`:esc(p.name)}</button>`;
-function thumb(p){return `<button type="button" class="property-thumb" data-detail="${p.id}" aria-label="${esc(p.name)} 상세페이지 열기">${p.img?`<img src="${p.img}" alt="${esc(p.name)} 기존 현장 이미지" loading="lazy">`:'<div class="photo-pending"><span>⌂</span><small>현장 이미지 준비 중</small></div>'}<span class="property-status">${p.status}</span></button>`}
+function thumb(p){return `<button type="button" class="property-thumb" data-detail="${p.id}" aria-label="${esc(p.name)} 상세페이지 열기">${p.img?`<img src="${p.img}" alt="${esc(p.name)} 기존 현장 이미지" loading="lazy">`:`<span class="project-tile">${esc(p.area)}</span>`}<span class="property-status">${p.status}</span></button>`}
 function summary(p){return `<div class="compact-content">${nameButton(p)}${promotion(p)}<p class="feature-text">${esc(p.tag)}</p><p class="spec-text">${esc(p.type)} · ${esc(p.area)}</p><p class="spec-text">${esc(p.sizes?.join(' · ')||'타입 안내 확인')}</p><div class="price-line"><strong>${esc(p.price==='상담문의'?'분양가 확인 중':p.price)}</strong><span>${p.priceNote?'부가세 별도':'현재 조건 확인'}</span></div></div>`}
 const card=p=>`<article class="compact-property">${thumb(p)}${summary(p)}</article>`;
 let featuredRegion='';
@@ -15,7 +47,7 @@ function renderFeatured(){
  const query=normalizeFeaturedName(featuredSearch?.value);
  const tokens=String(featuredSearch?.value??'').split(/\s+/).map(normalizeFeaturedName).filter(Boolean);
  const hay=p=>normalizeFeaturedName([p.name,p.buildingLabel,p.buildingName,p.region,p.area,p.type,p.tag,p.address,p.builder,p.intro,p.location,p.keywords].flat().join(' '));
- const list=properties.filter(p=>(featuredRegion==='상가'?isRetail(p):((tokens.length||!isRetail(p))&&(!featuredRegion||p.region===featuredRegion)))&&(!tokens.length||tokens.every(t=>hay(p).includes(t)))).sort((a,b)=>(a.sort??99)-(b.sort??99));
+ const list=properties.filter(p=>(featuredRegion==='상가'?isRetail(p):((!featuredRegion||p.region===featuredRegion)))&&(!tokens.length||tokens.every(t=>hay(p).includes(t)))).sort((a,b)=>(a.sort??99)-(b.sort??99));
  $('#featured-cards').innerHTML=list.length?list.map(card).join(''):'<p role="status">일치하는 단지가 없습니다.</p>';
  document.querySelectorAll('[data-featured-region]').forEach(b=>{const on=b.dataset.featuredRegion===featuredRegion;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)})}
 renderFeatured();document.addEventListener('click',e=>{const b=e.target.closest('[data-featured-region]');if(!b)return;featuredRegion=featuredRegion===b.dataset.featuredRegion?'':b.dataset.featuredRegion;renderFeatured()});
@@ -26,16 +58,16 @@ if(pool.length&&need>0){const start=((week*need)%pool.length+pool.length)%pool.l
 box.innerHTML=picks.map(card).join('')})();
 $('#property').innerHTML='<option value="">관심 현장을 선택해 주세요</option>'+properties.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
 let mapRegion='',mapQuery='',mapSort='recommended',selected=null,hoverTimer=null,liveMap=null,liveMarkers=[];
-function filtered(){let out=properties.filter(p=>(mapRegion==='상가'?isRetail(p):((mapQuery||!isRetail(p))&&(!mapRegion||p.region===mapRegion)))&&(!mapQuery||[p.name+" "+(p.buildingLabel||""),p.region,p.area,p.type,p.tag,p.address,p.buildingName,p.builder,p.intro,p.location,p.keywords].flat().join(' ').replace(/[\s·\/\-_.(),]+/g,'').toLowerCase().includes(mapQuery.replace(/[\s·\/\-_.(),]+/g,'').toLowerCase())));return out.sort((a,b)=>mapSort==='name'?a.name.localeCompare(b.name,'ko'):mapSort==='region'?a.region.localeCompare(b.region,'ko')||a.sort-b.sort:a.sort-b.sort)}
+function filtered(){let out=properties.filter(p=>(mapRegion==='상가'?isRetail(p):((!mapRegion||p.region===mapRegion)))&&(!mapQuery||[p.name+" "+(p.buildingLabel||""),p.region,p.area,p.type,p.tag,p.address,p.buildingName,p.builder,p.intro,p.location,p.keywords].flat().join(' ').replace(/[\s·\/\-_.(),]+/g,'').toLowerCase().includes(mapQuery.replace(/[\s·\/\-_.(),]+/g,'').toLowerCase())));return out.sort((a,b)=>mapSort==='name'?a.name.localeCompare(b.name,'ko'):mapSort==='region'?a.region.localeCompare(b.region,'ko')||a.sort-b.sort:a.sort-b.sort)}
 function markerContent(p){return `<button class="house-marker ${selected===p.id?'selected':''}" data-map-select="${p.id}" aria-label="분양 ${esc(p.name)}"><span class="house-shape">분양</span><b>${esc(p.name)}</b></button>`}
 function renderMap(){const list=filtered();$('#map-count').textContent=`${mapRegion?({'기타':'그 외 지역'}[mapRegion]||mapRegion)+' ':'전체 '}${list.length}개 현장${mapRegion?' · 한 번 더 누르면 전체':''}`;
 $('#map-list').innerHTML=list.length?list.map(p=>`<article class="sidebar-property ${selected===p.id?'selected':''}" data-property="${p.id}">${thumb(p)}<div>${nameButton(p)}${promotion(p)}<p class="spec-text">${esc(p.type)} · ${esc(p.area)}</p><p class="spec-text">${esc(p.sizes?.join(' · ')||'타입 안내 확인')}</p><div class="price-line"><strong>${esc(p.price==='상담문의'?'분양가 확인 중':p.price)}</strong></div><button class="locate" data-map-select="${p.id}">지도에서 보기</button></div></article>`).join(''):'<p class="empty-results">검색 결과가 없습니다.<br>지역이나 현장명을 다시 확인해 주세요.</p>';
-$('#demo-markers').innerHTML=list.map(p=>`<div class="demo-marker" style="left:${p.x}%;top:${p.y}%">${markerContent(p)}</div>`).join('');if(liveMap)renderLiveMarkers(list);if(selected&&!list.some(p=>p.id===selected)){$('#map-selection').hidden=true;$('#map-list').hidden=false;selected=null}}
+$('#demo-markers').innerHTML=list.filter(p=>p.x!=null).map(p=>`<div class="demo-marker" style="left:${p.x}%;top:${p.y}%">${markerContent(p)}</div>`).join('');if(liveMap)renderLiveMarkers(list);if(selected&&!list.some(p=>p.id===selected)){$('#map-selection').hidden=true;$('#map-list').hidden=false;selected=null}}
 function kakaoUrl(){const u=window.PORTAL_MAP_CONFIG?.kakaoChannelUrl||'';return ['https://pf.kakao.com/','https://open.kakao.com/'].some(prefix=>u.startsWith(prefix))?u:''}
 function showSelectedProperty(p){const chat=kakaoUrl();$('#map-list').hidden=true;$('#map-selection').hidden=false;$('#map-selection').innerHTML=`<button type="button" class="selection-back" data-map-back>‹ 전체 현장 목록</button><div class="selected-property-image">${thumb(p)}</div><div class="selected-property-heading"><span class="selection-label">${esc(p.region)} · ${esc(p.type)}</span><h3>${esc(p.name)}</h3>${promotion(p)}${p.buildingLabel||p.buildingName?' <p>건물명: '+esc(p.buildingLabel||p.buildingName)+'</p>':''}<p>${esc(p.tag)}</p><strong>${esc(p.price==='상담문의'?'분양가 확인 중':p.price)}</strong>${p.priceNote?'<p class="selected-price-note">'+esc(p.priceNote)+'</p>':''}</div><div class="selected-property-actions"><button type="button" data-detail="${p.id}">홈페이지 바로가기</button><a href="tel:16885650" aria-label="1688-5650 전화하기">전화하기</a></div><dl class="selected-property-facts">${[['현장 위치',p.address],['건축 규모',p.scale],['공급 규모',p.count],['시공',p.builder],['대표전화','1688-5650']].map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v||'확인 중')+'</dd></div>').join('')}</dl><div class="selected-property-alert"><h4>카카오톡 문의하기</h4><p>태양D&amp;C 카카오톡에서<br>궁금한 현장과 문의 내용을 남겨주세요.</p>${chat?'<a class="kakao-alert-link" href="'+esc(chat)+'" target="_blank" rel="noopener">카카오톡 문의하기</a>':'<button type="button" class="kakao-alert-link" disabled>카카오톡 문의하기</button><small>태양D&amp;C 카카오톡 연결 준비 중</small>'}</div>`;$('#map-selection').scrollTop=0}
 function clearMapSelection(){selected=null;$('#map-selection').hidden=true;$('#map-list').hidden=false;renderMap()}
 function selectProperty(id){const p=properties.find(p=>p.id===id);if(!p)return;selected=id;renderMap();showSelectedProperty(p);const coord=(window.PORTAL_MAP_CONFIG.locations||{})[id];if(liveMap&&validCoord(coord))liveMap.panTo(new naver.maps.LatLng(coord.lat,coord.lng))}
-function openDetail(id){const p=properties.find(p=>p.id===id);if(!p)return;window.location.assign('/'+encodeURIComponent(p.id)+'/')}
+function openDetail(id){const p=properties.find(p=>p.id===id);if(!p)return;window.location.assign(p.detail||'/'+encodeURIComponent(p.id)+'/')}
 // 상세창을 열면 주소창을 현장 주소(/현장id/)로 바꾸고, 닫거나 뒤로가기 하면 원래 주소로 돌려놓음
 let detailBackUrl=null;
 function pushDetailUrl(id){const url='/'+id+'/';if(location.pathname===url||!document.querySelector('a[href="'+url+'"]'))return;try{if(history.state&&history.state.bunyangDetail)history.replaceState({bunyangDetail:id},'',url);else{detailBackUrl=location.pathname+location.search+location.hash;history.pushState({bunyangDetail:id},'',url)}}catch(e){}}
@@ -47,7 +79,7 @@ function jumpTo(sel){const el=$(sel);if(!el)return;let stop=false;const ev=['whe
 function register(id){clearTimeout(hoverTimer);restoreDetailUrl();$('#detail').close();if(id)$('#property').value=id;$('#form-status').textContent='';try{history.replaceState(history.state,'',location.pathname+location.search+'#register')}catch(e){}const dialog=$('#home-register-dialog');if(dialog){if(!dialog.open)dialog.showModal()}else{jumpTo('#register');setTimeout(()=>$('#registration input[name=name]').focus({preventScroll:true}),300)}}
 function applySearch(q,r=''){mapQuery=q;mapRegion=r;$('#map-query').value=q;renderMap();syncRegionTabs();setTimeout(fitLiveMap,0);document.querySelectorAll('.quick [data-region]').forEach(x=>x.classList.toggle('active',x.dataset.region===r));try{history.replaceState(null,'','#map')}catch(e){}const m=document.getElementById('map');if(m)m.scrollIntoView({behavior:'smooth',block:'start'})}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(hoverTimer);if(b.matches('.close'))b.closest('dialog').close();if(b.matches('.selection-close')||b.hasAttribute('data-map-back'))clearMapSelection();if(b.hasAttribute('data-register'))register(b.dataset.register);if(b.dataset.detail)openDetail(b.dataset.detail);if(b.dataset.mapSelect)selectProperty(b.dataset.mapSelect);if(b.dataset.region)applySearch('',b.dataset.region);if(b.dataset.guide){$('#detail-body').innerHTML=b.dataset.guide==='price'?'<h2>분양가 확인 체크포인트</h2><p>공식 공급 안내의 금액과 면적을 먼저 확인하세요. 옵션 비용과 계약금·중도금·잔금 일정도 함께 비교해 주세요.</p>':'<h2>현장에서 확인할 일상</h2><p>교통편과 주변 환경을 직접 확인하고 기본 제공 품목과 유상 옵션을 구분해 살펴보세요.</p>';$('#detail').showModal()}});
-$('#search').addEventListener('submit',e=>{e.preventDefault();applySearch($('#query').value.trim())});$('#map-query').addEventListener('input',e=>{mapQuery=e.target.value.trim();renderMap()});function syncRegionTabs(){document.querySelectorAll('[data-map-region]').forEach(b=>{const on=b.dataset.mapRegion===mapRegion;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)})}document.addEventListener('click',e=>{const b=e.target.closest('[data-map-region]');if(!b)return;mapRegion=mapRegion===b.dataset.mapRegion?'':b.dataset.mapRegion;if(selected){selected=null;$('#map-selection').hidden=true;$('#map-list').hidden=false}renderMap();syncRegionTabs();fitLiveMap()});syncRegionTabs();
+$('#search').addEventListener('submit',e=>{e.preventDefault();applySearch($('#query').value.trim())});$('#map-query').addEventListener('input',e=>{mapQuery=e.target.value.trim();renderMap()});function syncRegionTabs(){document.querySelectorAll('[data-map-region]').forEach(b=>{const on=b.dataset.mapRegion===mapRegion;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)})}document.addEventListener('click',e=>{const b=e.target.closest('[data-map-region]');if(!b)return;if(!b.dataset.mapRegion){mapQuery='';$('#map-query').value=''}mapRegion=mapRegion===b.dataset.mapRegion?'':b.dataset.mapRegion;if(selected){selected=null;$('#map-selection').hidden=true;$('#map-list').hidden=false}renderMap();syncRegionTabs();fitLiveMap()});syncRegionTabs();
 $('#registration').addEventListener('submit',e=>{e.preventDefault();$('#form-status').textContent='온라인 접수 연결을 준비 중입니다. 입력 내용은 전송되지 않았습니다. 대표번호 1688-5650으로 문의해 주세요.'});
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
 function validCoord(c){return c&&Number.isFinite(c.lat)&&Number.isFinite(c.lng)&&c.lat>=-90&&c.lat<=90&&c.lng>=-180&&c.lng<=180}
@@ -125,7 +157,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('dialog.property-
 
 /* 지도 마커 안내창 (2026-10-31): 배지·현장명·분양가·면적·상세 보기 */
 let liveInfo=null;
-function liveInfoHtml(p){const sizes=Array.isArray(p.sizes)?p.sizes.join(' · '):(p.sizes||'');return `<div class="map-info-card" role="dialog" aria-label="${esc(p.name)} 요약"><button type="button" class="mic-close" data-mic-close aria-label="안내창 닫기" onclick="window.closeLiveInfo&&window.closeLiveInfo();event.stopPropagation();return false">×</button>${p.promotionLabel?`<span class="mic-badge">${esc(p.promotionLabel)}</span>`:''}<strong class="mic-name">${esc(p.name)}</strong>${p.price?`<p class="mic-price">${/^분양가/.test(p.price)?esc(p.price):'분양가 '+esc(p.price)}</p>`:''}${sizes?`<p class="mic-size">${esc(sizes)}</p>`:''}<a class="mic-more" href="/${p.id}/">상세 보기 ›</a></div>`}
+function liveInfoHtml(p){const sizes=Array.isArray(p.sizes)?p.sizes.join(' · '):(p.sizes||'');return `<div class="map-info-card" role="dialog" aria-label="${esc(p.name)} 요약"><button type="button" class="mic-close" data-mic-close aria-label="안내창 닫기" onclick="window.closeLiveInfo&&window.closeLiveInfo();event.stopPropagation();return false">×</button>${p.promotionLabel?`<span class="mic-badge">${esc(p.promotionLabel)}</span>`:''}<strong class="mic-name">${esc(p.name)}</strong>${p.price?`<p class="mic-price">${/^분양가/.test(p.price)?esc(p.price):'분양가 '+esc(p.price)}</p>`:''}${sizes?`<p class="mic-size">${esc(sizes)}</p>`:''}<a class="mic-more" href="${p.detail||'/'+p.id+'/'}">상세 보기 ›</a></div>`}
 function showLiveInfo(p,ll){if(!liveMap||!window.naver?.maps?.InfoWindow)return openDetail(p.id);if(!liveInfo){liveInfo=new naver.maps.InfoWindow({content:'',borderWidth:0,backgroundColor:'transparent',disableAnchor:true,pixelOffset:new naver.maps.Point(0,-12)});naver.maps.Event.addListener(liveMap,'click',()=>liveInfo.close())}liveInfo.setContent(liveInfoHtml(p));liveInfo.open(liveMap,ll);setTimeout(()=>{try{const sz=liveMap.getSize();liveMap.panBy(new naver.maps.Point(0,-Math.round(Math.min(sz.height*0.28,170))))}catch(e){}},450)}
 window.closeLiveInfo=()=>{if(liveInfo)liveInfo.close()};
 document.addEventListener('click',e=>{if(e.target.closest('[data-mic-close]')&&liveInfo){e.preventDefault();liveInfo.close()}else if(e.target.closest('.map-info-card .mic-more')&&liveInfo){liveInfo.close()}});
