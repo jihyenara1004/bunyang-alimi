@@ -21,7 +21,15 @@ for kind,expected in [('news',len(data['news'])),('guide',len(data['guides']))]:
  assert len(s.select('.editorial-card'))==expected
  if kind=='guide':
   packed=json.loads(s.select_one('#guide-data').string)
-  assert packed==data['guides']
+  expected_guides=copy.deepcopy(data['guides'])
+  for entry in expected_guides: entry['body']=m.public_guide_body(entry['body'])
+  assert packed==expected_guides
+  for original,published in zip(data['guides'],packed):
+   source=B(original['body'],'html.parser');visible=B(published['body'],'html.parser')
+   assert '아파트갤러리' not in visible.get_text() and '아파트 갤러리' not in visible.get_text()
+   assert '1877-2027' not in visible.get_text()
+   assert [x.get_text() for x in source.select('h1,h2,h3')]==[x.get_text() for x in visible.select('h1,h2,h3')]
+   assert [x.get('src') for x in source.select('img')]==[x.get('src') for x in visible.select('img')]
 for x in data['guides']:
  s=B(x['body'],'html.parser');assert s.h1.get_text()==x['title']
  assert not s.select('script,iframe,form')

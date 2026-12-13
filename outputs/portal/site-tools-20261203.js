@@ -2217,7 +2217,7 @@
   const side=table('납부 조건',terms);
   if(offer.note)side.append(el('p','offer-note',offer.note));
   const phone=el('a','offer-call','분양 문의 1688-5650');phone.href='tel:16885650';side.append(phone);
-  const foot=el('div','offer-foot',(offer.slug?'자료 기준  아파트갤러리 · 2026.12.13 확인':'자료 기준  분양알리미 현장 안내')+'  |  '+(known?'공개 금액은 동·층·호실에 따라 달라집니다. ':'')+'잔여 물량과 혜택 적용 여부는 최신 공급 안내와 계약서에서 확인해 주세요.');
+  const foot=el('div','offer-foot',(known?'공개 금액은 동·층·호실에 따라 달라집니다. ':'')+'잔여 물량과 혜택 적용 여부는 최신 공급 안내와 계약서에서 확인해 주세요.');
   sales.querySelectorAll(':scope>p:not(.edition-tag),:scope>a[href^="tel:"]').forEach(n=>n.remove());
   sales.querySelector('h2').after(grid,foot);
  };
@@ -2246,7 +2246,7 @@
   if(features.childElementCount)premium.append(features);
   if(galleryGroup.childElementCount)gallery.append(galleryGroup);
   if(offer.points)info(premium,offer.points);
-  if(offer.files.length)gallery.append(el('small','offer-foot','추가 이미지 출처  아파트갤러리 · 실제 조경과 마감은 현장 여건에 따라 달라질 수 있습니다.'));
+  if(offer.files.length)gallery.append(el('small','offer-foot','실제 조경과 마감은 현장 여건에 따라 달라질 수 있습니다.'));
  };
 
 

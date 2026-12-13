@@ -1,0 +1,205 @@
+{
+  "assets": [
+    {
+      "group": "overview",
+      "title": "사업개요",
+      "name": "ninebanpo-overview-1.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/build/option/sub01-011775450467.jpg",
+      "bytes": 581774,
+      "sha256": "8a66cd85a302a97987a2ee7e3fe6141a2ecd6e75042c82d5c7a691614e3188de"
+    },
+    {
+      "group": "overview",
+      "title": "사업개요",
+      "name": "ninebanpo-overview-2.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/build/option/sub01-021775450472.jpg",
+      "bytes": 78544,
+      "sha256": "73c9b41114eb6012326f261d2ff4c186f9e19da11a0a2ff7c10e7acaf3377dd6"
+    },
+    {
+      "group": "location",
+      "title": "입지환경",
+      "name": "ninebanpo-location-1.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/build/option/pc_position021772097876.jpg",
+      "bytes": 600467,
+      "sha256": "3a114b65bb04f5492894db3e7aefeffcf078e5dfd6f9658005ec60b34635fb1a"
+    },
+    {
+      "group": "location",
+      "title": "입지환경",
+      "name": "ninebanpo-location-2.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/build/option/trinione_pc_location1772098058.jpg",
+      "bytes": 510766,
+      "sha256": "03da19611d4d61fdd274f8a2f7c87e5f415558497dfb8cf972f933caa5990798"
+    },
+    {
+      "group": "features",
+      "title": "상품특화",
+      "name": "ninebanpo-features-1.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/build/option/260401_ninebanpo_guidebook_101775453395.jpg",
+      "bytes": 346548,
+      "sha256": "680f05fcc2acf9241b2da238a6d56ccff65cb46f0c52b76ba97ad51612d8637a"
+    },
+    {
+      "group": "features",
+      "title": "상품특화",
+      "name": "ninebanpo-features-2.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/build/option/260401_ninebanpo_guidebook_131775453416.jpg",
+      "bytes": 351909,
+      "sha256": "4279b1f2fdc64efd9a8d93e8d376e8fc72be89bec56a1cad81f6db7c607edbe7"
+    },
+    {
+      "group": "features",
+      "title": "상품특화",
+      "name": "ninebanpo-features-3.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/build/option/260401_ninebanpo_guidebook_141775453437.jpg",
+      "bytes": 234501,
+      "sha256": "b0ffc3ec17d8da67a6f40302ed1185c5cb629fd529726c0bbda91da132dcf627"
+    },
+    {
+      "group": "features",
+      "title": "상품특화",
+      "name": "ninebanpo-features-4.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/build/option/260401_ninebanpo_guidebook_151775453468.jpg",
+      "bytes": 470242,
+      "sha256": "5b3ad4255e634508619d3dfe341b873537e9cbc473eb8dd559ed694bb00b2a19"
+    },
+    {
+      "group": "premium",
+      "title": "프리미엄",
+      "name": "ninebanpo-premium-1.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/build/option/260401_ninebanpo_guidebook_71775453361.jpg",
+      "bytes": 411715,
+      "sha256": "e6e8da03c600aaa9f8265b1eeb386f19f666c4fddc35f453a5c19a6c61305437"
+    },
+    {
+      "group": "floor1",
+      "title": "1F",
+      "name": "ninebanpo-floor1-1.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/build/option/260401_ninebanpo_guidebook_201775454222.jpg",
+      "bytes": 370236,
+      "sha256": "3bbfed512df49a8ad54c764c42ff2c31c93f48f5e63f13e14c81fd87d7c21233"
+    },
+    {
+      "group": "floor3",
+      "title": "3F",
+      "name": "ninebanpo-floor3-2.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/build/option/1-bon-bu-yeong-eop-chul-ryeok-yong-1775455234.jpg",
+      "bytes": 356318,
+      "sha256": "2b145f03da324fd5550e7b16c24fef5a252dbaa57fcfc994f1bdfc02d4b0a1eb"
+    },
+    {
+      "group": "floor4",
+      "title": "4F",
+      "name": "ninebanpo-floor4-1.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/build/option/260401_ninebanpo_guidebook_211775455248.jpg",
+      "bytes": 338228,
+      "sha256": "2aa1ef9723a57747176e05d896de89c2d1af912178531f4f3b4faf85f3346c22"
+    },
+    {
+      "group": "floor4",
+      "title": "4F",
+      "name": "ninebanpo-floor4-2.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/build/option/1-bon-bu-yeong-eop-chul-ryeok-yong-1775455253.jpg",
+      "bytes": 408937,
+      "sha256": "da678970837c89f671268ed0ee12b02a23ab3c193ce5c9414957d578c021be54"
+    },
+    {
+      "group": "floor5",
+      "title": "5F",
+      "name": "ninebanpo-floor5-2.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/build/option/1-bon-bu-yeong-eop-chul-ryeok-yong-1775455271.jpg",
+      "bytes": 402570,
+      "sha256": "6a2fcce33a882d14e35a5a53ea26839bac92006dbca5869d512e5bead2ecf09c"
+    },
+    {
+      "group": "design",
+      "title": "단지정보",
+      "name": "ninebanpo-design-1.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/build/option/pc_sub_design_21773811256.jpg",
+      "bytes": 929317,
+      "sha256": "34883bb7ec1ad00165be113f1ffe847026de01d456cde933003ae4c0fb83a635"
+    },
+    {
+      "group": "floorb1",
+      "title": "B1",
+      "name": "ninebanpo-floorb1-1.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/build/option/260401_ninebanpo_guidebook_191775454055.jpg",
+      "bytes": 286978,
+      "sha256": "8e7e653d34ce661e0adba09fcfd0c7f4fbc03a4710ff6d9061675b635c83c2c3"
+    },
+    {
+      "group": "cg",
+      "title": "CG이미지",
+      "name": "ninebanpo-cg-1.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/contents/banner/ninebanpo_-sang-hwan-gyeong-bae-po_1775458094.jpg",
+      "bytes": 424341,
+      "sha256": "d8c13e1a436882d9ed336554c0a41299333cb2f3c6da11021e8d38d71f1c0970"
+    },
+    {
+      "group": "cg",
+      "title": "CG이미지",
+      "name": "ninebanpo-cg-2.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/contents/banner/ninebanpo_-sang-hwan-gyeong-bae-po_1775458098.jpg",
+      "bytes": 630609,
+      "sha256": "5cd1149fbded7427746408cb2e1f5003100eb463cb9ee25aad662bab61d6a82c"
+    },
+    {
+      "group": "cg",
+      "title": "CG이미지",
+      "name": "ninebanpo-cg-3.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/contents/banner/ninebanpo_-sang-hwan-gyeong-bae-po_1775458103.jpg",
+      "bytes": 596532,
+      "sha256": "999ccf884218034b6a0b4b724f9706dc5cc00cae4a60f02c179f1220ba5051a9"
+    },
+    {
+      "group": "cg",
+      "title": "CG이미지",
+      "name": "ninebanpo-cg-4.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/contents/banner/ninebanpo_-sang-hwan-gyeong-bae-po_1775458127.jpg",
+      "bytes": 378302,
+      "sha256": "4702800e13408697bd9ed1f0c6b2a16ae6f925d837b44dea39341cc089e8856c"
+    },
+    {
+      "group": "cg",
+      "title": "CG이미지",
+      "name": "ninebanpo-cg-5.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/contents/banner/ninebanpo_-sang-hwan-gyeong-bae-po_1775458132.jpg",
+      "bytes": 305353,
+      "sha256": "14ec5ff609af1c3fb1d618fc795831ffd0be35813ded10e3df191524b21b2f33"
+    },
+    {
+      "group": "cg",
+      "title": "CG이미지",
+      "name": "ninebanpo-cg-6.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/contents/banner/ninebanpo_-sang-hwan-gyeong-bae-po_1775458146.jpg",
+      "bytes": 431493,
+      "sha256": "0dd80b4f570f28a333e5ae5ca801c824aa135bd70884d77f3451806237705386"
+    },
+    {
+      "group": "cg",
+      "title": "CG이미지",
+      "name": "ninebanpo-cg-7.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/contents/banner/ninebanpo_-sang-hwan-gyeong-bae-po_1775458151.jpg",
+      "bytes": 332705,
+      "sha256": "e80ad271e8e1f864fef47487be578a3c12669a778378a623b397bb53fb2dfa1a"
+    },
+    {
+      "group": "floor1",
+      "title": "floor1",
+      "name": "ninebanpo-floor1-2.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/build/option/1-bon-bu-yeong-eop-chul-ryeok-yong-1775455167.jpg",
+      "bytes": 453872,
+      "sha256": "6215c46c2a6232b1a015d66579e658f8c9a3a904928e24c655584797d867f557"
+    },
+    {
+      "group": "floor2",
+      "title": "floor2",
+      "name": "ninebanpo-floor2-2.jpg",
+      "source": "https://www.xn--910b31tu7inqm.com/img_up/shop_pds/raemianbp/build/option/1-bon-bu-yeong-eop-chul-ryeok-yong-1775455220.jpg",
+      "bytes": 378771,
+      "sha256": "979c5a0a9a4e022756af3cc370cd67943f57b300eda073fad355dbcb85536825"
+    }
+  ],
+  "excluded": "태복플래닝 로고·전화번호·워터마크가 포함된 이미지와 영상 제외. 중복 이미지와 수익률 홍보물 제외."
+}

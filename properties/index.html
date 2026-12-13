@@ -3,8 +3,8 @@
 <title>현장 안내 | 분양알리미</title>
 <link rel="stylesheet" href="/outputs/portal/home-bundle-1.css">
 <link rel="stylesheet" href="/outputs/portal/home-bundle-2.css">
-<script src="/outputs/portal/map-config.js?v=261213c"></script>
-<script defer src="/outputs/portal/site-tools-20261203.js?v=261213b"></script>
+<script src="/outputs/portal/map-config.js?v=261213-nine"></script>
+<script defer src="/outputs/portal/site-tools-20261203.js?v=261213-clean"></script>
 <style>
 body{background:white;color:#203653;margin:0;font-family:Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all}
 #project{width:min(100%,1040px);margin:auto}
@@ -141,7 +141,13 @@ if(projectInfo){
    const layout=/배치도/.test(label), item=frame(label,url);
    if(layout){item.classList.add('layout');overview.append(item)}else album.append(item)
   }
-  if(album.childElementCount)premium.append(album,note('견본 공간에는 유상 옵션과 전시용 가구가 포함될 수 있습니다.'))
+  if(album.childElementCount)premium.append(album,note(project.albumNote||'견본 공간에는 유상 옵션과 전시용 가구가 포함될 수 있습니다.'))
+ }
+ for(const material of project.materials||[]){
+  const target=document.getElementById(material.target+'-project');if(!target)continue;
+  const heading=document.createElement('h3');heading.textContent=material.title;target.append(heading);
+  for(const [label,url] of material.images||[])target.append(frame(label,url));
+  if(material.note)target.append(note(material.note));
  }
  if(!project.plans?.length)return;
  const choices=document.createElement('div');
@@ -158,8 +164,8 @@ if(projectInfo){
   btn.onclick=()=>select(k);choices.append(btn);sheets.append(sheet)
  });
  select(0);
- const src=['아파트갤러리',project.credit].filter(Boolean).join(' · ');
- types.querySelector('a').before(choices,sheets,note('이미지와 평면도 출처  '+src+'  |  공개된 타입만 표시합니다. 계약 전 공급계약서와 최신 도면을 확인해 주세요.'))
+ 
+ types.querySelector('a').before(choices,sheets,note('공개된 타입만 표시합니다. 계약 전 공급계약서와 최신 도면을 확인해 주세요.'))
 }
 showProjectMedia(projectInfo);
 

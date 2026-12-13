@@ -48,7 +48,7 @@ def editorial():
         if not all((title,a,date)): raise ValueError('News card structure changed')
         publisher=card.select_one('.news-publisher')
         news.append({'title':title.get_text(strip=True),'url':safe_url(a['href']), 'date':date['datetime'],
-                     'publisher':publisher.get_text(strip=True) if publisher else '아파트갤러리'})
+                     'publisher':publisher.get_text(strip=True) if publisher else '분양뉴스'})
     guides=[]
     for row in guide_page.select('[data-guide-row]'):
         a, date, category = row.select_one('.board-title'), row.select_one('time'), row.select_one('.board-category')
@@ -133,7 +133,23 @@ def listing_cards(items,guide=False):
     rows=''.join(out)
     return '<table class="guide-board" aria-label="분양가이드 목록"><thead><tr><th scope="col">번호</th><th scope="col">주제</th><th scope="col">제목</th><th scope="col">작성일</th></tr></thead><tbody>'+rows+'</tbody></table>' if guide else rows
 
+def public_guide_body(body):
+    article=BeautifulSoup(body,'html.parser')
+    for text in article.find_all(string=True):
+        if '아파트갤러리' not in text and '아파트 갤러리' not in text: continue
+        cleaned=re.sub(r'아파트\s*갤러리에서[^.]*\.', '', str(text))
+        cleaned=re.sub(r'아파트\s*갤러리\s*·?\s*', '', cleaned)
+        text.replace_with(cleaned)
+    for a in article.select('a.btn-call'):
+        if '1877-2027' in a.get_text():
+            a.clear();a.string='1688-5650';a['href']='tel:16885650'
+        elif '관심고객' in a.get_text():
+            a['href']='/#register';a.attrs.pop('target',None)
+    return str(article)
+
 def render(data):
+    data=copy.deepcopy(data)
+    for entry in data['guides']: entry['body']=public_guide_body(entry['body'])
     template=(ROOT/'scripts/editorial-template.html').read_text(encoding='utf8')
     for section,title in [('news','부동산뉴스'),('guide','분양가이드')]:
         items=data['news' if section=='news' else 'guides']

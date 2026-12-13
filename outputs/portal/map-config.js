@@ -1044,7 +1044,162 @@ window.projectDirectory = [
     ],
     "album": [],
     "credit": ""
-  }
+  },
+{
+  "id": "ninebanpo",
+  "name": "나인반포 상가",
+  "address": "서울특별시 서초구 반포동 1109",
+  "region": "서울",
+  "area": "서울 · 서초구 반포동",
+  "type": "상가",
+  "category": "상가",
+  "count": "총 422실 · 일반분양 160실",
+  "sizes": [
+    "지하 1층~지상 5층"
+  ],
+  "tag": "래미안 트리니원 단지내 상가 · 구반포역 연계 계획",
+  "intro": "반포의 주거 생활권과 연결되는 근린생활시설입니다. 층별 공간 구성과 호실별 면적, 추천 업종을 살펴보고 희망 업종에 맞는 위치를 상담해 보세요.",
+  "sort": 55,
+  "status": "상가 분양 안내",
+  "price": "분양가 문의",
+  "detail": "/properties/?site=ninebanpo",
+  "img": "/outputs/portal/assets/ninebanpo-overview-1.jpg",
+  "caption": "나인반포 상가 외관 투시도",
+  "scale": "지하 3층~지상 5층 · 지하 2~3층 주차장",
+  "parking": "437대 (계획)",
+  "traffic": "9호선 구반포역 연계 계획 · 동작역 생활권",
+  "plans": [
+    [
+      "1F",
+      "/outputs/portal/assets/ninebanpo-floor1-2.jpg"
+    ],
+    [
+      "2F",
+      "/outputs/portal/assets/ninebanpo-floor2-2.jpg"
+    ],
+    [
+      "3F",
+      "/outputs/portal/assets/ninebanpo-floor3-2.jpg"
+    ],
+    [
+      "4F",
+      "/outputs/portal/assets/ninebanpo-floor4-2.jpg"
+    ],
+    [
+      "5F",
+      "/outputs/portal/assets/ninebanpo-floor5-2.jpg"
+    ]
+  ],
+  "album": [
+    [
+      "나인반포 공간 CG 1",
+      "/outputs/portal/assets/ninebanpo-cg-1.jpg"
+    ],
+    [
+      "나인반포 공간 CG 2",
+      "/outputs/portal/assets/ninebanpo-cg-2.jpg"
+    ],
+    [
+      "나인반포 공간 CG 3",
+      "/outputs/portal/assets/ninebanpo-cg-3.jpg"
+    ],
+    [
+      "나인반포 공간 CG 4",
+      "/outputs/portal/assets/ninebanpo-cg-4.jpg"
+    ],
+    [
+      "나인반포 공간 CG 5",
+      "/outputs/portal/assets/ninebanpo-cg-5.jpg"
+    ],
+    [
+      "나인반포 공간 CG 6",
+      "/outputs/portal/assets/ninebanpo-cg-6.jpg"
+    ],
+    [
+      "나인반포 공간 CG 7",
+      "/outputs/portal/assets/ninebanpo-cg-7.jpg"
+    ]
+  ],
+  "albumNote": "CG는 계획 및 연출 이미지이며 실제 시공 결과와 다를 수 있습니다.",
+  "materials": [
+    {
+      "target": "overview",
+      "title": "사업 규모와 시설 안내",
+      "images": [
+        [
+          "사업개요",
+          "/outputs/portal/assets/ninebanpo-overview-2.jpg"
+        ],
+        [
+          "단지 배치도",
+          "/outputs/portal/assets/ninebanpo-design-1.jpg"
+        ]
+      ],
+      "note": "배후 주거단지 2,091세대와 상가 422실은 서로 다른 규모입니다. 일반분양 160실은 공급 계획이며 잔여 호실 수가 아닙니다."
+    },
+    {
+      "target": "location",
+      "title": "반포 생활권과 주변 시설",
+      "images": [
+        [
+          "나인반포 입지 지도",
+          "/outputs/portal/assets/ninebanpo-location-1.jpg"
+        ],
+        [
+          "교통·생활·교육·자연 환경",
+          "/outputs/portal/assets/ninebanpo-location-2.jpg"
+        ]
+      ],
+      "note": "역 연결 등 개발 계획은 인허가와 설계에 따라 변경될 수 있습니다."
+    },
+    {
+      "target": "premium",
+      "title": "공간 특화와 프리미엄",
+      "images": [
+        [
+          "주요 프리미엄",
+          "/outputs/portal/assets/ninebanpo-premium-1.jpg"
+        ],
+        [
+          "상품 특화 1",
+          "/outputs/portal/assets/ninebanpo-features-1.jpg"
+        ],
+        [
+          "상품 특화 2",
+          "/outputs/portal/assets/ninebanpo-features-2.jpg"
+        ],
+        [
+          "상품 특화 3",
+          "/outputs/portal/assets/ninebanpo-features-3.jpg"
+        ],
+        [
+          "상품 특화 4",
+          "/outputs/portal/assets/ninebanpo-features-4.jpg"
+        ]
+      ],
+      "note": "시설·층고·브리지·스마트 서비스 등은 계획 기준으로, 적용 여부와 운영 시점은 계약 전 확인해 주세요."
+    },
+    {
+      "target": "types",
+      "title": "층별 공간 콘셉트",
+      "images": [
+        [
+          "B1 Gallery Way",
+          "/outputs/portal/assets/ninebanpo-floorb1-1.jpg"
+        ],
+        [
+          "1~3F Breeze Garden",
+          "/outputs/portal/assets/ninebanpo-floor1-1.jpg"
+        ],
+        [
+          "4~5F Life Forest",
+          "/outputs/portal/assets/ninebanpo-floor4-1.jpg"
+        ]
+      ],
+      "note": "아래 층별 버튼으로 지상 1~5층 도면과 호실별 면적을 확인할 수 있습니다. 업종 표시는 추천 구성으로 실제 입점 현황과 다를 수 있습니다."
+    }
+  ]
+}
 ];
 
 if(window.PORTAL_PROPERTIES){
