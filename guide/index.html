@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>부동산가이드 | 분양알리미</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fa;color:#142641;font:16px/1.65 "Malgun Gothic",sans-serif;word-break:keep-all}header{background:white;border-bottom:1px solid #dde3eb}nav,main{width:min(940px,92%);margin:auto}nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}a{color:#174989;font-weight:700;text-underline-offset:4px}nav a{text-decoration:none}nav a:first-child{color:#842b3c;font-size:23px;font-weight:900}main{padding:40px 0 70px}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,36px);letter-spacing:-1.5px}h2{font-size:clamp(19px,3vw,23px);line-height:1.4;letter-spacing:-.7px;margin:10px 0}article{background:#fff;border:1px solid #dce3ec;border-radius:14px;padding:clamp(18px,4vw,30px);margin:16px 0}article p{color:#354760;margin-bottom:14px}small{color:#842b3c;font-size:14px;font-weight:bold}article a{font-size:14px}div{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}button{font:inherit;font-weight:700;font-size:15px;border:1px solid #cfd9e7;color:#193655;background:white;padding:8px 16px;border-radius:24px;cursor:pointer}button[aria-pressed=true]{background:#143870;color:white;border-color:#143870}footer{color:#526279;font-size:14px}
+</style></head><body>
+<header><nav><a href="/">분양알리미</a><a href="/#map">분양지도 보기 →</a></nav></header>
+<main><h1>부동산가이드</h1><p>청약 전 확인할 제도 변화와 분양계약 준비사항을 모았습니다.</p>
+<div role="group" aria-label="주제 선택"><button aria-pressed="true">전체</button><button aria-pressed="false">법령·정책</button><button aria-pressed="false">청약</button><button aria-pressed="false">분양</button></div>
+<section aria-label="가이드 목록">
+<!-- guide-start -->
+<article data-topic="법령·정책 청약">
+<small>법령·정책　2026.11.24 공포·시행</small>
+<h2>30세 이상 자녀를 부양가족으로 계산할 때 확인할 두 가지</h2>
+<p>주택공급에 관한 규칙 개정으로 30세 이상 직계비속의 부양가족 인정에 필요한 기간이 1년에서 3년으로 늘었습니다. 부양가족의 실거주를 증명할 때는 요양급여 내역과 함께 건강보험자격득실확인서도 요구됩니다.</p><p>청약 가점을 계산하기 전에 해당 단지 모집공고에서 적용 기준과 증빙 대상자를 확인하세요.</p>
+<a href="https://www.law.go.kr/lsRvsRsnListP.do?lsId=008243">국가법령정보센터 · 국토교통부령 제1635호 개정이유 ↗</a></article>
+<article data-topic="청약"><small>청약　2026.12.13 정리</small><h2>모집공고를 열면 신청 자격과 일정을 먼저 확인하세요</h2>
+<p>희망 주택형의 일반공급과 특별공급 세대수를 나눠 보세요. 본인이 신청할 공급 유형을 고른 뒤 신청 자격, 접수일, 제출 서류를 한 줄씩 적어 두면 다른 유형의 일정과 혼동하지 않습니다.</p>
+<a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1030377461">주택공급에 관한 규칙 제21조 · 모집공고 항목 ↗</a></article>
+<article data-topic="분양"><small>분양　2026.12.13 정리</small><h2>분양가가 같아도 계약할 때 필요한 돈은 다를 수 있습니다</h2>
+<p>관심 있는 동·호수의 공급금액을 기준으로 계약금, 중도금, 잔금의 금액과 납부일을 달력에 표시하세요. 발코니 확장과 유상 옵션은 별도 계약인지 확인하고, 각 날짜에 필요한 금액에 더해 보세요.</p>
+<a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1030377461">주택공급에 관한 규칙 제21조 · 분양가격과 납부 조건 ↗</a></article>
+</section><footer>적용 시점과 예외는 개정 부칙 및 해당 단지의 최신 입주자모집공고에서 확인하세요.</footer></main>
+<script>
+const buttons=document.querySelectorAll('button');
+for(const button of buttons)button.onclick=()=>{
+ for(const item of buttons)item.setAttribute('aria-pressed',String(item===button));
+ for(const article of document.querySelectorAll('article'))article.hidden=button.textContent!=='전체'&&!article.dataset.topic.split(' ').includes(button.textContent);
+};
+</script></body></html>
