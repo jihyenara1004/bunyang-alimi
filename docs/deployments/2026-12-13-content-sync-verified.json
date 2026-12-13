@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T22:08:00+09:00",
+  "checkedAt": "2026-12-13T13:06:39.592Z",
   "sourceCommit": "2c57c00776c88544439731abd67d81bd42f07f03",
   "deployment": {
     "url": "https://github.com/jihyenara1004/bunyang-alimi/actions/runs/49112552496",
@@ -49,5 +49,10 @@
     "Official schedule search finds 왕십리역 어반홈스 A동, 2026-12-09 to 2026-12-15, winner 2026-12-18.",
     "Home renders featured > map > cy-home > news > guide.",
     "Mobile news layout at 390px has no horizontal overflow."
-  ]
+  ],
+  "backup": {
+    "id": "1rEAaDnyVq8lwonFCr5oOfLgQKSDvFc_f",
+    "md5": "187a7da25de99a87d135f8d298f58e10",
+    "verified": true
+  }
 }
