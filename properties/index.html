@@ -3,7 +3,7 @@
 <title>현장 안내 | 분양알리미</title>
 <link rel="stylesheet" href="/outputs/portal/home-bundle-1.css">
 <link rel="stylesheet" href="/outputs/portal/home-bundle-2.css">
-<script src="/outputs/portal/map-config.js?v=261213b"></script>
+<script src="/outputs/portal/map-config.js?v=261213c"></script>
 <script defer src="/outputs/portal/site-tools-20261203.js?v=261213b"></script>
 <style>
 body{background:white;color:#203653;margin:0;font-family:Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all}
@@ -22,6 +22,34 @@ body{background:white;color:#203653;margin:0;font-family:Pretendard,"Malgun Goth
 #project dt{font-weight:700;background:#f3f6fb}
 #project footer{padding:32px 0 110px}
 @media(max-width:1100px){#project{box-sizing:border-box;padding:0 16px}#project nav{gap:16px;font-size:14px}}
+#project .media-frame{margin:0 0 24px;overflow:hidden;border-radius:14px;background:#f1f5fa;border:1px solid #e2e8f0}
+#project .media-frame img{width:100%;display:block;height:auto;object-fit:contain;cursor:zoom-in;background:#fff;border-radius:0}
+#project .media-frame figcaption{font-size:14px;line-height:1.55;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#354967;padding:12px 16px;word-break:keep-all}
+#project .media-frame figcaption small{color:#2352a4;font-size:13px;white-space:nowrap}
+#project .media-frame[hidden]{display:none!important}
+#project .media-frame.failed figcaption small{display:none}
+#project .media-frame.failed img{display:none}
+#project .media-frame.failed figcaption{padding:22px}
+#project .media-frame.failed figcaption a{white-space:nowrap}
+#project .media-album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+#project .media-album figure{margin:0}
+#project .media-album img{aspect-ratio:4/3;object-fit:contain}
+#project .media-album figure:only-child,#project .media-album figure.layout{grid-column:1/-1}
+#project .media-album figure.layout img{aspect-ratio:auto}
+#project .media-album:has(figure:nth-child(3)):not(:has(figure:nth-child(4):not(.layout))){grid-template-columns:repeat(3,minmax(0,1fr))}
+#project .plan-choice{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+#project .plan-choice button{appearance:none;color:#1c437d;font-weight:750;font-size:16px;min-height:44px;min-width:65px;padding:10px 17px;cursor:pointer;border-radius:10px;background:white;border:1px solid #cad7ed}
+#project .plan-choice button[aria-pressed=true]{background:#1e4ea1;border-color:#1e4ea1;color:white}
+#project .plan-choice button:focus-visible,#project .media-frame img:focus-visible{outline:3px solid #d6921c;outline-offset:-3px}
+#project .plan-sheet img{max-height:78vh;min-height:220px}
+#project section p.media-note{color:#566881;font-size:14px;line-height:1.7;margin:14px 0 20px}
+@media(max-width:760px){
+ #project .media-album,#project .media-album:has(figure:nth-child(3)){grid-template-columns:1fr!important}
+ #project .media-album img{aspect-ratio:auto}
+ #project .media-frame figcaption{font-size:13px;padding:10px}
+ #project .plan-choice button{padding:9px 12px;font-size:14px;min-width:54px}
+ #project section.edition{padding-inline:0!important}
+}
 </style></head><body><main id="project" class="property-detail" hidden>
 <header><a href="/">분양알리미</a><a href="/#map">전체 현장</a><a href="tel:16885650">1688-5650</a></header>
 <div class="cover"><b data-field="area"></b> · <b data-field="type"></b><h1 data-field="name"></h1><a href="#interest-project">관심고객 등록</a></div>
@@ -41,6 +69,61 @@ if(projectInfo){
  document.getElementById('place').href='https://map.naver.com/p/search/'+encodeURIComponent(projectInfo.address);
  document.querySelector('[data-lead-property]').dataset.leadProperty=projectInfo.id;
  document.querySelector('[name=propertyName]').value=projectInfo.name;
- document.getElementById('project').hidden=false;document.getElementById('fallback').remove()
+ function showProjectMedia(project){
+ const overview=document.getElementById('overview-project');
+ const premium=document.getElementById('premium-project');
+ const types=document.getElementById('types-project');
+ function note(value){
+  const p=document.createElement('p');p.className='media-note';p.textContent=value;return p
+ }
+ function frame(label,url,lazy=true){
+  const figure=document.createElement('figure');
+  figure.className='media-frame';
+  const image=new Image();
+  image.alt=label;image.decoding='async';
+  if(lazy)image.loading='lazy';
+  const caption=document.createElement('figcaption');
+  const hint=document.createElement('small');hint.textContent='확대 보기';
+  caption.append(label,hint);
+  image.addEventListener('error',()=>{
+   figure.classList.add('failed');
+   const call=document.createElement('a');call.href='tel:16885650';call.textContent='자료 문의';
+   caption.replaceChildren(label+' · 이미지를 불러올 수 없습니다.',call)
+  },{once:true});
+  image.src=url;figure.append(image,caption);return figure
+ }
+ if(project.img){
+  overview.querySelector('dl').before(frame(project.caption,project.img,false));
+  overview.append(note('조감도·투시도는 이해를 돕기 위한 이미지로 실제 시공 결과와 다를 수 있습니다.'))
+ }
+ if(project.album?.length){
+  const album=document.createElement('div');album.className='media-album';
+  for(const [label,url] of project.album){
+   const layout=/배치도/.test(label), item=frame(label,url);
+   if(layout){item.classList.add('layout');overview.append(item)}else album.append(item)
+  }
+  if(album.childElementCount)premium.append(album,note('견본 공간에는 유상 옵션과 전시용 가구가 포함될 수 있습니다.'))
+ }
+ if(!project.plans?.length)return;
+ const choices=document.createElement('div');
+ choices.className='plan-choice';choices.setAttribute('role','group');choices.setAttribute('aria-label','평면도 선택');
+ const sheets=document.createElement('div');sheets.setAttribute('aria-live','polite');
+ function select(index){
+  [...choices.children].forEach((el,k)=>el.setAttribute('aria-pressed',String(k===index)));
+  [...sheets.children].forEach((el,k)=>{el.hidden=k!==index})
+ }
+ project.plans.forEach(([name,url],k)=>{
+  const btn=document.createElement('button');btn.type='button';btn.textContent=name;
+  const sheet=frame(name+' 평면도',url);sheet.classList.add('plan-sheet');
+  sheet.id='plan-sheet-'+k;btn.setAttribute('aria-controls',sheet.id);
+  btn.onclick=()=>select(k);choices.append(btn);sheets.append(sheet)
+ });
+ select(0);
+ const src=['아파트갤러리',project.credit].filter(Boolean).join(' · ');
+ types.querySelector('a').before(choices,sheets,note('이미지와 평면도 출처  '+src+'  |  공개된 타입만 표시합니다. 계약 전 공급계약서와 최신 도면을 확인해 주세요.'))
+}
+showProjectMedia(projectInfo);
+
+document.getElementById('project').hidden=false;document.getElementById('fallback').remove()
 }else location.replace('/#map')
 </script><script src="/outputs/portal/lead-form.js"></script></body></html>
