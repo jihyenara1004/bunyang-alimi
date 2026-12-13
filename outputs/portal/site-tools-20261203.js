@@ -92,6 +92,7 @@
  body .property-detail section.edition>.edition-tag{font-size:12px!important}
  body .property-detail .gd-header nav button{font-size:14px!important}
  }`;
+ style.textContent+="body .property-detail section.edition.project-overview,body #project section.edition.project-overview{\n display:block!important;box-sizing:border-box!important;background:white!important;text-align:left!important;\n width:min(1120px,calc(100% - 64px))!important;max-width:1120px!important;padding:56px 0!important;margin:0 auto!important;\n}\nbody #project section.edition.project-overview{width:100%!important}\nbody .property-detail section.edition.project-overview>.edition-tag{margin:0 0 22px!important;color:#1850af!important}\nbody .property-detail section.edition.project-overview>h2{position:absolute!important;clip-path:inset(50%)!important;width:1px!important;height:1px!important;overflow:hidden!important;margin:0!important;white-space:nowrap!important}\nbody .project-overview .ov-columns{display:grid!important;grid-template-columns:minmax(0,46.5fr) minmax(0,53.5fr)!important;gap:5.7%!important;align-items:start!important;max-width:none!important;margin:0 0 28px!important;padding:0!important}\nbody .project-overview .ov-intro{width:100%;min-width:0;box-sizing:border-box}\nbody .project-overview .ov-intro img,body #project .ov-intro img{display:block!important;position:static!important;width:100%!important;max-width:none!important;aspect-ratio:4/3!important;height:auto!important;max-height:none!important;object-fit:cover!important;object-position:center!important;border-radius:14px!important;margin:0!important;cursor:zoom-in;background:#eff4fa}\nbody .project-overview .ov-intro img[hidden]{display:none!important}\nbody .project-overview .ov-intro strong{display:block!important;padding:20px 0 0!important;margin:22px 0 12px!important;border-top:3px solid #1f50b4!important;color:#24364e!important;font-size:clamp(23px,2.1vw,28px)!important;font-weight:800!important;line-height:1.36!important;letter-spacing:-.04em!important;word-break:keep-all}\nbody .project-overview .ov-intro span{display:block!important;color:#1b50b2!important;font-size:19px!important;font-weight:650!important;line-height:1.55!important;word-break:keep-all;letter-spacing:-.035em!important}\nbody .project-overview .ov-facts{display:block!important;margin:0!important;padding:0!important;border:0!important;border-top:2px solid #142946!important;border-radius:0!important;text-align:left!important;width:100%!important;background:white!important;box-shadow:none!important;min-width:0}\nbody .project-overview .ov-facts>div{display:grid!important;grid-template-columns:22% minmax(0,1fr)!important;align-items:start!important;border-bottom:1px solid #d9e4f4!important;padding:18px 8px!important;line-height:1.65!important;word-break:keep-all;overflow-wrap:anywhere}\nbody .project-overview .ov-facts>div>span{font-size:14px!important;font-weight:500!important;color:#617694!important;padding-right:8px!important}\nbody .project-overview .ov-facts>div>b{font-size:15px!important;color:#102748!important;font-weight:700!important}\n@media(max-width:760px){\n body .property-detail section.edition.project-overview,body #project section.edition.project-overview{width:calc(100% - 36px)!important;padding:34px 0!important}\n body #project section.edition.project-overview{width:100%!important}\n body .project-overview .ov-columns{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}\n body .project-overview .ov-intro span{font-size:16px!important}\n body .project-overview .ov-facts>div{grid-template-columns:26% minmax(0,1fr)!important;padding:13px 3px!important}\n body .project-overview .ov-facts>div>b{font-size:14px!important}\n body .project-overview .ov-facts>div>span{font-size:13px!important}\n}\r\nbody .property-detail.detail-ready section.edition:not(.project-overview):not(.contact-block){width:min(1120px,calc(100% - 64px))!important;max-width:1120px!important;padding:58px 0!important;margin:auto!important;display:block!important;text-align:left!important;border-top:1px solid #dce6f4}\nbody #project.detail-ready{max-width:1160px!important}\nbody #project.detail-ready section.edition:not(.project-overview):not(.contact-block){width:100%!important}\nbody .detail-ready .detail-grid,body .detail-ready .detail-photos{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin:20px 0 32px}\nbody .detail-ready .detail-grid>div{padding:20px 0;border-top:2px solid #204eac}\nbody .detail-ready .detail-grid strong,body .detail-ready .qa-group h3{color:#1d50ac!important;font-size:21px!important;line-height:1.4!important;margin:0!important;font-weight:750!important;letter-spacing:-.04em!important}\nbody .detail-ready .detail-grid p,body .detail-ready .qa-group p,body .detail-ready section.edition:not(.contact-block)>p:not(.edition-tag){font-size:16px!important;line-height:1.75!important;color:#364d69!important;margin:10px 0 16px!important;text-align:left!important;word-break:keep-all}\nbody .detail-ready .detail-photos img{width:100%!important;aspect-ratio:4/3;height:auto!important;object-fit:cover;border-radius:12px}\nbody .detail-ready .detail-photos img:only-child{max-width:720px!important;object-fit:contain;margin:auto;aspect-ratio:auto}\nbody .detail-ready .qa-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}\nbody .detail-ready .qa-controls button{cursor:pointer;border-radius:24px;border:1px solid #cad8ed;background:white;color:#18304a;font-size:15px;font-weight:650;padding:10px 16px}\nbody .detail-ready .qa-controls button:last-child,body .detail-ready .qa-controls button:hover{background:#1c4eae;color:white;border-color:#1c4eae}\nbody .detail-ready .qa-group{scroll-margin-top:120px;margin:38px 0 0;text-align:left}\nbody .detail-ready .qa-group h3{padding:0 0 15px;border-bottom:2px solid #183454}\nbody .detail-ready .qa-group details{border-bottom:1px solid #dae4f3;padding:0 6px}\nbody .detail-ready .qa-group summary{display:flex;align-items:baseline;gap:13px;font-size:17px;line-height:1.5;cursor:pointer;padding:19px 0;color:#132b4e;font-weight:700;list-style:none;word-break:keep-all}\nbody .detail-ready .qa-group summary:before{content:\"Q\";color:#2054b7}\nbody .detail-ready .qa-group summary:after{content:\"+\";margin-left:auto;color:#2054b7}\nbody .detail-ready .qa-group details[open] summary:after{content:\"−\"}\nbody .detail-ready .qa-group details p{margin:0 20px 20px 28px!important}\nbody .property-detail.detail-ready .contact-block{scroll-margin-top:120px;background:#f5f9fe!important;max-width:100%!important;padding-block:60px!important}\nbody .property-detail.detail-ready .contact-block h2.consult-title,body #project .contact-block h2.consult-title{display:block!important;text-align:center!important;color:#122747!important;letter-spacing:-.05em!important;font-size:clamp(26px,3.1vw,40px)!important;font-weight:800!important;line-height:1.35!important;margin:0 auto 14px!important;word-break:keep-all;max-width:1120px!important}\nbody .property-detail.detail-ready .contact-block p.consult-note,body #project .contact-block p.consult-note{display:block!important;text-align:center!important;color:#395777!important;font-size:16px!important;font-weight:400!important;line-height:1.6!important;margin:0 auto 32px!important;word-break:keep-all}\nbody .property-detail.detail-ready nav.project-menu{display:flex!important;align-items:center;gap:clamp(10px,1.25vw,24px)!important;overflow-x:auto!important;min-width:0!important;flex-wrap:nowrap!important;justify-content:safe center!important;scrollbar-width:thin}\nbody .property-detail.detail-ready nav.project-menu a{display:block!important;flex:none;white-space:nowrap;text-decoration:none;color:#152640!important;font-size:15px!important;font-weight:700!important;line-height:1.5;padding:9px 0}\nbody .property-detail.detail-ready nav.project-menu a:hover{color:#2155b2!important}\nbody .property-detail.detail-ready nav.project-menu a:last-child{color:white!important;background:#2050ad!important;border-radius:8px;padding:9px 14px}\n@media(max-width:760px){\nbody .property-detail.detail-ready section.edition:not(.project-overview):not(.contact-block){width:calc(100% - 36px)!important;padding:34px 0!important}\nbody .detail-ready .detail-grid{gap:0;margin:10px 0 16px}\nbody .detail-ready .detail-grid>div{padding:14px 0 0}\nbody .detail-ready .qa-controls button{font-size:13px;padding:8px 10px}\nbody .property-detail.detail-ready nav.project-menu a{font-size:14px!important}\nbody .property-detail.detail-ready nav.project-menu{gap:18px!important;max-width:100%!important}\nbody .property-detail.detail-ready .contact-block{padding:36px 16px!important}\n}\r\nbody .detail-ready .gd-registration-heading{background:transparent!important;padding:0!important}\nbody .detail-ready .photo-controls button[aria-pressed=false]{color:#153255!important;background:white!important;border:1px solid #c3d3e9!important}\nbody .detail-ready .photo-controls button[aria-pressed=true]{color:white!important;background:#2051af!important}\nbody .detail-ready .media-album>figure[hidden],body .detail-ready .detail-photos>img[hidden]{display:none!important}\nbody .detail-ready .project-summary{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #dce6f4;padding:26px 0;gap:12px}\nbody .detail-ready .project-summary>div{text-align:center;padding:0 10px;word-break:keep-all}\nbody .detail-ready .project-summary small,body .detail-ready .existing-summary small{color:#536885!important;display:block;font-size:14px!important}\nbody .detail-ready .project-summary strong,body .detail-ready .existing-summary b{display:block;color:#164ca6!important;font-size:clamp(16px,1.4vw,21px)!important;margin-top:6px}\nbody .detail-ready .existing-summary{background:white!important;border-bottom:1px solid #dce6f4}\n@media(max-width:900px){\nbody .detail-ready .project-summary{grid-template-columns:1fr 1fr}\nbody .detail-ready .vl-top{display:flex!important;flex-wrap:wrap!important;height:auto!important}\nbody .detail-ready .vl-top nav.project-menu{order:3;width:100%!important}\n}\r\n";
  document.head.append(style);
  const labels={overview:['PROJECT OVERVIEW','사업개요'],sales:['SALES CONDITIONS','분양조건'],location:['LOCATION','입지환경'],premium:['PREMIUM','프리미엄'],community:['SITE PLAN','커뮤니티'],gallery:['GALLERY','조감도·투시도'],interior:['INTERIOR','내부사진'],types:['RESIDENCE','평면안내'],sources:['REFERENCE','현장 안내자료'],interest:['CONTACT','관심고객 등록']};
  const sections={};
@@ -130,6 +131,1524 @@
   const menu=nav?.querySelector('[data-detail-section="'+el.id+'"]');
   if(menu){menu.textContent=key==='interest'?'관심고객':labels[key][1];nav.append(menu)}
  }
+ function finishDetail(project,section,el){
+ const facts=Object.fromEntries([...section.querySelectorAll('.ov-facts>div')].map(r=>[r.firstChild.textContent,r.lastChild.textContent]));
+ const heading=(node,n,en,ko)=>{
+  let tag=node.querySelector(':scope>.edition-tag'),title=node.querySelector(':scope>h2');
+  if(!tag){tag=el('p','edition-tag');node.prepend(tag)}
+  if(!title){title=el('h2');tag.after(title)}
+  tag.textContent='0'+n+' / '+en;title.textContent=ko;
+ };
+ const ensure=(key,n,en,ko,after)=>{
+  const node=sections[key]||el('section','property-section edition');
+  if(!node.id)node.id=section.id.replace('overview-',key+'-');
+  if(node.previousElementSibling!==after)after.after(node);
+  sections[key]=node;heading(node,n,en,ko);return node
+ };
+ const {sales,location:place,premium,types}=sections;
+ const info=(node,pairs)=>{
+  const grid=el('div','detail-grid');
+  for(const [key,text] of pairs)if(text){
+   const box=el('div');box.append(el('strong','',key),el('p','',text));grid.append(box)
+  }
+  if(grid.childElementCount)node.querySelector('h2').after(grid);
+ };
+ const price=facts['분양가']||facts['입소보증금']||project.price;
+ info(sales,[[facts['입소보증금']?'입소보증금':/^계약금/.test(price)?'계약 조건':'분양가',price?.replace(/^분양가[: ]*/,'')||'호실별 문의'],['납부 조건',facts['계약·입주']||'관심 있는 타입과 층을 알려주시면 계약금, 중도금, 잔금 일정을 안내해 드립니다.']]);
+ if(sales.querySelector('p:not(.edition-tag)')?.textContent.startsWith('분양가'))sales.querySelector('p:not(.edition-tag)').textContent='현재 공급 여부와 호실별 계약 조건은 1688-5650으로 문의해 주세요.';
+ info(place,[['현장 위치',facts['위치']],['교통',facts['교통']]]);
+ if(project.highlights)info(premium,project.highlights);
+ const site=ensure('community',5,'SITE PLAN','단지안내',premium);
+ info(site,[['단지 규모',facts['규모']],['주차',facts['주차']],['입주',facts['입주']]]);
+ for(const fig of section.querySelectorAll(':scope>figure')){
+  const before=fig.previousElementSibling;
+  if(fig.matches('.layout')||/배치|시설계획|동호수|동·호수/.test((fig.querySelector('img')?.alt||'')+(before?.matches('h3,h4,.ins-subtitle')?before.textContent:''))){
+   if(before?.matches('h3,h4,.ins-subtitle'))site.append(before);
+   site.append(fig)
+  }
+ }
+ ensure('types',6,'RESIDENCE','세대안내',site);
+ if(!types.querySelector('[data-field="sizes"]'))info(types,[['타입별 평면',facts['타입']]]);
+ if(sections.interior)sections.gallery=sections.interior;
+ const gallery=ensure('gallery',7,'PHOTO GALLERY','사진으로 보는 현장',types);
+ const album=premium.querySelector('.media-album');
+ if(album){let note=album.nextElementSibling;gallery.append(album);if(note?.matches('.media-note'))gallery.append(note)}
+ if(!gallery.querySelector('img')){
+  const photos=el('div','detail-photos'),urls=new Set();
+  for(const img of root.querySelectorAll('.gd-hero img,.ov-intro img,.edition:not([id^="types-"]) figure img')){
+   if(!img.src||urls.has(img.src)||img.closest('button,form')||/평면|약도|위치도|배치도|개요|교육자료|분양가/.test(img.alt))continue;
+   const photo=el('img');photo.loading='lazy';photo.alt=img.alt||project.name;photo.src=img.src;photo.onerror=()=>photo.remove();photos.append(photo);urls.add(img.src);
+   if(urls.size===6)break
+  }
+  gallery.append(photos)
+ }
+ const faq=ensure('faq',8,'Q&A','자주 묻는 질문',gallery);
+ const controls=el('div','qa-controls'),all=el('button','','전체 펼치기');all.type='button';faq.append(controls);
+ const groups=[
+ ['위치·교통',[['현장 주소가 어떻게 되나요?',facts['위치']],['주변 교통편은 어떤가요?',facts['교통']]]],
+ ['타입·시설',[['어떤 면적과 타입이 있나요?',facts['타입']],['단지 규모는 어떻게 되나요?',facts['규모']],['주차 공간은 얼마나 되나요?',facts['주차']]]],
+ ['자금·대출',[['분양가는 어떻게 확인하나요?',(price&&/\d/.test(price)?'현장 안내 기준 '+price+'입니다. ':'')+'원하시는 타입과 층을 알려주시면 해당 호실의 공급 금액과 별도 옵션 비용을 구분해 안내해 드립니다.'],['대출 상담 전에 무엇을 준비해야 하나요?','희망 호실과 보유 자금, 기존 대출 내역을 정리해 두세요. 실제 대출 가능 금액과 금리는 금융기관 심사로 결정됩니다.']]],
+ ['방문·입주',[['입주 일정은 어떻게 되나요?',facts['입주']||'계약 가능한 호실마다 일정이 다를 수 있습니다. 희망 입주 시기를 알려주시면 해당 호실의 일정을 확인해 드립니다.'],['방문 예약은 어떻게 하나요?', '아래 상담 신청에 성함과 연락처를 남기시거나 1688-5650으로 전화해 주세요. 상담사가 방문 가능 시간과 장소를 안내해 드립니다.']]]
+ ];
+ for(const [name,items] of groups){
+  const group=el('div','qa-group');group.append(el('h3','',name));
+  for(const [q,a] of items)if(a){const d=el('details');d.append(el('summary','',q),el('p','',a));group.append(d)}
+  if(group.childElementCount===1)continue;
+  const jump=el('button','',name);jump.type='button';jump.onclick=()=>group.scrollIntoView({block:'start'});controls.append(jump);faq.append(group)
+ }
+ controls.append(all);
+ const questions=[...faq.querySelectorAll('details')];
+ function update(){const expanded=questions.every(q=>q.open);all.textContent=expanded?'전체 접기':'전체 펼치기';all.setAttribute('aria-expanded',String(expanded))}
+ all.onclick=()=>{const expand=questions.some(q=>!q.open);questions.forEach(q=>q.open=expand);update()};
+ questions.forEach(q=>q.addEventListener('toggle',update));update();
+ if(sections.sources){faq.after(sections.sources);sections.sources.querySelector('.edition-tag')?.remove()}
+ const contact=root.querySelector('form.gd-interest-form')?.parentElement;
+ if(contact){
+  contact.classList.add('contact-block');
+  const head=contact.querySelector('.gd-registration-heading')||contact;
+  head.querySelector(':scope>.edition-tag')?.remove();
+  const title=head.querySelector('h2')||el('h2');if(!title.parentElement)head.prepend(title);
+  title.textContent=project.name+' 상담 신청';title.classList.add('consult-title');
+  const note=head.querySelector(':scope>p')||el('p');title.after(note);
+  note.className='consult-note';note.textContent='분양 문의부터 동·호수 상담, 방문 예약까지 도와드립니다.';
+ }
+ const menu=nav||root.querySelector(':scope>nav,.vl-visible-nav');
+ if(menu){
+  menu.classList.add('project-menu');menu.replaceChildren();
+  for(const target of [section,sales,place,premium,site,types,contact]){
+   if(!target)continue;
+   const link=el('a','',target===contact?'관심고객 등록':target.querySelector('h2').textContent);
+   link.href='#'+target.id;link.onclick=e=>{e.preventDefault();target.scrollIntoView({block:'start'})};menu.append(link)
+  }
+ }
+ const photos=[...gallery.querySelectorAll('.detail-photos>img,.media-album>figure')];
+ if(photos.length>1){
+  const bar=el('div','qa-controls photo-controls');
+  const inside=node=>/내부|실내|거실|주방|침실|욕실|안방|모델하우스|인테리어|견본/.test((node.alt||node.querySelector('img')?.alt||'')+node.textContent);
+  for(const [key,test] of [['전체',()=>true],['외관·단지',p=>!inside(p)],['실내',inside]]){
+   const count=photos.filter(test).length;if(!count)continue;
+   const button=el('button','',key+' '+count);button.type='button';button.setAttribute('aria-pressed',String(key==='전체'));
+   button.onclick=()=>{for(const btn of bar.children)btn.setAttribute('aria-pressed',String(btn===button));photos.forEach(p=>p.hidden=!test(p))};bar.append(button)
+  }
+  if(bar.childElementCount===3)gallery.querySelector('h2').after(bar)
+ }
+ const summary=el('div','project-summary');
+ const money=/^계약금/.test(price)?'계약금':/^입소보증금/.test(price)?'입소보증금':/^원분양가/.test(price)?'원분양가':'분양가';
+ for(const [key,value] of [[money,price?.replace(/^(원?분양가|입소보증금|계약금)[: ]*/,'')||'상담 문의'],[project.type,project.count||facts['규모']],['전용면적',project.sizes.join(' · ')],['입주',facts['입주']||'일정 문의']]){
+  const item=el('div');item.append(el('small','',key),el('strong','',value));summary.append(item)
+ }
+ if(!root.querySelector('.gd-stats'))section.before(summary);
+ else root.querySelector('.gd-stats').classList.add('existing-summary');
+ 
+root.classList.add('detail-ready')
+}
+
+
+function formatOverview(section){
+ if(!section)return;
+ const directory={
+ "gdmetro": {
+  "id": "gdmetro",
+  "highlights": [
+   [
+    "교통",
+    "2호선 구로디지털단지역 직통 연결 · 신안산선(예정) · 가산디지털단지역 생활권"
+   ],
+   [
+    "단지 규모",
+    "최고 40층 2개 동 · 총 1,095실"
+   ],
+   [
+    "생활시설",
+    "피트니스·골프연습장·게스트하우스 등 커뮤니티"
+   ]
+  ],
+  "price": "분양가: 32,475만원대~",
+  "name": "GD메트로타워",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/gd-intro-day-20261123.png",
+  "tag": "구로디지털단지역 생활권 · 지상 40층 트윈타워",
+  "type": "오피스텔",
+  "scale": "지하 7층 ~ 지상 40층",
+  "count": "오피스텔 총 1,095실",
+  "address": "서울특별시 영등포구 대림2동 1104-1 외 4필지",
+  "sizes": [
+   "24~53㎡ · B동 공급 안내 기준"
+  ],
+  "traffic": "2호선 구로디지털단지역 직통 연결 예정 · 신안산선 예정",
+  "moveIn": "2031년 3월 예정"
+ },
+ "byeolnae": {
+  "id": "byeolnae",
+  "highlights": [
+   [
+    "트리플 역세권",
+    "경춘선·8호선 별내역 도보권 + GTX-B 정차 계획"
+   ],
+   [
+    "중심상업지구",
+    "이마트 별내점 도보 · 단지 내 상업시설"
+   ],
+   [
+    "자이 브랜드",
+    "GS건설 시공 · 지하 4층~지상 29층 6개 동"
+   ]
+  ],
+  "price": "분양가: 6억대~",
+  "name": "별내자이 더 스타 이그제큐티브",
+  "img": "https://cdn.quv.kr/b6yrk553s/up/6aa9005b91971_1920.png",
+  "tag": "별내역 트리플 역세권 · 59·84·92㎡",
+  "type": "오피스텔",
+  "scale": "지하 4층 ~ 지상 29층 · 6개 동",
+  "count": "총 760실",
+  "address": "경기도 남양주시 별내동 1001(3BL), 991(4BL), 992(5BL)",
+  "sizes": [
+   "전용 59~92㎡ · 59A~C, 84A~C, 92A~E (11개 타입)"
+  ],
+  "traffic": "경춘선·8호선 별내역 도보권 + GTX-B 정차 계획",
+  "moveIn": "2026년 1월 준공"
+ },
+ "insignia": {
+  "id": "insignia",
+  "highlights": [
+   [
+    "강남 8학군",
+    "서래초·세화여중·세화고·세화여고 · 반포 학원가"
+   ],
+   [
+    "9호선 역세권",
+    "구반포역 도보 · 여의도·고속터미널·종합운동장 직결"
+   ],
+   [
+    "반포 생활권",
+    "고속터미널·신세계백화점 강남점·서울성모병원·서래마을"
+   ],
+   [
+    "한강",
+    "반포한강공원 인접 · 올림픽대로·반포IC"
+   ],
+   [
+    "하이엔드 오피스텔",
+    "현대엔지니어링 · 59·84㎡ + 펜트하우스 148실 · 100% 자주식 주차"
+   ]
+  ],
+  "price": "분양가: 15억대~",
+  "name": "사평대로12 건물명 인시그니아 반포",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/ins-building-full.jpg",
+  "tag": "강남 8학군 · 9호선 구반포역 · 반포 생활권",
+  "type": "오피스텔",
+  "scale": "지하 5층 ~ 지상 20층",
+  "count": "오피스텔 148실",
+  "address": "서울특별시 서초구 사평대로 12",
+  "sizes": [
+   "59A · 59.86㎡",
+   "84A·B·C · 84.94~84.99㎡",
+   "펜트하우스 별도 안내"
+  ],
+  "traffic": "구반포역 도보 · 여의도·고속터미널·종합운동장 직결",
+  "moveIn": "",
+  "parking": "219대"
+ },
+ "luca831": {
+  "id": "luca831",
+  "highlights": [
+   [
+    "강남역 더블역세권",
+    "2호선·신분당선 강남역 도보 약 2~3분"
+   ],
+   [
+    "강남 업무 중심",
+    "강남대로·테헤란로 GBD · 삼성타운·서초 법조타운"
+   ],
+   [
+    "하이엔드 설계",
+    "현대엔지니어링 · 지하 7층~지상 29층 337실 · 천장고 약 2.9m"
+   ],
+   [
+    "루프탑 라이프",
+    "루프탑 인피니티풀·가든 · 컨시어지(발레파킹·하우스키핑)"
+   ],
+   [
+    "개발 호재",
+    "롯데칠성·코오롱 부지 · 옛 정보사 부지 · 경부고속도로 지하화"
+   ]
+  ],
+  "price": "분양가: 14억대부터",
+  "name": "루카831",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/luca-hero.jpg",
+  "tag": "강남역 도보 2~3분 · 하이엔드 오피스텔 337실",
+  "type": "오피스텔",
+  "scale": "지하 7층 ~ 지상 29층 · 1개 동",
+  "count": "오피스텔 337실",
+  "address": "서울특별시 강남구 역삼동 831-11번지 일원",
+  "sizes": [
+   "50~71㎡",
+   "교육자료 기준"
+  ],
+  "traffic": "2호선·신분당선 강남역 도보 약 2~3분",
+  "moveIn": ""
+ },
+ "ph1603": {
+  "id": "ph1603",
+  "highlights": [
+   [
+    "교통",
+    "남부터미널역·교대역·서초역 트리플 생활권"
+   ],
+   [
+    "준공 후 분양",
+    "2025년 8월 사용승인 · 실물 보고 결정"
+   ],
+   [
+    "공간",
+    "전 세대 천장고 2.8m · 지하 커뮤니티·2층 갤러리"
+   ]
+  ],
+  "price": "분양가: 15억대~",
+  "name": "서초 PH1603",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/ph1603-building.jpg",
+  "tag": "남부터미널역 생활권 · 준공 후 분양",
+  "type": "도시형생활주택",
+  "scale": "지하 5층 ~ 지상 16층 · 1개 동",
+  "count": "도시형생활주택 124세대",
+  "address": "서울특별시 서초구 서초동 1603-56 외 5필지",
+  "sizes": [
+   "59A · 59.70㎡",
+   "59B · 59.79㎡",
+   "59GA · 59.57㎡",
+   "59PA · 59.63㎡",
+   "59PB · 59.63㎡",
+   "59C · 59.97㎡",
+   "127P · 127.16㎡"
+  ],
+  "traffic": "남부터미널역·교대역·서초역 트리플 생활권",
+  "moveIn": ""
+ },
+ "dk": {
+  "id": "dk",
+  "highlights": [
+   [
+    "역세권",
+    "4호선 신용산역 도보 약 8분 · 1호선·경의중앙선·KTX 용산역 이용"
+   ],
+   [
+    "투룸 설계",
+    "전용 약 29.6~33.8㎡ 2룸 3베이 · 5개 타입"
+   ],
+   [
+    "풀퍼니시드",
+    "이태리 주방가구 · 빌트인 가전 · 홈IoT"
+   ],
+   [
+    "용산 생활권",
+    "아이파크몰(이마트·CGV) · 용산 중심상권 · 하이브 사옥 인근"
+   ],
+   [
+    "자연환경",
+    "한강·노들섬·용산가족공원 · 용산공원 조성 예정"
+   ]
+  ],
+  "price": "원분양가: 9억~10억원",
+  "name": "DK밸리뷰 용산",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/dk.jpg",
+  "tag": "신용산역·용산역 생활권 · 투룸 오피스텔",
+  "type": "오피스텔",
+  "scale": "지하 2층 ~ 지상 20층 · 1개 동",
+  "count": "오피스텔 83실 + 도시형생활주택 24세대",
+  "address": "서울특별시 용산구 한강로3가 65-155",
+  "sizes": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "traffic": "4호선 신용산역 도보 약 8분 · 1호선·경의중앙선·KTX 용산역 이용",
+  "moveIn": ""
+ },
+ "riverfront": {
+  "id": "riverfront",
+  "highlights": [
+   [
+    "한강 프리미엄",
+    "한강과 맞닿은 입지 · 영구 한강 조망(일부 세대 제외)"
+   ],
+   [
+    "대단지 브랜드",
+    "푸르지오 2,432세대 대단지 · 약 3,000평 커뮤니티"
+   ],
+   [
+    "교통 계획",
+    "서울 5호선 김포 연장(예타 통과) · 인천2호선 연장(계획) · 김포한강로·48번 국도"
+   ]
+  ],
+  "price": "분양가: 6억대부터",
+  "name": "한강 푸르지오 리버프론트",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/rf-card.jpg",
+  "tag": "한강변 · 2,432세대 대단지",
+  "type": "아파트",
+  "scale": "지하 4층 ~ 지상 38층 · 12개 동",
+  "count": "아파트 2,432세대 (오피스텔 250실 별도)",
+  "address": "경기도 김포시 고촌읍 향산리 588-45 일원",
+  "sizes": [
+   "84㎡ (A~F)",
+   "106㎡ (A·B)",
+   "122㎡",
+   "180㎡ (A~C)"
+  ],
+  "traffic": "서울 5호선 김포 연장(예타 통과) · 인천2호선 연장(계획) · 김포한강로·48번 국도",
+  "moveIn": "2031년 1월 입주 예정"
+ },
+ "gochon": {
+  "id": "gochon",
+  "highlights": [
+   [
+    "신축 대단지",
+    "고촌을 새롭게 대표하는 1,297세대 자이 브랜드 대단지"
+   ],
+   [
+    "쾌속 교통",
+    "김포IC · 올림픽대로 · 강변북로 · 고촌역 골드라인(김포공항역 1정거장)"
+   ],
+   [
+    "파격 조건",
+    "1억원대 실입주 · 500만원 정계약서 · 회사대출 최대 30%"
+   ]
+  ],
+  "price": "분양가: 7억대~",
+  "name": "고촌센트럴자이",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/gochon-overview.jpg",
+  "tag": "1,297세대 자이 브랜드 대단지",
+  "type": "아파트",
+  "scale": "지하 2층 ~ 지상 16층 · 17개 동",
+  "count": "총 1,297세대",
+  "address": "경기도 김포시 고촌읍 신곡리 김포신곡6지구 A3BL",
+  "sizes": [
+   "63㎡",
+   "76A㎡",
+   "76B㎡",
+   "84A㎡",
+   "84B㎡",
+   "105㎡"
+  ],
+  "traffic": "김포IC · 올림픽대로 · 강변북로 · 고촌역 골드라인(김포공항역 1정거장)",
+  "moveIn": ""
+ },
+ "lewest": {
+  "id": "lewest",
+  "highlights": [
+   [
+    "마곡 최중심",
+    "주거·업무·행정·교통이 완벽한 마곡지구 중심 입지"
+   ],
+   [
+    "아파트형 평면",
+    "3룸 82.1% · APT 59~84㎡ 유사 타입 · 발코니 약 3~8평 제공"
+   ],
+   [
+    "캐슬 프리미엄 TOP7",
+    "트리플 역세권 · 직주근접 · 테라스 특화설계 · 커뮤니티"
+   ]
+  ],
+  "price": "분양가: 7억대~",
+  "name": "마곡 롯데캐슬 르웨스트",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/lewest-hero.jpg",
+  "tag": "마곡지구 최중심 · 오피스텔 876실",
+  "type": "오피스텔",
+  "scale": "지하 6층 ~ 지상 15층",
+  "count": "오피스텔 총 876실",
+  "address": "서울특별시 강서구 마곡중앙로 111",
+  "sizes": [
+   "45B",
+   "46A",
+   "57",
+   "69",
+   "78",
+   "82B",
+   "83A",
+   "91A",
+   "91B",
+   "103"
+  ],
+  "moveIn": ""
+ },
+ "gwacheon": {
+  "id": "gwacheon",
+  "highlights": [
+   [
+    "초역세권",
+    "4호선 정부과천청사역 도보 1분 · GTX-C(예정) · 과천~위례선(예정)"
+   ],
+   [
+    "풀퍼니시드",
+    "가구·가전 무상 제공(일부 타입 제외)"
+   ],
+   [
+    "수요 맞춤",
+    "1~2인 가구용 23~55㎡ 4개 타입"
+   ]
+  ],
+  "price": "분양가: 7억대부터",
+  "name": "과천청사역 한양수자인",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/gwacheon-hero.jpg",
+  "tag": "정부과천청사역 도보 1분 · 총 288실",
+  "type": "오피스텔",
+  "scale": "지하 7층 ~ 지상 22층",
+  "count": "오피스텔 288실 (일반분양 254실)",
+  "address": "경기도 과천시 별양동 1-15",
+  "sizes": [
+   "23㎡",
+   "50㎡",
+   "52㎡",
+   "55㎡"
+  ],
+  "traffic": "4호선 정부과천청사역 도보 1분 · GTX-C(예정) · 과천~위례선(예정)",
+  "moveIn": ""
+ },
+ "brighten": {
+  "id": "brighten",
+  "highlights": [
+   [
+    "파노라마 한강뷰",
+    "49층 스카이라인 · 도심에서 누리는 탁 트인 한강 조망"
+   ],
+   [
+    "여의도 중심 입지",
+    "5·9호선 여의도역 · 여의나루역 · GTX-B(예정) · 더현대·IFC몰 도보"
+   ],
+   [
+    "하이엔드 서비스",
+    "조·중식 서비스 · 하우스키핑 · 리무진 · 프리미엄 세차"
+   ]
+  ],
+  "price": "분양가: 30억대~",
+  "name": "브라이튼 여의도",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/brighton-hero.jpg",
+  "tag": "여의도 MBC 부지 · 49층 한강뷰 랜드마크",
+  "type": "아파트",
+  "scale": "지하 6층 ~ 지상 49층",
+  "count": "아파트 454세대",
+  "address": "서울특별시 영등포구 국제금융로 39",
+  "sizes": [
+   "84㎡",
+   "101㎡",
+   "113㎡",
+   "132㎡"
+  ],
+  "moveIn": ""
+ },
+ "thegrid": {
+  "id": "thegrid",
+  "highlights": [
+   [
+    "트리플 역세권",
+    "8호선·수인분당선 복정역 · 위례신사선(예정) · 위례선 트램"
+   ],
+   [
+    "첨단 업무지구",
+    "HMG 퓨처 콤플렉스 · 강남·판교 연결"
+   ],
+   [
+    "힐스테이트",
+    "현대건설 브랜드 · CLUB HILLS 커뮤니티"
+   ]
+  ],
+  "price": "계약금 1,000만원 정액제",
+  "name": "힐스테이트 송파더그리드",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/songpa-hero.jpg",
+  "tag": "복정역세권 · 오피스텔 1,393실",
+  "type": "오피스텔",
+  "scale": "지하 4층 ~ 지상 16층 · 10개 동",
+  "count": "오피스텔 1,393실",
+  "address": "서울특별시 송파구 위례중앙로 34",
+  "sizes": [
+   "34㎡",
+   "36㎡",
+   "42㎡",
+   "48㎡",
+   "50㎡",
+   "52㎡"
+  ],
+  "traffic": "8호선·수인분당선 복정역 · 위례신사선(예정) · 위례선 트램",
+  "moveIn": "2031년 1월 입주 예정"
+ },
+ "sangdong": {
+  "id": "sangdong",
+  "highlights": [
+   [
+    "상동역 생활권",
+    "7호선 상동역 1번 출구 인접 · 부천터미널·중동IC 이용"
+   ],
+   [
+    "완성된 인프라",
+    "상동호수공원 · 백화점·아울렛 · 병원 등 생활시설"
+   ],
+   [
+    "교육 환경",
+    "상일초·상일중과 상동 중심 학원가 생활권"
+   ]
+  ],
+  "price": "상담문의",
+  "name": "상동역 롯데캐슬 시그니처",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/sls-sl01-2.jpg",
+  "tag": "7호선 상동역 생활권 · 최고 49층 · 1,859세대",
+  "type": "아파트",
+  "scale": "지하 8층 ~ 지상 49층 · 7개 동",
+  "count": "총 1,859세대",
+  "address": "경기도 부천시 원미구 상동 540-1번지",
+  "sizes": [
+   "84A~F㎡",
+   "113A·B㎡",
+   "121㎡",
+   "153P·187P·192P"
+  ],
+  "moveIn": ""
+ },
+ "hanam": {
+  "id": "hanam",
+  "highlights": [
+   [
+    "역세권",
+    "지하철 5호선 연장 하남시청역 도보 10분 거리"
+   ],
+   [
+    "미래가치",
+    "3기 신도시 교산신도시·미사지구 개발 수혜"
+   ],
+   [
+    "특화설계",
+    "4Bay 판상형 아파트 · 전 호실 복층 오피스텔(천장고 약 3.8m)"
+   ]
+  ],
+  "price": "분양가: 7억 8천만원~",
+  "name": "하남시청역 성원상떼빌",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/hanam-perspective.jpg",
+  "tag": "5호선 하남시청역 · 아파트+복층 오피스텔",
+  "type": "주상복합",
+  "scale": "지하 5층 ~ 지상 19층",
+  "count": "아파트 29세대 · 오피스텔 78실 · 근린생활시설 40실",
+  "address": "경기도 하남시 신장동 438-10번지 외 4필지",
+  "sizes": [
+   "74A",
+   "119A",
+   "45A",
+   "45B"
+  ],
+  "traffic": "지하철 5호선 연장 하남시청역 도보 10분 거리",
+  "moveIn": ""
+ },
+ "unjeong": {
+  "id": "unjeong",
+  "highlights": [
+   [
+    "파주 최대 대단지",
+    "운정 최대 규모 3,250세대 단일 브랜드 아이파크"
+   ],
+   [
+    "메디컬클러스터",
+    "종합병원 사업자 공모 · 국립암센터 계약 체결"
+   ],
+   [
+    "계약 조건",
+    "계약금 1천만원(1차) · 10.15 대책 비규제 · 실거주 의무 없음"
+   ]
+  ],
+  "price": "84타입 5억대",
+  "name": "운정 아이파크 포레스트",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/unjeong-hero.jpg",
+  "tag": "파주 최대 3,250세대 · 메디컬클러스터",
+  "type": "아파트",
+  "scale": "지하 2층 ~ 지상 29층 · 25개 동",
+  "count": "총 3,250세대",
+  "address": "경기도 파주시 서패동 432번지 일원 (파주메디컬클러스터 도시개발구역 A2BL)",
+  "sizes": [
+   "63",
+   "74",
+   "84A",
+   "84B",
+   "84C",
+   "99",
+   "113",
+   "152-P",
+   "171-P",
+   "192-P",
+   "197-P"
+  ],
+  "moveIn": "2028년 12월 입주 예정"
+ },
+ "onam": {
+  "id": "onam",
+  "highlights": [
+   [
+    "오남역 초역세권",
+    "4호선 오남역 · 서울까지 단 2정거장 · 서울 주요 업무지구 30분대"
+   ],
+   [
+    "대단지",
+    "양지7지구 3개 단지 총 3,444세대(예정) · 최고 31층"
+   ],
+   [
+    "안심학세권",
+    "초중고 도보 3분 · 양지초 · 오남중 · 오남고"
+   ]
+  ],
+  "price": "상담문의",
+  "name": "오남역 서희스타힐스 여의재",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/onam-hero.jpg",
+  "tag": "4호선 오남역 초역세권 · 3,444세대",
+  "type": "아파트",
+  "scale": "최고 31층 · 3개 단지 34개 동",
+  "count": "총 3,444세대(예정)",
+  "address": "경기도 남양주시 오남읍 양지리 101번지 일원",
+  "sizes": [
+   "59A",
+   "59B",
+   "75",
+   "84"
+  ],
+  "traffic": "4호선 오남역 · 서울까지 단 2정거장 · 서울 주요 업무지구 30분대",
+  "moveIn": ""
+ },
+ "wonjong": {
+  "id": "wonjong",
+  "highlights": [
+   [
+    "초더블역세권",
+    "원종역 도보 1분 · 대장홍대선(예정) 환승역"
+   ],
+   [
+    "교통호재",
+    "GTX-B·D(예정) · S-BRT(예정) · 김포공항역 1정거장"
+   ],
+   [
+    "개발호재",
+    "오정군부대 개발(예정) · 대장신도시 · SK하이닉스 R&D센터(예정)"
+   ]
+  ],
+  "price": "상담문의",
+  "name": "원종역 중앙하이츠",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/wonjong-hero.jpg",
+  "tag": "원종역 도보 1분 · 초더블역세권",
+  "type": "아파트",
+  "scale": "아파트 · 오피스텔",
+  "count": "아파트 172세대 (11개 타입)",
+  "address": "경기도 부천시 오정구 원종동 일원 (원종역 인근)",
+  "sizes": [
+   "69A",
+   "69Aa",
+   "68B",
+   "68C",
+   "63D",
+   "60E",
+   "59Ea",
+   "68F",
+   "66G",
+   "65Ga",
+   "63H"
+  ],
+  "traffic": "원종역 도보 1분 · 대장홍대선(예정) 환승역",
+  "moveIn": ""
+ },
+ "celstone": {
+  "id": "celstone",
+  "highlights": [
+   [
+    "대림역 생활권",
+    "2·7호선 대림역 · 구로구청 · 고려대 구로병원"
+   ],
+   [
+    "전 타입 복층",
+    "A·B·C 3개 타입 · 알파공간 제공"
+   ],
+   [
+    "계약 조건",
+    "계약금 5% · 중도금 50% 무이자 가능 · 잔금 45%"
+   ]
+  ],
+  "price": "상담문의",
+  "name": "씨엘스톤 더 써밋 구로구청",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/clestone-hero.jpg",
+  "tag": "대림역 2·7호선 생활권 · 전 타입 복층",
+  "type": "오피스텔",
+  "scale": "지하 1층 ~ 지상 20층",
+  "count": "오피스텔 총 152실",
+  "address": "서울특별시 구로구 구로동 98-2번지",
+  "sizes": [
+   "A 29.93㎡",
+   "B 29.85㎡",
+   "C 59.72㎡"
+  ],
+  "moveIn": "2028년 9월 예정"
+ },
+ "starsella": {
+  "id": "starsella",
+  "highlights": [
+   [
+    "스타필드 청라 앞",
+    "돔구장 복합쇼핑몰 스타필드 청라(27년 예정) · 코스트코"
+   ],
+   [
+    "의료·금융 개발",
+    "서울아산병원 청라(29년 개원 목표) · 하나금융타운"
+   ],
+   [
+    "계약 조건",
+    "계약금 0원(금융 혜택 시) · 중도금 60% 무이자 · 전매 가능"
+   ]
+  ],
+  "price": "상담문의",
+  "name": "푸르지오 스타셀라49",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/starsella-sunset.jpg",
+  "tag": "청라 C18BL · 최고 49층 · 스타필드 청라 앞",
+  "type": "오피스텔",
+  "scale": "지하 5층 ~ 지상 49층 · 2개 동",
+  "count": "총 522실",
+  "address": "인천광역시 서구 청라동 6-7, 6-8번지 (청라국제도시 C18BL)",
+  "sizes": [
+   "36평 A",
+   "35평 B",
+   "34평 C"
+  ],
+  "moveIn": ""
+ },
+ "kaive": {
+  "id": "kaive",
+  "highlights": [
+   [
+    "서울 3정거장",
+    "김포공항역 3정거장 · 마곡나루역 4정거장 · 박촌역"
+   ],
+   [
+    "단지 앞 학세권",
+    "유치원·초·중학교(예정) 한 걸음"
+   ],
+   [
+    "계양벼리 공원",
+    "약 1km 선형 문화공원(예정) 바로 앞"
+   ]
+  ],
+  "price": "7억대부터",
+  "name": "계양신도시 카이브 유보라",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/kaive-hero.jpg",
+  "tag": "계양신도시 첫 민간분양 · 서울 3정거장",
+  "type": "아파트",
+  "scale": "지하 2층 ~ 지상 15층",
+  "count": "AC3BL 614세대 · AC4BL 496세대",
+  "address": "인천광역시 계양구 동양동 458-3번지 일원 (계양 테크노밸리 AC3BL·AC4BL)",
+  "sizes": [
+   "84A",
+   "84B",
+   "84C",
+   "84D",
+   "84E",
+   "92A",
+   "93A",
+   "93B"
+  ],
+  "moveIn": "2029년 8월 예정"
+ },
+ "hwaseo": {
+  "id": "hwaseo",
+  "highlights": [
+   [
+    "호수 옆 입지",
+    "서호공원 축만제 호수 · 여기산공원 숲 산책로"
+   ],
+   [
+    "광역 교통",
+    "1호선 화서역 · 신분당선(예정) · GTX-C 수원역"
+   ],
+   [
+    "계약 조건",
+    "계약금 2천만원 정액 · 중도금 60% 무이자 · 발코니 무상"
+   ]
+  ],
+  "price": "상담문의",
+  "name": "화서역 호수공원 아너스빌",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/hwaseo-g3.jpg",
+  "tag": "서호공원 호수 옆 · 화서역 · 476세대",
+  "type": "아파트",
+  "scale": "지상 최고 15층 · 7개 동",
+  "count": "총 476세대",
+  "address": "경기도 수원시 화서역·서호공원 인근",
+  "sizes": [
+   "84A",
+   "84B",
+   "84C",
+   "84D",
+   "84E",
+   "94A",
+   "94B",
+   "99A"
+  ],
+  "traffic": "1호선 화서역 · 신분당선(예정) · GTX-C 수원역",
+  "moveIn": "2029년 10월 예정"
+ },
+ "zienheim": {
+  "id": "zienheim",
+  "highlights": [
+   [
+    "사우역 역세권",
+    "김포골드라인 사우역 도보 약 5분"
+   ],
+   [
+    "명문학세권",
+    "김포고·김포여중 도보 · 학원 약 81개 밀집"
+   ],
+   [
+    "장릉 숲세권",
+    "유네스코 세계문화유산 장릉 숲길 인접"
+   ]
+  ],
+  "price": "상담문의",
+  "name": "사우역 지엔하임",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/zienheim-persp.jpg",
+  "tag": "김포골드라인 사우역 역세권 · 385세대",
+  "type": "아파트",
+  "scale": "지하 3층 ~ 지상 20층 · 9개 동",
+  "count": "총 385세대",
+  "address": "경기도 김포시 사우동 사우4구역 공동1블록",
+  "sizes": [
+   "84A",
+   "84B",
+   "84C",
+   "101A",
+   "101B",
+   "124P",
+   "133P",
+   "141P",
+   "151P"
+  ],
+  "traffic": "김포골드라인 사우역 도보 약 5분",
+  "moveIn": "2029년 4월 예정"
+ },
+ "clav60": {
+  "id": "clav60",
+  "highlights": [
+   [
+    "여의도 중심",
+    "국회 · 한국거래소 · 금융감독원 · KBS 인접"
+   ],
+   [
+    "WORK & STAY",
+    "컨실드 도어 오피스 존 · 소셜 라운지 · 회의룸"
+   ],
+   [
+    "60인의 특권",
+    "운영 서비스 1년 무상 · 바우처 최대 2천만원 · 중도금 무이자"
+   ]
+  ],
+  "price": "상담문의",
+  "name": "더 클라브 60",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/clav60-tower.jpg",
+  "tag": "여의도 WORK & STAY · 60실 하이엔드",
+  "type": "오피스텔",
+  "scale": "지하 4층 ~ 지상 13층 · 1개 동",
+  "count": "오피스텔 60호실",
+  "address": "서울특별시 영등포구 여의도동 14-23",
+  "sizes": [
+   "31㎡",
+   "51㎡",
+   "59㎡",
+   "84㎡"
+  ],
+  "moveIn": ""
+ },
+ "roche": {
+  "id": "roche",
+  "highlights": [
+   [
+    "서울원 중심",
+    "광운대역세권 서울원 복합개발 · 호텔·쇼핑몰·오피스"
+   ],
+   [
+    "웰니스 라이프",
+    "메디컬 · 스마트 · 커뮤니티 · 컨시어지 서비스"
+   ],
+   [
+    "라이프 멤버십",
+    "IPARK 리조트 · 호텔 · 아이파크몰 프리미엄 멤버십"
+   ]
+  ],
+  "price": "상담문의",
+  "name": "서울원 파크로쉬",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/roche-hero.jpg",
+  "tag": "서울원 웰니스 레지던스 · 최고 49층 768세대",
+  "type": "시니어 레지던스",
+  "scale": "지하 3층 ~ 지상 49층 · 2개동",
+  "count": "총 768세대",
+  "address": "서울특별시 노원구 화랑로45길 145 일원 (서울원)",
+  "sizes": [
+   "70",
+   "73",
+   "80"
+  ],
+  "moveIn": ""
+ },
+ "bluming": {
+  "id": "bluming",
+  "highlights": [
+   [
+    "천안삼거리공원",
+    "공원 앞 숲세권 · 천안 도심 접근"
+   ],
+   [
+    "HUG 보증",
+    "주택도시보증공사 임대보증금 전액 변제 가능"
+   ],
+   [
+    "세금 부담 없음",
+    "취득세·양도세·종부세 부담 없이 10년 거주"
+   ]
+  ],
+  "price": "상담문의",
+  "name": "천안삼거리공원 벽산블루밍",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/bluming-aerial.jpg",
+  "tag": "10년 장기일반 민간임대 · 758세대",
+  "type": "민간임대 아파트",
+  "scale": "지하 2층 ~ 지상 25층 · 9개 동",
+  "count": "공동주택 758세대",
+  "address": "충청남도 천안시 동남구 삼룡동 218-1번지 일원 (삼룡2지구 1BL)",
+  "sizes": [
+   "65A",
+   "65B",
+   "84A"
+  ],
+  "moveIn": ""
+ },
+ "raon": {
+  "id": "raon",
+  "highlights": [
+   [
+    "중화역 초역세권",
+    "7호선 중화역 도보 2분 · 상봉역 KTX · GTX-B(예정)"
+   ],
+   [
+    "원스톱 인프라",
+    "코스트코 · 홈플러스 · 이마트 · CGV"
+   ],
+   [
+    "다양한 평면",
+    "소형부터 중대형 · 일부 펜트하우스(복층)"
+   ]
+  ],
+  "price": "상담문의",
+  "name": "중화역 라온프라이빗 센트로",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/raon-hero.jpg",
+  "tag": "7호선 중화역 초역세권 · 아파트 176세대 + 오피스텔 74실",
+  "type": "아파트 · 오피스텔",
+  "scale": "아파트 · 오피스텔 복합단지",
+  "count": "아파트 176세대(일반분양 113세대) · 오피스텔 74실",
+  "address": "서울특별시 중랑구 중화동 303-9번지 일대",
+  "sizes": [
+   "아파트 전용 45~126㎡",
+   "오피스텔 전용 20~59㎡"
+  ],
+  "traffic": "7호선 중화역 도보 2분 · 상봉역 KTX · GTX-B(예정)",
+  "moveIn": ""
+ },
+ "detre": {
+  "id": "detre",
+  "highlights": [
+   [
+    "호수뷰 프리미엄",
+    "옥정호수공원 바로 앞 · 최고 49층 · 유리난간 통창(일부 호실)"
+   ],
+   [
+    "초역세권",
+    "7호선 옥정중앙역(예정) 단지 직접 연결 협약"
+   ],
+   [
+    "멀티 발코니",
+    "양주옥정 최초 실내형 발코니 · 아파트 84㎡보다 넓은 공간"
+   ]
+  ],
+  "price": "상담문의",
+  "name": "옥정중앙역 디에트르 Ⅱ",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/detre-hero.jpg",
+  "tag": "7호선 옥정중앙역(예정) 직접 연결 · 최고 49층 호수뷰 · 오피스텔 853실",
+  "type": "주거형 오피스텔",
+  "scale": "지하 5층 ~ 지상 49층 · 18개 동 중 오피스텔 3개 동",
+  "count": "오피스텔 853실 (디에트르 메가시티 총 3,660세대)",
+  "address": "경기도 양주시 옥정동 962-9 외 1필지",
+  "sizes": [
+   "119㎡ OA · OB · OC"
+  ],
+  "traffic": "7호선 옥정중앙역(예정) 단지 직접 연결 협약",
+  "moveIn": ""
+ },
+ "brownstone": {
+  "id": "brownstone",
+  "highlights": [
+   [
+    "염창역 급행 역세권",
+    "9호선 급행 여의도 약 8분 · 신논현 약 23분"
+   ],
+   [
+    "목동 학원가 학세권",
+    "교육특구 목동 생활권"
+   ],
+   [
+    "용왕산 공세권",
+    "용왕산·달마을공원 인접"
+   ]
+  ],
+  "price": "5.6억~13.2억",
+  "name": "브라운스톤 목동",
+  "img": "https://brownstone-mokdong.vercel.app/images/bs/hero.jpg",
+  "tag": "9호선 염창역 역세권 · 85세대",
+  "type": "아파트",
+  "scale": "지하 2층 ~ 지상 5~10층 · 2개동",
+  "count": "총 85세대 (일반분양 29세대)",
+  "address": "서울특별시 양천구 목동 557번지 일원",
+  "sizes": [
+   "38",
+   "39",
+   "44",
+   "49",
+   "59",
+   "70",
+   "81",
+   "84B"
+  ],
+  "traffic": "9호선 급행 여의도 약 8분 · 신논현 약 23분",
+  "moveIn": "2027년 1월 예정"
+ },
+ "parkside": {
+  "id": "parkside",
+  "highlights": [
+   [
+    "용산공원 바로 앞",
+    "약 303만㎡ 용산공원과 맞닿은 입지 · 6호선 녹사평역 인근"
+   ],
+   [
+    "더파크사이드 클럽",
+    "로즈우드서울이 직접 운영하는 입주민 전용 어메니티 클럽"
+   ],
+   [
+    "MXD 복합단지",
+    "호텔 · 39,000㎡ 몰 · 330m 더파크사이드 웨이 · 아트&컬처 스페이스"
+   ]
+  ],
+  "price": "상담문의",
+  "name": "더파크사이드 스위트",
+  "img": "https://www.theparksideseoul.com/suites_resource/img/etc/home-visual.jpg",
+  "tag": "용산공원 정면 · 더파크사이드 서울 오피스텔 775실",
+  "type": "오피스텔",
+  "scale": "복합단지 지하 7층 ~ 지상 20층 · 11개 동",
+  "count": "오피스텔 4개동 775실",
+  "address": "서울특별시 용산구 이태원동 22-34 일대 (유엔사 부지)",
+  "sizes": [
+   "53~56㎡",
+   "61~69㎡",
+   "70~84㎡",
+   "94~105㎡",
+   "펜트 183~185㎡"
+  ],
+  "moveIn": "2027년 6월 예정"
+ },
+ "baekwoon": {
+  "id": "baekwoon",
+  "highlights": [
+   [
+    "한 단지 두 가지 상품",
+    "오피스텔 842실 + 스위트(노인복지주택) 536세대 · 1·2단지 총 1,378세대"
+   ],
+   [
+    "백운호수 자연환경",
+    "백운산·바라산·모락산에 둘러싸인 입지 · 호수 3km 둘레길 · 바라산 자연휴양림 약 5분"
+   ],
+   [
+    "클럽 포시즌",
+    "3,500여 평 규모 커뮤니티 · 라이프케어 프로그램 · 즉시 입주 가능"
+   ]
+  ],
+  "price": "분양가: 상담 시 안내",
+  "name": "백운호수 푸르지오 숲속의 아침",
+  "img": "https://baekwoonlakeprugio.com/theme/grape/img/behavior0.jpg",
+  "tag": "백운호수 자연 · 청계IC 인접 · 오피스텔 842실 + 스위트 536세대",
+  "type": "오피스텔 · 노인복지주택",
+  "scale": "1단지 지하 5층~지상 16층 · 2단지 지하 6층~지상 16층",
+  "count": "총 1,378세대 (오피스텔 842실 · 스위트 노인복지주택 536세대)",
+  "address": "경기도 의왕시 학의동 1195번지 일대(1단지) · 1193번지 일대(2단지)",
+  "sizes": [
+   "99㎡",
+   "119㎡A·B·C·D·E"
+  ],
+  "moveIn": ""
+ },
+ "deokgye": {
+  "id": "deokgye",
+  "highlights": [
+   [
+    "덕계역 역세권",
+    "1호선 덕계역 인근 · 회천신도시 입지"
+   ],
+   [
+    "대단지 1,595세대",
+    "49㎡ 304세대 · 84㎡ 985세대 · 122㎡ 306세대"
+   ],
+   [
+    "신영 · 대방",
+    "신영 지웰 엘리움 · 단지 배치도·커뮤니티·인테리어 안내"
+   ]
+  ],
+  "price": "분양가: 상담 시 안내",
+  "name": "양주 덕계역 신영 지웰 엘리움",
+  "img": "https://lh3.googleusercontent.com/98nASiT1WpjU2R7G5xbJKkRA3EHanDgeuiy5yNANGWDuEnRco8QFCSYuZDXsIkTR5nswdC6NhKNd-kZBPj2THmAFhnw4q02fLnqqhmQnwiKsvrJmn3uCPPM=w1920-h960-n",
+  "tag": "1호선 덕계역 인근 · 회천신도시 · 총 1,595세대",
+  "type": "아파트",
+  "scale": "총 1,595세대 대단지",
+  "count": "아파트 총 1,595세대",
+  "address": "경기도 양주시 회천신도시 일원 (1호선 덕계역 인근)",
+  "sizes": [
+   "49㎡",
+   "84㎡A·B·C",
+   "122㎡A·B"
+  ],
+  "traffic": "1호선 덕계역 인근 · 회천신도시 입지",
+  "moveIn": ""
+ },
+ "sharphigh": {
+  "id": "sharphigh",
+  "highlights": [
+   [
+    "정자역 더블 역세권",
+    "신분당선·수인분당선 정자역 도보권 · 판교·강남까지 환승 없이 이동(강남 10분대, 신사 20분대 안내)"
+   ],
+   [
+    "분당 중심 생활 인프라",
+    "신분당선 정자역 · 정자동 카페거리 · 분당중앙공원 · 현대백화점 · 분당서울대병원 · 학군 · 학원가"
+   ],
+   [
+    "프리미엄 커뮤니티",
+    "스카이라운지 · 스크린 골프 · 건식 사우나 · 게스트하우스 등 고품격 커뮤니티"
+   ]
+  ],
+  "price": "분양가: 상담 시 안내",
+  "name": "더샵 분당하이스트",
+  "img": "https://thesharphigh.taeboksolution.com/img_up/shop_pds/thesharphigh/build/option/sub01-011776242823.jpg",
+  "tag": "정자역 더블 역세권 · 총 1,149세대 · 일반분양 143세대",
+  "type": "아파트",
+  "scale": "총 1,149세대 대단지 (일반분양 143세대)",
+  "count": "총 1,149세대 중 일반분양 143세대",
+  "address": "경기도 성남시 분당구 정자동 90번지",
+  "sizes": [
+   "66㎡",
+   "74㎡",
+   "84㎡"
+  ],
+  "traffic": "신분당선·수인분당선 정자역 도보권 · 판교·강남까지 환승 없이 이동(강남 10분대, 신사 20분대 안내)",
+  "moveIn": ""
+ },
+ "theraum": {
+  "id": "theraum",
+  "highlights": [
+   [
+    "전 세대 복층 펜트하우스",
+    "층고 4.5m(상층부 1.8m) 복층 구조 · 6개 타입 · 실사용 약 91.68~113.64㎡"
+   ],
+   [
+    "건대입구역 더블 역세권",
+    "지하철 2·7호선 도보 약 2분 · 강남까지 2정거장(차량 10분대) · 롯데백화점·스타시티몰·이마트"
+   ],
+   [
+    "프리미엄 커뮤니티",
+    "인피니티 풀 · 건식 사우나 · 피트니스센터 · 다이닝 · 초미세먼지 차단 시스템"
+   ]
+  ],
+  "price": "분양가: 10.3억~",
+  "name": "건대 더 라움 펜트하우스",
+  "img": "https://lh3.googleusercontent.com/0kK6uhWliBn1kXKcfIkZ9m4tZIe2VSV1wAulp3lZhXMvsv4cLyL1wf65F-tKrhCsyelBBSLoeQyBhrEsGI4GC8_3ggkbb87NF4xMbDQO1Jzv_DbyxxcIxw=w1920-h953-n",
+  "tag": "건대입구역 더블 역세권 · 전 세대 복층 펜트하우스 · 층고 4.5m · 357세대",
+  "type": "오피스텔",
+  "scale": "지하 6층 ~ 지상 25층 · 2개 동",
+  "count": "오피스텔 총 357세대 (전 세대 복층)",
+  "address": "서울특별시 광진구 능동로 81 (자양동 2-3)",
+  "sizes": [
+   "58㎡",
+   "61㎡",
+   "67㎡",
+   "69㎡",
+   "72㎡",
+   "74㎡"
+  ],
+  "traffic": "지하철 2·7호선 도보 약 2분 · 강남까지 2정거장(차량 10분대) · 롯데백화점·스타시티몰·이마트",
+  "moveIn": ""
+ },
+ "insignia-retail": {
+  "id": "insignia-retail",
+  "highlights": [
+   [
+    "구반포역 도보권",
+    "9호선 구반포역 도보 약 5분 · 반포·방배 생활권"
+   ],
+   [
+    "배후 주거단지",
+    "반포 재건축 주거타운 약 8천 세대 · 방배 재건축 확대"
+   ],
+   [
+    "업종 상담",
+    "병원·음식점·편의점(담배소매인 지정 여부 호실별 확인)"
+   ],
+   [
+    "통매각 가능",
+    "개별 호실부터 상가 전체 통매각까지 상담"
+   ],
+   [
+    "분양가 협의",
+    "회사 보유분 금액 협의 가능 · 호실별 분양가 안내"
+   ]
+  ],
+  "price": "분양가: 13억~38.8억 (호실별·VAT 별도)",
+  "name": "사평대로12 상가 건물명 인시그니아반포",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/insretail-hero.jpg",
+  "tag": "구반포역 도보권 · 반포·방배 생활권 · 통매각 가능",
+  "type": "상가 · 근린생활시설",
+  "scale": "지하 1층 ~ 지상 1층 (근린생활시설 별동)",
+  "count": "상가 9호실 (1층 4호실 · 지하 1층 5호실)",
+  "address": "서울특별시 서초구 사평대로 12",
+  "sizes": [
+   "지상 1층 · 전용 24.67~32.34평",
+   "지하 1층 · 전용 22.62~80.49평"
+  ],
+  "moveIn": ""
+ },
+ "vl-lewest": {
+  "id": "vl-lewest",
+  "highlights": [
+   [
+    "트리플 역세권",
+    "5호선·9호선·공항철도 도보 이용 · 김포공항 5분 · 인천공항 40분"
+   ],
+   [
+    "호텔식 서비스",
+    "롯데호텔 운영 지원 · 호텔식·F&B·건강관리 등 약 60여 가지 서비스"
+   ],
+   [
+    "의료 · 공원 인접",
+    "이대서울병원·마곡 의료관광 특구 인근 · 약 15만평 보타닉 공원 인접"
+   ]
+  ],
+  "price": "입소보증금: 7억대~",
+  "name": "VL 르웨스트",
+  "img": "https://bunyang-alimi.com/outputs/portal/assets/vlw-hero.jpg",
+  "tag": "마곡 트리플 역세권 · 노인복지주택 810실",
+  "type": "시니어 레지던스",
+  "scale": "지하 6층 ~ 지상 15층 · 4개동",
+  "count": "노인복지주택 총 810실",
+  "address": "서울특별시 강서구 마곡동 마곡도시개발사업지구 CP3-1블록",
+  "sizes": [
+   "51",
+   "79A",
+   "79B",
+   "79C",
+   "81",
+   "97A",
+   "97B",
+   "97C",
+   "103",
+   "149"
+  ],
+  "traffic": "5호선·9호선·공항철도 도보 이용 · 김포공항 5분 · 인천공항 40분",
+  "moveIn": ""
+ }
+};
+ const extra={
+  "tiamo": {
+    "규모": "523실 · 3개동 · 지하3~지상46층 · 시공 SGC이테크건설",
+    "주차": "652대(오피스텔 597대)",
+    "입주": "준공 완료",
+    "교통": "7호선 커낼웨이역(예정) · 청라커낼웨이",
+    "대지면적": "10,685.00㎡",
+    "연면적": "91,210.66㎡"
+  },
+  "paragon": {
+    "규모": "845세대 · 8개동 · 지하2~지상29층 · 시공 라인산업",
+    "주차": "1,333대(세대당 약 1.58대)",
+    "입주": "일정 문의",
+    "교통": "회천중앙역 1호선(예정) · GTX-C 덕정역(예정)",
+    "대지면적": "51,520.00㎡",
+    "연면적": "155,130.04㎡"
+  },
+  "firstworld": {
+    "규모": "아파트 999세대 · 오피스텔 308실(201동, 지상 48층) · 총 5개동 · 지하8~지상49층",
+    "주차": "오피스텔 422대(실당 1.37대, 전체 2,027대)",
+    "입주": "2029년 8월 예정",
+    "교통": "상봉역 7호선·경의중앙선·경춘선·KTX·GTX-B(예정) · 망우역",
+    "대지면적": "22,698.50㎡",
+    "연면적": "291,688.39㎡",
+    "시공": "포스코이앤씨"
+  },
+  "metroble": {
+    "규모": "주거형 오피스텔 189실 · 2개 동 · 지하 6층~지상 34층 · 시공 현대엔지니어링",
+    "주차": "총 350대 (오피스텔 280대 · 근린생활시설 70대)",
+    "입주": "2031년 3월 예정",
+    "교통": "8호선 단대오거리역 7번 출구 앞 · 성남 법조타운(예정) 인접",
+    "대지면적": "사업부지 3,612.20㎡ (오피스텔 2,923.01㎡)",
+    "연면적": "50,100.12㎡ (전체)"
+  },
+  "feliz": {
+    "규모": "총 1,252세대 · 일반분양 414세대 · 4개동 · 지하6~지상49층 · 시공 양우건설(주)",
+    "주차": "총 1,870대 (공동주택 1,702대)",
+    "입주": "2031년 1월 입주 예정",
+    "교통": "1호선 의정부역 · 의정부경전철 · 교외선",
+    "대지면적": "21,968.50㎡",
+    "연면적": "238,496.14㎡"
+  },
+  "oceanpark": {
+    "규모": "총 1,949세대 · 일반분양 1,006세대 · 9개동 · 지하2~지상49층 · 시공 아이파크현대산업개발·현대건설·포스코이앤씨",
+    "주차": "총 2,660대",
+    "입주": "2030년 4월 입주 예정",
+    "교통": "학익역(예정) · KTX송도역(예정) · GTX-B청학역(예정) · 능해IC-제2경인고속도로"
+  },
+  "elif": {
+    "규모": "총 338세대 · 지하 2층~지상 25층 · 4개 동 · 계룡건설",
+    "입주": "2029년 8월 예정",
+    "교통": "시흥거모지구 · 신길온천역(4호선·수인분당선)",
+    "시공": "계룡건설",
+    "대지면적": "19,728㎡",
+    "연면적": "55,214.31㎡"
+  },
+  "hyangnam": {
+    "규모": "총 1,542세대 · 지하 3층~지상 29층 · 17개 동 · 롯데건설",
+    "주차": "아파트 2,236대",
+    "입주": "2029년 12월 예정",
+    "교통": "향남읍 상신리 · 서해선 향남역 · 서해안고속도로 발안IC",
+    "시공": "롯데건설"
+  },
+  "grove": {
+    "규모": "총 933세대 · 지하 2층~지상 29층 · 7개 동 · KCC건설",
+    "입주": "2029년 6월 예정",
+    "교통": "향남읍 하길리 · 서해선 향남역 · 풍경공원",
+    "시공": "KCC건설",
+    "대지면적": "53,119㎡",
+    "연면적": "162,010.53㎡"
+  },
+  "artpalace": {
+    "규모": "총 835세대 중 일반분양 146세대 · 2개 동 · 지하 5층~지상 최고 36층 · 시공 롯데건설",
+    "입주": "2027년 2월 입주 예정",
+    "교통": "3호선 남부터미널역 · 예술의전당 맞은편",
+    "시공": "롯데건설",
+    "주차": "449대"
+  },
+  "sangok": {
+    "규모": "총 2,706세대 · 지하 3층~지상 33층 · 20개 동 · GS건설, 현대건설, 코오롱글로벌",
+    "주차": "아파트 3,831대",
+    "입주": "2029년 12월 예정",
+    "교통": "부평구 산곡동 · 7호선 산곡역 5·6번 출구 앞 · 7호선 청라 연장(계획)",
+    "시공": "GS건설 · 현대건설 · 코오롱글로벌",
+    "연면적": "394,760.10㎡"
+  },
+  "gmshops": {
+    "규모": "아파트 총 2,878세대 / 최고 37층, 18개동 · 근린생활시설 총 70호실 / 일반분양 49실",
+    "시공": "GS건설 · 현대건설 · SK에코플랜트",
+    "입점": "2027년 7월 예정"
+  },
+  "foredu": {
+    "규모": "총 572세대 · 지하 2층~지상 29층 · 6개 동 · 제일건설",
+    "주차": "아파트 858대",
+    "입주": "2029년 11월 예정",
+    "교통": "광주시 탄벌동 탄벌A지구 · 이배재로·회안대로 · 수서~광주 복선전철(예정)",
+    "시공": "제일건설"
+  },
+  "parkfore": {
+    "규모": "총 482세대 · 지하 2층~지상 14층 · 10개 동",
+    "입주": "2024년 12월 준공",
+    "교통": "서호·여기산공원 인근 · 수원역·서수원버스터미널 이용",
+    "시공": "현대엔지니어링㈜"
+  },
+  "seonyu": {
+    "규모": "오피스텔 69실 · 도시형생활주택 29세대 · 1개동 · 지하1~지상14층",
+    "입주": "2027년 3월 준공 예정",
+    "교통": "9호선 선유도역 약 450m · 5호선 양평역 · 2호선 당산역",
+    "대지면적": "1,091.80㎡",
+    "연면적": "4,022.61㎡",
+    "주차": "49대(오피스텔 34대 · 도시형생활주택 15대)",
+    "시공": "시행사 직영 시공 · 선시공 후분양"
+  },
+  "arkoffice": {
+    "규모": "오피스텔 987실(301~303동, 지상 49층) · 아파트 868세대 · 총 1,855가구 · 지하 5층~지상 49층 6개 동",
+    "주차": "오피스텔 1,695대(실당 약 1.7대, 전체 3,124대)",
+    "입주": "2031년 8월 예정",
+    "교통": "청라국제업무단지 · 7호선 국제업무단지역(예정) · 공항철도 청라국제도시역",
+    "시공": "대우건설",
+    "대지면적": "35,306㎡",
+    "연면적": "424,558.07㎡(오피스텔 245,645.48㎡)"
+  },
+  "arkapt": {
+    "규모": "아파트 868세대(201~203동, 지상 44층) · 오피스텔 987실 · 총 1,855가구 · 지하 5층~지상 49층 6개 동",
+    "주차": "아파트 1,389대(세대당 약 1.6대, 전체 3,124대)",
+    "입주": "2031년 8월 예정",
+    "교통": "청라국제업무단지 · 7호선 국제업무단지역(예정) · 공항철도 청라국제도시역",
+    "시공": "대우건설",
+    "대지면적": "35,306㎡",
+    "연면적": "424,558.07㎡(아파트 173,952.75㎡)"
+  },
+  "js-tower": {
+    "규모": "오피스텔 150실 · 지하5~지상14층",
+    "주차": "총 112대 (기계식 76대 · 자주식 36대)",
+    "입주": "준공 완료",
+    "교통": "7호선 신풍역 도보 6분 · 신안산선 신풍역(예정)",
+    "대지면적": "1,747.60㎡",
+    "연면적": "13,512.35㎡"
+  }
+};
+ const project=typeof projectInfo==='object'&&projectInfo?projectInfo:directory[section.id.slice('overview-'.length)];
+ if(!project)return;
+ const values=new Map();
+ const clean=node=>node?.innerText?.trim().replace(/\s+/g,' ')||node?.textContent?.trim();
+ const old=section.querySelector('dl,table');
+ for(const label of old?.querySelectorAll('dt,th')||[]){
+  const value=clean(label.nextElementSibling);
+  if(value)values.set(clean(label),value)
+ }
+ for(const [key,value] of Object.entries(extra[project.id]||{}))values.set(key,value);
+ const take=(...keys)=>{
+  let result='';
+  for(const key of keys){if(values.has(key)){result=result||values.get(key);values.delete(key)}}
+  return result
+ };
+ const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text)node.textContent=text;return node};
+ const block=el('div','ov-columns'),intro=el('div','ov-intro'),facts=el('div','ov-facts');
+ facts.setAttribute('role','table');facts.setAttribute('aria-label','사업개요');
+ const row=(key,value)=>{
+  if(!value)return;
+  const line=el('div'),label=el('span','',key),info=el('b','',value);
+  line.setAttribute('role','row');label.setAttribute('role','rowheader');info.setAttribute('role','cell');
+  line.append(label,info);facts.append(line)
+ };
+ const title=project.id==='byeolnae'?'자이 브랜드타운 안의 오피스텔':project.name;
+ const img=el('img');img.alt=project.name+' 대표 이미지';img.decoding='async';
+ const alternate=[...root.querySelectorAll('img')].find(node=>node.src&&node.src!==project.img&&!node.closest('nav,button,form,footer')&&node.alt?.match(/조감도|투시도|전경|외관|대표/));
+ img.onerror=()=>{if(alternate&&img.src!==alternate.src)img.src=alternate.src;else img.hidden=true};
+ img.src=project.img;
+ intro.append(img,el('strong','',title),el('span','',project.id==='byeolnae'?'별내역 8호선·경춘선 도보권, 전용 59·84·92㎡ 세 가지 면적 구성':project.tag));
+ const same=[...section.querySelectorAll('figure')].find(f=>f.querySelector('img')?.src===img.src);
+ if(same)same.remove();
+ const originalName=take('현장명','단지명','사업명');
+ const type=take('용도','유형');
+ row('상품유형',type||project.type);
+ row('위치',take('위치','현장 주소','대지위치','공급위치','사업지')||project.address);
+ const size=take('규모','건축규모','단지규모','건설규모');
+ values.delete('공급 규모'); const units=take('공급규모','세대수','공급');
+ const builder=take('시공');
+ const scale=[size||project.scale,units||(!size?project.count:''),builder&&!size.includes(builder)?'시공 '+builder:''].filter(Boolean);
+ row('규모',scale.join(' · '));
+ row('타입',take('타입','주택형')||project.sizes.join(' · '));
+ row('주차',take('주차','주차대수','주차계획')||project.parking);
+ row('입주',take('입주','입주예정','입주시기')||project.moveIn);
+ row('교통',take('교통')||project.traffic);
+ const area=take('대지면적 / 연면적')?.split(' / ')||[];
+ row('대지면적',take('대지면적')||area[0]);row('연면적',take('연면적')||area[1]);
+ if(originalName&&!originalName.startsWith(project.name)&&project.id!=='insignia')row('사업명',originalName);
+ for(const [key,value] of values)row(key,value);
+ section.classList.add('project-overview');
+ block.append(intro,facts);
+ old?.remove();
+ section.querySelector(':scope>h2').after(block);finishDetail(project,section,el);
+}
+formatOverview(sections.overview);
+
  const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  while(walk.nextNode()){
   const t=walk.currentNode;if(t.parentElement.closest('script,style,svg,textarea'))continue;
