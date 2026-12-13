@@ -1,0 +1,45 @@
+name: Compare public production sources
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/portal-baseline.yml']
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  compare:
+    if: github.sha != '' && github.repository == 'jihyenara1004/bunyang-alimi'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::801178768218:role/BunyangPortalGitHubPublish
+          aws-region: ap-southeast-2
+          role-duration-seconds: 900
+      - name: Snapshot published web files on a review branch only
+        run: |
+          set -euo pipefail
+          python -m pip install -q boto3
+          python - <<'PY'
+          import boto3, concurrent.futures, pathlib, re, os
+          client=boto3.client('s3')
+          def compare(path):
+              bucket,key=('gdmetro-site-801178768218','index.html') if path.startswith('sites/') else ('bunyang-alimi-site-801178768218',path)
+              data=client.get_object(Bucket=bucket,Key=key)['Body'].read()
+              s=data.decode('utf8')
+              if not s.strip() or re.search(r'AKIA[A-Z0-9]{16}|-----BEGIN .*PRIVATE KEY|ghp_[a-zA-Z0-9]{36}',s): raise ValueError(path)
+              f=pathlib.Path(path)
+              if not f.exists() or f.read_bytes()!=data:
+                  print('Production difference:',path,len(data))
+                  f.parent.mkdir(exist_ok=True,parents=True)
+                  f.write_bytes(data)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+              list(pool.map(compare,["baekwoon/index.html","bluming/index.html","brighten/index.html","brownstone/index.html","byeolnae/index.html","celstone/index.html","cheongyak/calculator/index.html","cheongyak/index.html","clav60/index.html","clestone/index.html","deokgye/index.html","detre/index.html","dk/index.html","gdmetro/index.html","gochon/index.html","guide/index.html","gwacheon/index.html","hanam/index.html","hwaseo/index.html","index.html","insignia-retail/index.html","insignia/index.html","kaive/index.html","lewest/index.html","luca831/index.html","onam/index.html","outputs/portal/app.js","outputs/portal/cheongyak-data.json","outputs/portal/cheongyak.css","outputs/portal/cheongyak.js","outputs/portal/detail-view.js","outputs/portal/gd-interest-controls.css","outputs/portal/gd-interest-dialog.css","outputs/portal/gd-interest-dialog.js","outputs/portal/hero-v5.css","outputs/portal/home-bundle-1.css","outputs/portal/home-bundle-2.css","outputs/portal/home-search.css","outputs/portal/home-search.js","outputs/portal/index.html","outputs/portal/kakao-channel.css","outputs/portal/lead-form.js","outputs/portal/map-config.js","outputs/portal/mobile-cta.css","outputs/portal/portal-v2.css","outputs/portal/portal-v3.css","outputs/portal/portal-v4.css","outputs/portal/properties.js","outputs/portal/property-detail.css","outputs/portal/property-footer.css","outputs/portal/quick-actions.js","outputs/portal/readability-20261203.css","outputs/portal/site-detail-unified.css","outputs/portal/site-tools-20261203.js","outputs/portal/style.css","parkside/index.html","ph1603/index.html","properties/index.html","raon/index.html","riverfront/index.html","roche/index.html","sangdong/index.html","sharphigh/index.html","songpa/index.html","starsella/index.html","thegrid/index.html","theraum/index.html","unjeong/index.html","vl-lewest/index.html","wonjong/index.html","zienheim/index.html","outputs/portal/properties/gdmetro.html","sites/gdmetro/site/index.html"]))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f -- baekwoon/index.html bluming/index.html brighten/index.html brownstone/index.html byeolnae/index.html celstone/index.html cheongyak/calculator/index.html cheongyak/index.html clav60/index.html clestone/index.html deokgye/index.html detre/index.html dk/index.html gdmetro/index.html gochon/index.html guide/index.html gwacheon/index.html hanam/index.html hwaseo/index.html index.html insignia-retail/index.html insignia/index.html kaive/index.html lewest/index.html luca831/index.html onam/index.html outputs/portal/app.js outputs/portal/cheongyak-data.json outputs/portal/cheongyak.css outputs/portal/cheongyak.js outputs/portal/detail-view.js outputs/portal/gd-interest-controls.css outputs/portal/gd-interest-dialog.css outputs/portal/gd-interest-dialog.js outputs/portal/hero-v5.css outputs/portal/home-bundle-1.css outputs/portal/home-bundle-2.css outputs/portal/home-search.css outputs/portal/home-search.js outputs/portal/index.html outputs/portal/kakao-channel.css outputs/portal/lead-form.js outputs/portal/map-config.js outputs/portal/mobile-cta.css outputs/portal/portal-v2.css outputs/portal/portal-v3.css outputs/portal/portal-v4.css outputs/portal/properties.js outputs/portal/property-detail.css outputs/portal/property-footer.css outputs/portal/quick-actions.js outputs/portal/readability-20261203.css outputs/portal/site-detail-unified.css outputs/portal/site-tools-20261203.js outputs/portal/style.css parkside/index.html ph1603/index.html properties/index.html raon/index.html riverfront/index.html roche/index.html sangdong/index.html sharphigh/index.html songpa/index.html starsella/index.html thegrid/index.html theraum/index.html unjeong/index.html vl-lewest/index.html wonjong/index.html zienheim/index.html outputs/portal/properties/gdmetro.html sites/gdmetro/site/index.html
+          git diff --cached --stat
+          git commit -m "Snapshot current public site HTML and shared web files for comparison"
+          git push origin HEAD:refs/heads/portal-live-20261213
