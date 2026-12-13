@@ -73,6 +73,15 @@ def put(item):
     print('Published',p)
 def invalidate(bucket,paths):
     dist=CF[bucket]
+    paths=set(paths)
+    # CloudFront permits at most 15 in-progress wildcard paths. Collapse asset
+    # variants first; a full cache refresh handles larger page migrations.
+    assets={p for p in paths if p.startswith('/outputs/portal/assets/')}
+    if len(assets)>1:
+        paths.difference_update(assets)
+        paths.add('/outputs/portal/assets/*')
+    if sum('*' in p for p in paths)>15:
+        paths={'/*'}
     inv=cf.create_invalidation(DistributionId=dist,InvalidationBatch={
         'CallerReference':os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-'+dist,
         'Paths':{'Quantity':len(paths),'Items':sorted(paths)}})['Invalidation']['Id']
