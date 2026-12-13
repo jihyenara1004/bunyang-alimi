@@ -50,7 +50,7 @@ def compare(p):
     try:
         obj=s3.get_object(Bucket=bucket,Key=key)
     except ClientError as exc:
-        if not asset(p) or exc.response['ResponseMetadata']['HTTPStatusCode'] not in (403,404): raise
+        if not approved(p) or exc.response['ResponseMetadata']['HTTPStatusCode'] not in (403,404): raise
         if git('ls-tree',BASE,'--',p): raise
         return p,{'IfNoneMatch':'*'}
     current=obj['Body'].read()

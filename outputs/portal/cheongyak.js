@@ -20,13 +20,17 @@ function weekRange(today,offset){const mon=new Date(+today-((today.getUTCDay()+6
 const KAKAO_ICON=`<svg class="cy-kakao-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.85 1.86 5.35 4.67 6.77-.2.75-.74 2.7-.85 3.12-.13.52.19.51.4.37.17-.11 2.62-1.78 3.68-2.5.69.1 1.39.15 2.1.15 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>`;
 function kakao(d,label){const u=safeUrl(d.kakaoUrl);return u?`<a class="cy-kakao" href="${E(u)}" target="_blank" rel="noopener">${KAKAO_ICON}<span>${label}</span></a>`:`<span class="cy-kakao is-off">카카오톡 채널 준비 중</span>`}
 function row(it,today){const k=status(it,today);const b=it.applyEnd&&it.applyEnd!==it.applyStart?' ~ '+fmt(it.applyEnd):'';
- return`<li><span class="cy-badge cy-${k.key}">${k.label}</span><b>${E(it.name)}${it.confirmed?'':'<small class="cy-tag">예정</small>'}</b><span class="cy-r">${E(regionOf(it))}</span><span class="cy-d">접수 ${it.applyStart?E(fmt(it.applyStart)+b):'확인 중'}</span><span class="cy-w">발표 ${it.winnerDate?E(fmt(it.winnerDate)):'확인 중'}</span></li>`}
+ return`<li><span class="cy-badge cy-${k.key}">${k.label}</span><b>${safeUrl(it.source)?`<a href="${E(it.source)}" target="_blank" rel="noopener noreferrer">${E(it.name)}</a>`:E(it.name)}${it.confirmed?'':'<small class="cy-tag">예정</small>'}</b><span class="cy-r">${E(regionOf(it))}</span><span class="cy-d">접수 ${it.applyStart?E(fmt(it.applyStart)+b):'확인 중'}</span><span class="cy-w">발표 ${it.winnerDate?E(fmt(it.winnerDate)):'확인 중'}</span></li>`}
 const order=(a,b)=>(parse(a.applyStart)||0)-(parse(b.applyStart)||0);
 
+function updateNote(d,today){
+ const last=parse(d.updated),stale=last&&(+today-+last)>2*DAY;
+ return d.updated?'청약홈 동기화 '+d.updated.replace(/-/g,'.')+(stale?' · 갱신이 지연되고 있습니다. 청약홈에서 최신 공고를 확인해 주세요.':' · 최종 일정은 청약홈 공고로 확인해 주세요.'):'일정을 불러오지 못했습니다. 청약홈에서 확인해 주세요.';
+}
 function pageMode(d,list){
  const today=kst(),items=(d.items||[]).slice();
  const st={region:'전체',type:'전체',period:'upcoming'};
- const upd=document.getElementById('cy-updated');if(upd)upd.textContent=d.updated?`마지막 수정 ${d.updated.replace(/-/g,'.')} · 최종 일정은 청약홈 공고로 확인해 주세요`:'청약일정 준비 중';
+ const upd=document.getElementById('cy-updated');if(upd)upd.textContent=updateNote(d,today);
  const side=document.getElementById('cy-alert-side');if(side)side.innerHTML=kakao(d,'카카오톡 채널 추가<br>신규 분양현장 소식 보기');
  const count=document.getElementById('cy-count');
  const search=document.getElementById('cy-search');
@@ -76,15 +80,14 @@ function initCalc(form){
 const list=document.getElementById('cy-list'),calc=document.getElementById('cc-form');
 
 function homeMode(d){
- const after=document.getElementById('featured'),today=kst();if(!after)return;
+ const after=document.getElementById('map'),today=kst();if(!after)return;
  // 홈에는 6곳만 보이고, "전체보기"는 청약일정 전체 페이지(/cheongyak/)로 이동. 그 아래에 청약 가점 계산 코너.
  const SHOW=6;
  const all=(d.items||[]).filter(it=>['soon','open','wait'].includes(status(it,today).key)).sort(order);
- if(!all.length)return;
- const homeRow=it=>{const k=status(it,today);return`<li><span class="cy-badge cy-${k.key}">${k.label}</span><b>${E(it.name)}</b><span>${E(regionOf(it))}</span><span>${E(fmt(it.applyStart))}${it.applyEnd&&it.applyEnd!==it.applyStart?' ~ '+E(fmt(it.applyEnd)):''}</span></li>`};
+ const homeRow=it=>{const k=status(it,today);return`<li><span class="cy-badge cy-${k.key}">${k.label}</span><b>${safeUrl(it.source)?`<a href="${E(it.source)}" target="_blank" rel="noopener noreferrer">${E(it.name)}</a>`:E(it.name)}</b><span>${E(regionOf(it))}</span><span>${E(fmt(it.applyStart))}${it.applyEnd&&it.applyEnd!==it.applyStart?' ~ '+E(fmt(it.applyEnd)):''}</span></li>`};
  const rows=all.slice(0,SHOW);
  const s=document.createElement('section');s.id='cy-home';s.className='section cy-home';
- s.innerHTML=`<div class="section-heading"><div><h2><span class="cy-sq" aria-hidden="true">■</span> 이번 주 청약일정</h2><p class="muted">최종 일정은 청약홈 공고로 확인해 주세요.</p></div><a href="/cheongyak/?view=all" class="all-sites">전체보기</a></div><label class="listing-search cy-home-search" for="cy-home-search">단지 이름으로 검색<input id="cy-home-search" type="search" placeholder="예: 운정, 고덕" autocomplete="off"></label><div class="cy-group cy-home-regions" role="group" aria-label="지역"><span>지역</span><button type="button" data-cy-region="전체" aria-pressed="true">전체</button><button type="button" data-cy-region="서울" aria-pressed="false">서울</button><button type="button" data-cy-region="경기" aria-pressed="false">경기</button><button type="button" data-cy-region="인천" aria-pressed="false">인천</button><button type="button" data-cy-region="기타" aria-pressed="false">그 외</button></div><div class="cy-home-body"><ul class="cy-home-list" id="cy-home-list">${rows.map(homeRow).join('')}</ul><div class="cy-home-alert">${kakao(d,'카카오톡 채널 추가<br>신규 분양현장 소식 보기')}</div></div>`;
+ s.innerHTML=`<div class="section-heading"><div><h2><span class="cy-sq" aria-hidden="true">■</span> 청약일정</h2><p class="muted">${E(updateNote(d,today))}</p></div><a href="/cheongyak/?view=all" class="all-sites">전체보기</a></div><label class="listing-search cy-home-search" for="cy-home-search">단지 이름으로 검색<input id="cy-home-search" type="search" placeholder="예: 운정, 고덕" autocomplete="off"></label><div class="cy-group cy-home-regions" role="group" aria-label="지역"><span>지역</span><button type="button" data-cy-region="전체" aria-pressed="true">전체</button><button type="button" data-cy-region="서울" aria-pressed="false">서울</button><button type="button" data-cy-region="경기" aria-pressed="false">경기</button><button type="button" data-cy-region="인천" aria-pressed="false">인천</button><button type="button" data-cy-region="기타" aria-pressed="false">그 외</button></div><div class="cy-home-body"><ul class="cy-home-list" id="cy-home-list">${rows.length?rows.map(homeRow).join(''):'<li class="cy-empty">표시할 최신 일정이 없습니다. <a href="https://www.applyhome.co.kr/ai/aib/selectSubscrptCalenderView.do" target="_blank" rel="noopener noreferrer">청약홈 일정 확인</a></li>'}</ul><div class="cy-home-alert">${kakao(d,'카카오톡 채널 추가<br>신규 분양현장 소식 보기')}</div></div>`;
  after.insertAdjacentElement('afterend',s);
  // 이름으로 검색: 입력하면 6곳 제한 없이 일치하는 일정을 모두 표시, 지우면 처음 6곳
  const hs=s.querySelector('#cy-home-search'),hl=s.querySelector('#cy-home-list');

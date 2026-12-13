@@ -1,0 +1,170 @@
+"""Refresh licensed AptGallery content and public ApplyHome notices; fail closed."""
+import argparse, copy, datetime as dt, hashlib, html, json, re, time, urllib.parse, urllib.request
+from pathlib import Path
+from bs4 import BeautifulSoup
+
+ROOT = Path(__file__).resolve().parents[1]
+ORIGIN = 'https://aptgallery.kr'
+APPLY = 'https://www.applyhome.co.kr/ai/aia/'
+KST = dt.timezone(dt.timedelta(hours=9))
+NAV = '<a href="/#featured">분양정보</a><a href="/#map">분양지도</a><a href="/cheongyak/">청약일정</a><a href="/news/">분양뉴스</a><a href="/guide/">분양가이드</a>'
+
+def fetch(url):
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent':'BunyangAlimiContentSync/1.0 (+https://bunyang-alimi.com/)'})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                if r.status != 200: raise ValueError('HTTP '+str(r.status))
+                return BeautifulSoup(r.read().decode('utf-8'), 'html.parser')
+        except Exception:
+            if attempt == 2: raise
+            time.sleep(2*(attempt+1))
+
+def safe_url(value, origin=ORIGIN):
+    u = urllib.parse.urljoin(origin, value)
+    return u if urllib.parse.urlsplit(u).scheme == 'https' else ''
+
+def article_body(page):
+    article = page.select_one('article.article-wrap')
+    if not article or not article.select_one('h1') or not article.select_one('.article-copy'):
+        raise ValueError('Article structure changed; refusing empty content')
+    article = copy.copy(article)
+    for el in article.select('script,style,iframe,object,embed,form,.article-back,.post-navigation,.back-list'):
+        el.decompose()
+    for el in article.find_all(True):
+        for key in list(el.attrs):
+            if key not in ('class','id','href','src','alt','datetime','colspan','rowspan'): del el.attrs[key]
+        for key in ('src','href'):
+            if key in el.attrs: el[key] = safe_url(el[key])
+        if el.name == 'a': el['rel']='noopener noreferrer'; el['target']='_blank'
+        if el.name == 'img': el['loading']='lazy'
+    return str(article)
+
+def editorial():
+    news_page, guide_page = fetch(ORIGIN+'/news/'), fetch(ORIGIN+'/guide/')
+    news=[]
+    for card in news_page.select('.news-card'):
+        title, a, date = card.select_one('h2'), card.select_one('a[href]'), card.select_one('time')
+        if not all((title,a,date)): raise ValueError('News card structure changed')
+        publisher=card.select_one('.news-publisher')
+        news.append({'title':title.get_text(strip=True),'url':safe_url(a['href']), 'date':date['datetime'],
+                     'publisher':publisher.get_text(strip=True) if publisher else '아파트갤러리'})
+    guides=[]
+    for row in guide_page.select('[data-guide-row]'):
+        a, date, category = row.select_one('.board-title'), row.select_one('time'), row.select_one('.board-category')
+        url=safe_url(a['href']); page=fetch(url)
+        title=page.select_one('article h1')
+        guides.append({'id':urllib.parse.urlsplit(url).path.strip('/').split('/')[-1], 'title':title.get_text(strip=True),
+            'date':date['datetime'],'category':category.get_text(strip=True), 'url':url,'body':article_body(page)})
+    if not news or not guides: raise ValueError('Editorial lists are empty')
+    return {'news':news,'guides':guides}
+
+def parse_rows(page, kind, endpoint):
+    headers=[re.sub(r'\s+','',x.get_text()) for x in page.select('thead th')]
+    def col(prefix):
+        return next(i for i,h in enumerate(headers) if h.startswith(prefix))
+    region_i, period_i, winner_i = col('지역'),col('청약기간'),col('당첨자발표')
+    records=[]
+    for row in page.select('tr[data-hmno]'):
+        cells=[x.get_text(' ',strip=True) for x in row.select('td')]
+        dates=re.findall(r'\d{4}-\d{2}-\d{2}',cells[period_i])
+        winners=re.findall(r'\d{4}-\d{2}-\d{2}',cells[winner_i])
+        if not dates: raise ValueError('Missing application date: '+row['data-honm'])
+        for d in dates+winners: dt.date.fromisoformat(d)
+        if dates[-1]<dates[0]: raise ValueError('Reversed date range')
+        actual_kind = cells[1] if kind=='기타' else kind
+        query=urllib.parse.urlencode({'houseNm':row['data-honm']})
+        records.append({'id':row['data-hmno']+'-'+row['data-pbno'],'name':row['data-honm'],'region':cells[region_i],
+            'type':actual_kind,'applyStart':dates[0],'applyEnd':dates[-1],'winnerDate':winners[0] if winners else '',
+            'confirmed':True,'source':APPLY+endpoint+'?'+query,'note':'청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요.'})
+    return records
+
+def schedules():
+    today=dt.datetime.now(KST).date()
+    begin=(today.replace(day=1)-dt.timedelta(days=62)).strftime('%Y%m')
+    end=today.strftime('%Y%m')
+    items={}
+    for endpoint,kind in [('selectAPTLttotPblancListView.do','아파트'),('selectOtherLttotPblancListView.do','기타'),('selectAPTRemndrLttotPblancListView.do','무순위')]:
+        seen=set()
+        for n in range(1,101):
+            query=urllib.parse.urlencode({'beginPd':begin,'endPd':end,'pageIndex':n})
+            page=fetch(APPLY+endpoint+'?'+query)
+            rows=parse_rows(page,kind,endpoint)
+            if not rows: break
+            signature=tuple(x['id'] for x in rows)
+            if signature in seen: raise ValueError('Pagination repeated: '+endpoint)
+            seen.add(signature)
+            for row in rows: items[row['id']]=row
+            pages=[int(x) for x in re.findall(r'fn_link_page\((\d+)\)',str(page))]
+            if n >= max(pages or [n]): break
+        else: raise ValueError('Pagination limit reached')
+    if not items: raise ValueError('No official notices received; keeping previous data')
+    old=json.loads((ROOT/'outputs/portal/cheongyak-data.json').read_text(encoding='utf8'))
+    return {'updated':today.isoformat(),'kakaoUrl':old.get('kakaoUrl',''), 'source':'한국부동산원 청약홈',
+        'coverage':'아파트·오피스텔/도시형/민간임대·무순위 최근 모집공고',
+        'items':sorted(items.values(),key=lambda x:(x['applyStart'],x['id']),reverse=True)}
+
+def write(path,text):
+    p=ROOT/path; p.parent.mkdir(parents=True,exist_ok=True)
+    if not p.exists() or p.read_text(encoding='utf8')!=text:
+        p.write_text(text,encoding='utf8',newline='\n')
+
+def cards(items,guide=False,limit=None):
+    out=[]
+    for x in items[:limit]:
+        url='/guide/?article='+urllib.parse.quote(x['id']) if guide else x['url']
+        attrs='' if guide else ' target="_blank" rel="noopener noreferrer"'
+        out.append(f'<article class="editorial-card"><p>{html.escape(x.get("category",x.get("publisher","")))} · <time datetime="{x["date"]}">{x["date"]}</time></p><h3><a href="{html.escape(url,quote=True)}"{attrs}>{html.escape(x["title"])}</a></h3></article>')
+    return ''.join(out)
+
+def render(data):
+    template=(ROOT/'scripts/editorial-template.html').read_text(encoding='utf8')
+    for section,title in [('news','부동산뉴스'),('guide','분양가이드')]:
+        items=data['news' if section=='news' else 'guides']
+        packed=json.dumps(data['guides'] if section=='guide' else [],ensure_ascii=False).replace('<','\\u003c')
+        page=template.replace('{{TITLE}}',title).replace('{{SECTION}}',section).replace('{{NAV}}',NAV)
+        page=page.replace('{{CARDS}}',cards(items,section=='guide')).replace('{{DATA}}',packed).replace('{{UPDATED}}',data['updated'])
+        write(section+'/index.html',page)
+    for file in ('index.html','outputs/portal/index.html'):
+        text=(ROOT/file).read_text(encoding='utf8')
+        text=re.sub(r'(<nav\b[^>]*aria-label="주 메뉴"[^>]*>).*?(</nav>)',lambda m:m[1]+NAV+m[2],text, count=1,flags=re.S)
+        # Move complete existing sections without reserializing unrelated markup.
+        soup=BeautifulSoup(text,'html.parser')
+        def block(id):
+            el=soup.find(id=id)
+            if not el: raise ValueError('Missing section '+id)
+            pattern=re.compile(r'<section\b[^>]*\bid="'+id+r'"[^>]*>')
+            m=pattern.search(text)
+            if not m: raise ValueError('Missing source section '+id)
+            depth=1
+            for tag in re.finditer(r'</?section\b[^>]*>',text[m.end():]):
+                depth += -1 if tag[0].startswith('</') else 1
+                if depth==0: return text[m.start():m.end()+tag.end()]
+            raise ValueError('Unclosed section')
+        featured,mapblock,weekly=block('featured'),block('map'),block('weekly')
+        for b in (featured,mapblock,weekly): text=text.replace(b,'',1)
+        text=re.sub(r'<!--EDITORIAL-HOME-START-->.*?<!--EDITORIAL-HOME-END-->','',text,flags=re.S)
+        chunks=[]
+        for section,title,items,isguide in [('news','부동산뉴스',data['news'],False),('guide','분양가이드',data['guides'],True)]:
+            chunks.append(f'<section id="{section}" class="section editorial-home"><div class="section-heading"><h2>{title}</h2><a href="/{section}/" class="all-sites">전체보기</a></div><div class="editorial-grid">'+cards(items,isguide,6)+'</div></section>')
+        css='<style id="editorial-home-style">.editorial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.editorial-card{padding:22px 0;border-bottom:1px solid #dce3ec;min-width:0}.editorial-card p{font-size:14px;color:#607189;margin:0 0 8px}.editorial-card h3{font-size:19px;line-height:1.55;margin:0;word-break:keep-all;overflow-wrap:anywhere}.editorial-card h3 a{color:#152b47;text-decoration:none}.editorial-card a:hover{text-decoration:underline}.editorial-home{scroll-margin-top:110px}@media(max-width:650px){.editorial-grid{grid-template-columns:1fr}.editorial-card h3{font-size:17px}}</style>'
+        text=re.sub(r'<style id="editorial-home-style">.*?</style>','',text,flags=re.S).replace('</head>',css+'</head>')
+        marker='<!--SITE-LIST-START-->'
+        if marker not in text: raise ValueError('Missing home insertion marker')
+        text=text.replace(marker,featured+mapblock+'<!--EDITORIAL-HOME-START-->'+''.join(chunks)+'<!--EDITORIAL-HOME-END-->'+weekly+marker,1)
+        text=text.replace('cheongyak.js?v=20261103-m15','cheongyak.js?v=20261213-sync')
+        write(file,text)
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--offline',action='store_true');args=p.parse_args()
+    if args.offline:
+        render(json.loads((ROOT/'scripts/content-snapshot.json').read_text(encoding='utf8')));return
+    # Gather and validate everything before changing any published files.
+    data=editorial(); calendar=schedules()
+    data['updated']=dt.datetime.now(KST).date().isoformat()
+    write('scripts/content-snapshot.json',json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+    write('outputs/portal/cheongyak-data.json',json.dumps(calendar,ensure_ascii=False,indent=2)+'\n')
+    render(data)
+    print(f'Synced {len(data["news"])} news, {len(data["guides"])} full guides, {len(calendar["items"])} official notices')
+
+if __name__=='__main__': main()
