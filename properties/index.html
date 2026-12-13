@@ -11,9 +11,6 @@ body{background:white;color:#203653;margin:0;font-family:Pretendard,"Malgun Goth
 #project>header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 0}
 #project a{color:#18489e;font-weight:800;text-decoration:none}
 #project header a:first-child{color:#8a2539;font-size:22px}
-#project .cover{background:linear-gradient(115deg,#132e58,#2453a6);color:white;border-radius:18px;padding:50px 5%}
-#project .cover h1{font-size:clamp(28px,4vw,44px);line-height:1.32;color:white;margin:14px 0 24px}
-#project .cover a{display:inline-block;padding:12px 20px;border-radius:9px;background:#ffdc69;color:#142a50}
 #project nav{display:flex;gap:24px;overflow:auto;padding:18px 0;white-space:nowrap;position:sticky;top:0;z-index:12;background:white;border-bottom:1px solid #d9e2ef}
 #project section{border-bottom:1px solid #d9e2ef}
 #project section>p:not(.edition-tag),#project dl{line-height:1.85;font-size:17px;color:#334762}
@@ -50,10 +47,43 @@ body{background:white;color:#203653;margin:0;font-family:Pretendard,"Malgun Goth
  #project .plan-choice button{padding:9px 12px;font-size:14px;min-width:54px}
  #project section.edition{padding-inline:0!important}
 }
-</style></head><body><main id="project" class="property-detail" hidden>
-<header><a href="/">분양알리미</a><a href="/#map">전체 현장</a><a href="tel:16885650">1688-5650</a></header>
-<div class="cover"><b data-field="area"></b> · <b data-field="type"></b><h1 data-field="name"></h1><a href="#interest-project">관심고객 등록</a></div>
-<nav><a href="#overview-project">사업개요</a><a href="#sales-project">분양조건</a><a href="#location-project">입지환경</a><a href="#premium-project">프리미엄</a><a href="#types-project">평면안내</a></nav>
+
+html:has(#project){overflow-x:clip}
+body:has(#project){overflow-x:clip}
+body #project.property-detail{box-sizing:border-box;padding-inline:18px;overflow:visible!important;max-width:1160px!important;width:100%!important}
+#project .mast{position:sticky;top:0;z-index:25;background:#fff;box-shadow:0 0 0 100vmax white;clip-path:inset(0 -100vmax);max-width:1040px;margin:auto;min-height:66px;padding:0}
+#project .project-brand{display:flex;align-items:center;gap:6px;text-decoration:none;flex:none}
+#project .project-brand svg{width:40px;height:45px}
+#project .project-brand span{display:grid;gap:4px;line-height:1.1}
+#project .project-brand b{color:#88243c;font-size:21px;letter-spacing:-1px}
+#project .project-brand small{font-size:9px;letter-spacing:2.6px;color:#976b30}
+#project .project-phone{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:20px;color:#1e4ea4}
+#project .mast nav{position:static;border:0;padding:0}
+#project .mast nav.project-menu a:last-child{display:none!important}
+#project .landscape{isolation:isolate;position:relative;width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;min-height:clamp(490px,76svh,790px);display:flex;align-items:center;background:#304760;color:white;box-sizing:border-box}
+#project .landscape>img,#project .landscape:after{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 53%;z-index:-2;max-width:none;border-radius:0}
+#project .landscape:after{content:"";z-index:-1;background:linear-gradient(90deg,rgba(8,21,39,.57),rgba(8,21,39,.32) 37%,transparent 72%),linear-gradient(0deg,#07162c55,transparent 22%)}
+#project .scene-caption{width:min(1150px,calc(100% - 90px));margin:auto;padding:48px 0;text-shadow:0 2px 9px #071521bd;text-align:left;line-height:1.5}
+#project .scene-caption mark{display:inline-block;padding:7px 14px;border-radius:30px;background:#ffdb52;color:#122e57;text-shadow:none;font-size:14px;font-weight:800;margin-bottom:15px}
+#project .scene-caption b{display:block;color:white;font-size:16px}
+#project .scene-caption h1{font-size:clamp(34px,3.3vw,55px);line-height:1.23;letter-spacing:-.055em;font-weight:850;color:white;margin:10px 0 14px;max-width:92%;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+#project .scene-caption p{white-space:pre-line;font-size:clamp(18px,1.35vw,21px);font-weight:700;color:white;margin:0}
+#project .landscape>small{position:absolute;right:20px;bottom:13px;color:white;font-size:12px;text-shadow:0 1px 5px black}
+@media(max-width:960px){
+#project .mast{flex-wrap:wrap;gap:0;padding-top:7px}
+#project .mast nav.project-menu{order:3;width:100%;padding:3px 0;justify-content:flex-start!important}
+#project .project-phone{font-size:17px}
+#project .project-brand svg{width:32px;height:37px}
+#project .project-brand b{font-size:18px}
+#project .project-brand small{font-size:8px;letter-spacing:2px}
+#project .landscape{min-height:clamp(415px,66svh,650px)}
+#project .scene-caption{width:calc(100% - 44px)}
+#project .scene-caption h1{font-size:clamp(29px,7.4vw,42px);max-width:100%}
+#project .landscape:after{background:linear-gradient(90deg,#0a192d88,transparent),linear-gradient(0deg,#05192c80,transparent 85%)}
+#project .landscape>small{font-size:10px;right:12px}
+}</style></head><body><main id="project" class="property-detail" hidden>
+<header class="mast gd-header"><a class="project-brand" href="/#" aria-label="분양알리미 홈"><svg class="metallic-mark" viewBox="0 0 80 80" role="img" aria-label="골드 건물 윤곽과 와인색 A 로고"><defs><linearGradient id="buildingGold" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#9b681e"/><stop offset=".38" stop-color="#d7a74b"/><stop offset=".57" stop-color="#f3d58f"/><stop offset="1" stop-color="#ad7728"/></linearGradient><linearGradient id="wineGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c8a264"/><stop offset=".55" stop-color="#a27955"/><stop offset="1" stop-color="#843348"/></linearGradient><filter id="subtleMetal" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx=".5" dy=".6" stdDeviation=".25" flood-color="#6f4a20" flood-opacity=".22"/></filter></defs><g filter="url(#subtleMetal)" stroke-linejoin="miter" stroke-linecap="square"><path d="M34 40V16L51 6l15 11v25M51 6v64M39 24l7-4m-7 15 7-4m-7 15 7-4M55 33l17 11v26H55V33M63 41v29M34 53v17h38" fill="none" stroke="url(#buildingGold)" stroke-width="2.8"/><path d="M7 70 25 27l19 43M14 54h23" fill="none" stroke="url(#wineGold)" stroke-width="3.3"/><path d="M6 72h68" fill="none" stroke="url(#buildingGold)" stroke-width="2.3"/></g></svg><span class="brand-type"><b>분양알리미</b><small>BUNYANG ALIMI</small></span></a><nav><a href="#overview-project">사업개요</a><a href="#sales-project">분양조건</a><a href="#location-project">입지환경</a><a href="#premium-project">프리미엄</a><a href="#types-project">평면안내</a></nav><a class="project-phone" href="tel:16885650"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.4 15.4 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.3.55 3.6.55a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.55 3.6a1 1 0 0 1-.24 1z"/></svg>1688-5650</a></header>
+<div class="landscape"><img alt="" fetchpriority="high"><div class="scene-caption"><mark></mark><b></b><h1 data-field="name"></h1><p></p></div><small>투시도는 이해를 돕기 위한 이미지로 실제와 다를 수 있습니다.</small></div>
 <section class="property-section" id="overview-project"><h2>사업개요</h2><dl><dt>현장명</dt><dd data-field="name"></dd><dt>사업지</dt><dd data-field="address"></dd><dt>유형</dt><dd data-field="type"></dd><dt>공급 규모</dt><dd data-field="count"></dd></dl></section>
 <section class="property-section" id="sales-project"><h2>분양조건</h2><p>현재 공급 여부와 잔여 호실, 계약금 및 분양가는 상담 시 확인해 주세요. 안내된 규모는 잔여 물량과 다릅니다.</p><a href="tel:16885650">분양 문의 1688-5650</a></section>
 <section class="property-section" id="location-project"><h2>입지환경</h2><p data-field="tag"></p><p data-field="address"></p><a id="place" target="_blank" rel="noopener">네이버 지도에서 사업지 검색 →</a></section>
@@ -64,6 +94,15 @@ body{background:white;color:#203653;margin:0;font-family:Pretendard,"Malgun Goth
 <script>
 const projectInfo=window.projectDirectory.find(p=>p.id===new URLSearchParams(location.search).get('site'));
 if(projectInfo){
+ const isSangok=projectInfo.id==='sangok';
+ const hero=document.querySelector('.landscape');
+ const visual=hero.querySelector('img');
+ visual.onerror=()=>{if(visual.src!==projectInfo.img)visual.src=projectInfo.img;else visual.remove()};
+ visual.src=isSangok?(matchMedia('(max-width:600px)').matches?'https://aptgallery.kr/assets/sites/sangok-xi/hero-mobile.jpg':projectInfo.img):projectInfo.img;
+ hero.querySelector('mark').textContent=isSangok?'분양중':projectInfo.status;
+ hero.querySelector('b').textContent=isSangok?'인천 부평구 아파트':projectInfo.area+' · '+projectInfo.type;
+ hero.querySelector('p').textContent=isSangok?'7호선 산곡역 바로 앞,\n2,706세대 브랜드 대단지':[projectInfo.tag,projectInfo.count].filter(Boolean).join('\n');
+
  document.title=projectInfo.name+' | 분양알리미';
  document.querySelectorAll('[data-field]').forEach(el=>el.textContent=projectInfo[el.dataset.field]);
  document.getElementById('place').href='https://map.naver.com/p/search/'+encodeURIComponent(projectInfo.address);
