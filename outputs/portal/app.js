@@ -57,12 +57,12 @@ function summary(p){return `<div class="compact-content">${nameButton(p)}${promo
 const card=p=>`<article class="compact-property">${thumb(p)}${summary(p)}</article>`;
 let propertyKind='';
 const projectKinds=['아파트','오피스텔','재개발','사무실·상가'];
-const renewal=new Set(['sangok','gmshops','firstworld']);
+
 function matchesKind(p,kind=propertyKind){
  switch(kind){
  case '아파트':return /아파트|주상복합/.test(p.type);
  case '오피스텔':return /오피스텔/.test(p.type)||p.id==='hanam';
- case '재개발':return renewal.has(p.id);
+ case '재개발':return p.category==='재개발';
  case '사무실·상가':return isRetail(p)||/사무실|오피스(?!텔)|상가|상업시설/.test(p.type);
  default:return true;
  }
@@ -104,11 +104,11 @@ body #featured .featured-filter-panel button:focus-visible{outline:2px solid #ff
 @media(max-width:650px){body #featured .featured-filter-panel{padding:14px 12px}body #featured .featured-filter-row{gap:8px}body #featured .filter-label{flex-basis:28px;font-size:12px}body #featured .featured-filter-panel button{font-size:13px;padding:7px 10px;min-height:37px}body #featured .featured-type-tabs,body #featured .featured-filter-panel .featured-region-tabs{gap:7px}}
 `;document.head.append(kindStyle);
 function showKind(list,tokens){
- heading.textContent=(featuredRegion?featuredRegion+' ':'')+(propertyKind||'전체')+' 분양현장 '+list.length+'곳';
+ heading.textContent=(featuredRegion?featuredRegion+' ':'')+(propertyKind==='재개발'?'재개발 사업안내':(propertyKind||'전체')+' 분양현장 '+list.length+'곳');
  resetKind.hidden=!propertyKind&&!featuredRegion&&!tokens.length;resetKind.textContent='전체 조건 초기화 ×';
  quick.querySelectorAll('button').forEach(b=>{
   const on=b.dataset.kind===propertyKind;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));
-  b.querySelector('b').textContent=properties.filter(p=>matchesKind(p,b.dataset.kind)&&matchesFeaturedRegion(p)&&matchesFeaturedQuery(p,tokens)).length;
+  const count=b.querySelector('b');count.hidden=b.dataset.kind==='재개발';count.textContent=count.hidden?'':properties.filter(p=>matchesKind(p,b.dataset.kind)&&matchesFeaturedRegion(p)&&matchesFeaturedQuery(p,tokens)).length;
  });
  for(const b of document.querySelectorAll('[data-featured-region]')){
   b.querySelector('b').textContent=properties.filter(p=>matchesKind(p)&&matchesFeaturedRegion(p,b.dataset.featuredRegion)&&matchesFeaturedQuery(p,tokens)).length;

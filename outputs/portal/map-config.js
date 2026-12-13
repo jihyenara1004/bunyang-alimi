@@ -1199,6 +1199,30 @@ window.projectDirectory = [
       "note": "층별 버튼으로 지상 1~5층 도면과 호실별 면적을 확인할 수 있습니다. 업종 표시는 추천 구성으로 실제 입점 현황과 다를 수 있습니다."
     }
   ]
+},
+{
+  "id": "jamsil240",
+  "name": "잠실동 240번지 일대 재개발",
+  "address": "서울특별시 송파구 잠실동 240",
+  "region": "서울",
+  "area": "서울 · 송파구 잠실동",
+  "type": "재개발",
+  "category": "재개발",
+  "count": "추진 계획 안내",
+  "sizes": [
+    "삼전역 북측 1·2지구"
+  ],
+  "tag": "민간도심복합개발 · 모아타운 추진안",
+  "intro": "잠실동 240번지 일대의 입지와 주민설명회에서 제시한 사업 구상을 안내합니다.",
+  "sort": 56,
+  "status": "사업 추진 안내",
+  "price": "조건 개별 안내",
+  "detail": "/jamsil240/",
+  "img": "/outputs/portal/assets/jamsil240-hero.jpg",
+  "caption": "잠실권역 전경",
+  "plans": [],
+  "album": [],
+  "credit": ""
 }
 ];
 
