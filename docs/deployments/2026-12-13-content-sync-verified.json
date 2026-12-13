@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-12-13T22:08:00+09:00",
+  "sourceCommit": "2c57c00776c88544439731abd67d81bd42f07f03",
+  "deployment": {
+    "url": "https://github.com/jihyenara1004/bunyang-alimi/actions/runs/49112552496",
+    "attempt": 2,
+    "conclusion": "success"
+  },
+  "publicVerification": {
+    "paths": [
+      "/",
+      "/outputs/portal/",
+      "/news/",
+      "/guide/",
+      "/cheongyak/",
+      "/outputs/portal/cheongyak.js",
+      "/outputs/portal/cheongyak-data.json"
+    ],
+    "status": 200,
+    "allBodiesMatchCommittedFiles": true
+  },
+  "content": {
+    "news": 82,
+    "guides": 9,
+    "officialNotices": 351
+  },
+  "schedule": {
+    "workflow": "Publish portal pages",
+    "state": "active",
+    "timezone": "Asia/Seoul",
+    "times": [
+      "03:17",
+      "09:17",
+      "15:17",
+      "21:17"
+    ],
+    "source": "GitHub Actions schedule",
+    "note": "Scheduled run may be delayed by GitHub. Initial collection and build verified locally; future scheduled execution has not occurred yet."
+  },
+  "adjustments": [
+    "Added only news/index.html to existing PublishPortalHTML S3 GetObject/PutObject resource allowlist.",
+    "Preserved existing OIDC trust and other permissions.",
+    "Paused superseded separate guide-writing automation Automation_4582b47d440c819197c81bdaaeff0e4a.",
+    "Completed targeted CloudFront invalidation I3CATHJXUUWUVQ2KIFR9YUW8C0 after the partial initial deployment."
+  ],
+  "browserChecks": [
+    "Full unranked-vs-reserved guide renders with table and source images.",
+    "News search filters 82 entries to one matching headline.",
+    "Official schedule search finds 왕십리역 어반홈스 A동, 2026-12-09 to 2026-12-15, winner 2026-12-18.",
+    "Home renders featured > map > cy-home > news > guide.",
+    "Mobile news layout at 390px has no horizontal overflow."
+  ]
+}
