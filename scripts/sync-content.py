@@ -117,13 +117,30 @@ def cards(items,guide=False,limit=None):
         out.append(f'<article class="editorial-card"><p>{html.escape(x.get("category",x.get("publisher","")))} · <time datetime="{x["date"]}">{x["date"]}</time></p><h3><a href="{html.escape(url,quote=True)}"{attrs}>{html.escape(x["title"])}</a></h3></article>')
     return ''.join(out)
 
+def listing_cards(items,guide=False):
+    out=[]
+    for number,x in enumerate(items,1):
+        title=html.escape(x['title']); date=html.escape(x['date'])
+        if guide:
+            url='/guide/?article='+urllib.parse.quote(x['id'])
+            category=html.escape(x['category'])
+            tone={'분양':'sale','부동산 상식':'knowledge'}.get(x['category'],'subscription')
+            out.append(f'<tr class="editorial-card"><td class="guide-number">{number}</td><td><span class="topic topic-{tone}">{category}</span></td><td class="guide-title"><a href="{url}">{title}</a></td><td class="guide-date"><time datetime="{date}">{date.replace("-", ". ")}</time></td></tr>')
+        else:
+            url=html.escape(x['url'],quote=True); publisher=html.escape(x['publisher'])
+            attrs='target="_blank" rel="noopener noreferrer"'
+            out.append(f'<article class="editorial-card"><p class="publisher">{publisher}</p><h3><a href="{url}" {attrs}>{title}</a></h3><div class="card-bottom"><time datetime="{date}">{date.replace("-", ". ")}</time><a href="{url}" {attrs} aria-label="{html.escape(x["title"],quote=True)} 기사 원문">기사 원문 ↗</a></div></article>')
+    rows=''.join(out)
+    return '<table class="guide-board" aria-label="분양가이드 목록"><thead><tr><th scope="col">번호</th><th scope="col">주제</th><th scope="col">제목</th><th scope="col">작성일</th></tr></thead><tbody>'+rows+'</tbody></table>' if guide else rows
+
 def render(data):
     template=(ROOT/'scripts/editorial-template.html').read_text(encoding='utf8')
     for section,title in [('news','부동산뉴스'),('guide','분양가이드')]:
         items=data['news' if section=='news' else 'guides']
         packed=json.dumps(data['guides'] if section=='guide' else [],ensure_ascii=False).replace('<','\\u003c')
         page=template.replace('{{TITLE}}',title).replace('{{SECTION}}',section).replace('{{NAV}}',NAV)
-        page=page.replace('{{CARDS}}',cards(items,section=='guide')).replace('{{DATA}}',packed).replace('{{UPDATED}}',data['updated'])
+        page=page.replace('{{CARDS}}',listing_cards(items,section=='guide')).replace('{{DATA}}',packed).replace('{{UPDATED}}',data['updated'])
+        page=page.replace('{{INTRO}}','<p class="intro" id="intro">관심 있는 분양 소식에서 시작하는, 알아두면 쓸모 있는 청약 이야기.</p>' if section=='guide' else '')
         write(section+'/index.html',page)
     for file in ('index.html','outputs/portal/index.html'):
         text=(ROOT/file).read_text(encoding='utf8')
