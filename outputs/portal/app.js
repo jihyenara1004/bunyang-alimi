@@ -95,7 +95,7 @@ body #featured .featured-filter-row{display:flex;align-items:flex-start;gap:16px
 body #featured .featured-filter-row+.featured-filter-row{margin-top:14px;padding-top:14px;border-top:1px solid #ffffff38}
 body #featured .filter-label{flex:0 0 32px;color:#fff;font-size:14px;font-weight:700;padding-top:10px}
 body #featured .featured-filter-panel .featured-region-tabs,body #featured .featured-type-tabs{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0;width:auto;padding:0;margin:0;border:0;background:none;border-radius:0}
-body #featured .featured-filter-panel button{min-width:0;white-space:nowrap;min-height:41px;padding:8px 13px;border:1px solid #ffffff96;background:transparent;color:#fff;border-radius:30px;font-size:15px;font-weight:700;line-height:1.4;cursor:pointer}
+body #featured .featured-filter-panel button{flex:0 0 auto;width:auto;min-width:0;white-space:nowrap;min-height:41px;padding:8px 13px;border:1px solid #ffffff96;background:transparent;color:#fff;border-radius:30px;font-size:15px;font-weight:700;line-height:1.4;cursor:pointer}
 body #featured .featured-filter-panel button b{color:#ffde54;margin-left:5px}
 body #featured .featured-filter-panel button:hover{background:#ffffff22}
 body #featured .featured-filter-panel button[aria-pressed=true]{background:white;color:#153770}
@@ -121,7 +121,7 @@ featuredSearch?.addEventListener('input',()=>renderFeatured());
 function matchesFeaturedRegion(p,region=featuredRegion){return !region||p.region===region}
 function matchesFeaturedQuery(p,tokens){
  const hay=normalizeFeaturedName([p.name,p.buildingLabel,p.buildingName,p.region,p.area,p.type,p.tag,p.address,p.builder,p.intro,p.location,p.keywords].flat().join(' '));
- return tokens.every(t=>hay.includes(t));
+ return tokens.every(t=>['서울','경기','인천','기타'].includes(t)?p.region===t:hay.includes(t));
 }
 function renderFeatured(){
  const tokens=String(featuredSearch?.value??'').split(/\s+/).map(normalizeFeaturedName).filter(Boolean);
