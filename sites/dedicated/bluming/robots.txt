@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bluming.bunyang-alimi.com/sitemap.xml

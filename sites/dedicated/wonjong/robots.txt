@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wonjong.bunyang-alimi.com/sitemap.xml

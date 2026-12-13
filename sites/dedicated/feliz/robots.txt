@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://feliz.bunyang-alimi.com/sitemap.xml

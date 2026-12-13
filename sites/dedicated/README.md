@@ -40,3 +40,7 @@
 브라이튼 영문 주소는 **brighten**으로 바로잡았습니다. `brighton.bunyang-alimi.com`은 오타 호환용 301 이동 주소입니다. 최초 migration 기록은 당시 이력을 보존하므로 현재 주소는 `sites.json`을 기준으로 확인합니다.
 
 사용자 승인된 PC·모바일 공통 고정 버튼은 `outputs/portal/quick-actions.js`에서 관리하며 `scripts/build-quick-actions.mjs`로 공통 접수 스크립트에 포함합니다. 기존 `mobile-cta`나 노란 카카오톡 버튼을 따로 복원하지 마세요.
+
+## 2026-12-14 추가 현장
+
+전용주소를 37개 현장으로 확장했습니다. 현재 현장 목록과 주소는 sites.json을 기준으로 확인합니다. 신규 27곳도 루트 <id>/index.html이 HTML 수정 원본입니다. 최초 10곳 검증 기록은 당시 이력이며 이번 변경은 docs/deployments/2026-12-14-powerlink-dedicated.md를 참고하세요.

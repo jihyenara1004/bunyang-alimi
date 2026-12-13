@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zienheim.bunyang-alimi.com/sitemap.xml
