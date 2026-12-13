@@ -93,6 +93,7 @@
  body .property-detail .gd-header nav button{font-size:14px!important}
  }`;
  style.textContent+="body .property-detail section.edition.project-overview,body #project section.edition.project-overview{\n display:block!important;box-sizing:border-box!important;background:white!important;text-align:left!important;\n width:min(1120px,calc(100% - 64px))!important;max-width:1120px!important;padding:56px 0!important;margin:0 auto!important;\n}\nbody #project section.edition.project-overview{width:100%!important}\nbody .property-detail section.edition.project-overview>.edition-tag{margin:0 0 22px!important;color:#1850af!important}\nbody .property-detail section.edition.project-overview>h2{position:absolute!important;clip-path:inset(50%)!important;width:1px!important;height:1px!important;overflow:hidden!important;margin:0!important;white-space:nowrap!important}\nbody .project-overview .ov-columns{display:grid!important;grid-template-columns:minmax(0,46.5fr) minmax(0,53.5fr)!important;gap:5.7%!important;align-items:start!important;max-width:none!important;margin:0 0 28px!important;padding:0!important}\nbody .project-overview .ov-intro{width:100%;min-width:0;box-sizing:border-box}\nbody .project-overview .ov-intro img,body #project .ov-intro img{display:block!important;position:static!important;width:100%!important;max-width:none!important;aspect-ratio:4/3!important;height:auto!important;max-height:none!important;object-fit:cover!important;object-position:center!important;border-radius:14px!important;margin:0!important;cursor:zoom-in;background:#eff4fa}\nbody .project-overview .ov-intro img[hidden]{display:none!important}\nbody .project-overview .ov-intro strong{display:block!important;padding:20px 0 0!important;margin:22px 0 12px!important;border-top:3px solid #1f50b4!important;color:#24364e!important;font-size:clamp(23px,2.1vw,28px)!important;font-weight:800!important;line-height:1.36!important;letter-spacing:-.04em!important;word-break:keep-all}\nbody .project-overview .ov-intro span{display:block!important;color:#1b50b2!important;font-size:19px!important;font-weight:650!important;line-height:1.55!important;word-break:keep-all;letter-spacing:-.035em!important}\nbody .project-overview .ov-facts{display:block!important;margin:0!important;padding:0!important;border:0!important;border-top:2px solid #142946!important;border-radius:0!important;text-align:left!important;width:100%!important;background:white!important;box-shadow:none!important;min-width:0}\nbody .project-overview .ov-facts>div{display:grid!important;grid-template-columns:22% minmax(0,1fr)!important;align-items:start!important;border-bottom:1px solid #d9e4f4!important;padding:18px 8px!important;line-height:1.65!important;word-break:keep-all;overflow-wrap:anywhere}\nbody .project-overview .ov-facts>div>span{font-size:14px!important;font-weight:500!important;color:#617694!important;padding-right:8px!important}\nbody .project-overview .ov-facts>div>b{font-size:15px!important;color:#102748!important;font-weight:700!important}\n@media(max-width:760px){\n body .property-detail section.edition.project-overview,body #project section.edition.project-overview{width:calc(100% - 36px)!important;padding:34px 0!important}\n body #project section.edition.project-overview{width:100%!important}\n body .project-overview .ov-columns{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}\n body .project-overview .ov-intro span{font-size:16px!important}\n body .project-overview .ov-facts>div{grid-template-columns:26% minmax(0,1fr)!important;padding:13px 3px!important}\n body .project-overview .ov-facts>div>b{font-size:14px!important}\n body .project-overview .ov-facts>div>span{font-size:13px!important}\n}\r\nbody .property-detail.detail-ready section.edition:not(.project-overview):not(.contact-block){width:min(1120px,calc(100% - 64px))!important;max-width:1120px!important;padding:58px 0!important;margin:auto!important;display:block!important;text-align:left!important;border-top:1px solid #dce6f4}\nbody #project.detail-ready{max-width:1160px!important}\nbody #project.detail-ready section.edition:not(.project-overview):not(.contact-block){width:100%!important}\nbody .detail-ready .detail-grid,body .detail-ready .detail-photos{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin:20px 0 32px}\nbody .detail-ready .detail-grid>div{padding:20px 0;border-top:2px solid #204eac}\nbody .detail-ready .detail-grid strong,body .detail-ready .qa-group h3{color:#1d50ac!important;font-size:21px!important;line-height:1.4!important;margin:0!important;font-weight:750!important;letter-spacing:-.04em!important}\nbody .detail-ready .detail-grid p,body .detail-ready .qa-group p,body .detail-ready section.edition:not(.contact-block)>p:not(.edition-tag){font-size:16px!important;line-height:1.75!important;color:#364d69!important;margin:10px 0 16px!important;text-align:left!important;word-break:keep-all}\nbody .detail-ready .detail-photos img{width:100%!important;aspect-ratio:4/3;height:auto!important;object-fit:cover;border-radius:12px}\nbody .detail-ready .detail-photos img:only-child{max-width:720px!important;object-fit:contain;margin:auto;aspect-ratio:auto}\nbody .detail-ready .qa-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}\nbody .detail-ready .qa-controls button{cursor:pointer;border-radius:24px;border:1px solid #cad8ed;background:white;color:#18304a;font-size:15px;font-weight:650;padding:10px 16px}\nbody .detail-ready .qa-controls button:last-child,body .detail-ready .qa-controls button:hover{background:#1c4eae;color:white;border-color:#1c4eae}\nbody .detail-ready .qa-group{scroll-margin-top:120px;margin:38px 0 0;text-align:left}\nbody .detail-ready .qa-group h3{padding:0 0 15px;border-bottom:2px solid #183454}\nbody .detail-ready .qa-group details{border-bottom:1px solid #dae4f3;padding:0 6px}\nbody .detail-ready .qa-group summary{display:flex;align-items:baseline;gap:13px;font-size:17px;line-height:1.5;cursor:pointer;padding:19px 0;color:#132b4e;font-weight:700;list-style:none;word-break:keep-all}\nbody .detail-ready .qa-group summary:before{content:\"Q\";color:#2054b7}\nbody .detail-ready .qa-group summary:after{content:\"+\";margin-left:auto;color:#2054b7}\nbody .detail-ready .qa-group details[open] summary:after{content:\"−\"}\nbody .detail-ready .qa-group details p{margin:0 20px 20px 28px!important}\nbody .property-detail.detail-ready .contact-block{scroll-margin-top:120px;background:#f5f9fe!important;max-width:100%!important;padding-block:60px!important}\nbody .property-detail.detail-ready .contact-block h2.consult-title,body #project .contact-block h2.consult-title{display:block!important;text-align:center!important;color:#122747!important;letter-spacing:-.05em!important;font-size:clamp(26px,3.1vw,40px)!important;font-weight:800!important;line-height:1.35!important;margin:0 auto 14px!important;word-break:keep-all;max-width:1120px!important}\nbody .property-detail.detail-ready .contact-block p.consult-note,body #project .contact-block p.consult-note{display:block!important;text-align:center!important;color:#395777!important;font-size:16px!important;font-weight:400!important;line-height:1.6!important;margin:0 auto 32px!important;word-break:keep-all}\nbody .property-detail.detail-ready nav.project-menu{display:flex!important;align-items:center;gap:clamp(10px,1.25vw,24px)!important;overflow-x:auto!important;min-width:0!important;flex-wrap:nowrap!important;justify-content:safe center!important;scrollbar-width:thin}\nbody .property-detail.detail-ready nav.project-menu a{display:block!important;flex:none;white-space:nowrap;text-decoration:none;color:#152640!important;font-size:15px!important;font-weight:700!important;line-height:1.5;padding:9px 0}\nbody .property-detail.detail-ready nav.project-menu a:hover{color:#2155b2!important}\nbody .property-detail.detail-ready nav.project-menu a:last-child{color:white!important;background:#2050ad!important;border-radius:8px;padding:9px 14px}\n@media(max-width:760px){\nbody .property-detail.detail-ready section.edition:not(.project-overview):not(.contact-block){width:calc(100% - 36px)!important;padding:34px 0!important}\nbody .detail-ready .detail-grid{gap:0;margin:10px 0 16px}\nbody .detail-ready .detail-grid>div{padding:14px 0 0}\nbody .detail-ready .qa-controls button{font-size:13px;padding:8px 10px}\nbody .property-detail.detail-ready nav.project-menu a{font-size:14px!important}\nbody .property-detail.detail-ready nav.project-menu{gap:18px!important;max-width:100%!important}\nbody .property-detail.detail-ready .contact-block{padding:36px 16px!important}\n}\r\nbody .detail-ready .gd-registration-heading{background:transparent!important;padding:0!important}\nbody .detail-ready .photo-controls button[aria-pressed=false]{color:#153255!important;background:white!important;border:1px solid #c3d3e9!important}\nbody .detail-ready .photo-controls button[aria-pressed=true]{color:white!important;background:#2051af!important}\nbody .detail-ready .media-album>figure[hidden],body .detail-ready .detail-photos>img[hidden]{display:none!important}\nbody .detail-ready .project-summary{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #dce6f4;padding:26px 0;gap:12px}\nbody .detail-ready .project-summary>div{text-align:center;padding:0 10px;word-break:keep-all}\nbody .detail-ready .project-summary small,body .detail-ready .existing-summary small{color:#536885!important;display:block;font-size:14px!important}\nbody .detail-ready .project-summary strong,body .detail-ready .existing-summary b{display:block;color:#164ca6!important;font-size:clamp(16px,1.4vw,21px)!important;margin-top:6px}\nbody .detail-ready .existing-summary{background:white!important;border-bottom:1px solid #dce6f4}\n@media(max-width:900px){\nbody .detail-ready .project-summary{grid-template-columns:1fr 1fr}\nbody .detail-ready .vl-top{display:flex!important;flex-wrap:wrap!important;height:auto!important}\nbody .detail-ready .vl-top nav.project-menu{order:3;width:100%!important}\n}\r\n";
+ style.textContent+="body .property-detail.detail-ready .offer-columns{display:grid!important;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:5%;align-items:start;text-align:left}\nbody .property-detail.detail-ready .offer-side{min-width:0;border-top:2px solid #1e4fab;padding:20px 0}\nbody .property-detail.detail-ready .offer-side h3,body .property-detail.detail-ready .amenity-label{font-size:23px!important;letter-spacing:-.04em!important;color:#1c4fae!important;margin:0 0 16px!important;text-align:left!important}\nbody .property-detail.detail-ready .offer-side .offer-list{display:block!important;width:100%!important;border:0!important;margin:0!important;padding:0!important}\nbody .property-detail.detail-ready .offer-list>div{display:grid;grid-template-columns:24% 1fr;border-bottom:1px solid #dce5f3;gap:8px;padding:16px 4px}\nbody .property-detail.detail-ready .offer-list>div>*{margin:0!important;padding:0!important;background:none!important;border:0!important;font-size:16px!important;line-height:1.6!important;color:#162d4c!important;word-break:keep-all;overflow-wrap:anywhere;text-align:left!important;font-weight:700!important}\nbody .property-detail.detail-ready .offer-list>div>dt{font-weight:550!important;color:#546987!important}\nbody .property-detail.detail-ready .offer-side p.offer-note{font-size:16px!important;color:#23477b!important;background:#f2f7ff;border-radius:8px;margin:20px 0 0!important;padding:18px;line-height:1.7!important;text-align:left!important;word-break:keep-all}\nbody .property-detail.detail-ready .offer-call{display:inline-block;margin-top:20px;color:#194fac;font-weight:700;font-size:17px;text-decoration:none}\nbody .property-detail.detail-ready .offer-foot{display:block!important;margin:14px 0 22px!important;color:#526781!important;font-size:14px!important;line-height:1.65!important;text-align:left!important}\nbody .property-detail.detail-ready .amenity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}\nbody .property-detail.detail-ready .offer-figure{display:block!important;width:100%!important;margin:0 0 20px!important;padding:0!important;border:0!important}\nbody .property-detail.detail-ready .offer-figure img{width:100%!important;display:block!important;height:auto!important;border-radius:12px!important;max-height:none!important}\nbody .property-detail.detail-ready .offer-figure figcaption{display:block!important;text-align:left!important;font-size:16px!important;font-weight:700!important;margin:10px 0!important;color:#1e395a!important}\n@media(max-width:760px){\nbody .property-detail.detail-ready .offer-columns{grid-template-columns:100%;gap:10px}\nbody .property-detail.detail-ready .offer-list>div>*{font-size:14px!important}\nbody .property-detail.detail-ready .offer-list>div{padding:12px 2px}\nbody .property-detail.detail-ready .amenity-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}\n}";
  document.head.append(style);
  const labels={overview:['PROJECT OVERVIEW','사업개요'],sales:['SALES CONDITIONS','분양조건'],location:['LOCATION','입지환경'],premium:['PREMIUM','프리미엄'],community:['SITE PLAN','커뮤니티'],gallery:['GALLERY','조감도·투시도'],interior:['INTERIOR','내부사진'],types:['RESIDENCE','평면안내'],sources:['REFERENCE','현장 안내자료'],interest:['CONTACT','관심고객 등록']};
  const sections={};
@@ -161,9 +162,2094 @@
   }
   if(grid.childElementCount)node.querySelector('h2').after(grid);
  };
- const price=facts['분양가']||facts['입소보증금']||project.price;
- info(sales,[[facts['입소보증금']?'입소보증금':/^계약금/.test(price)?'계약 조건':'분양가',price?.replace(/^분양가[: ]*/,'')||'호실별 문의'],['납부 조건',facts['계약·입주']||'관심 있는 타입과 층을 알려주시면 계약금, 중도금, 잔금 일정을 안내해 드립니다.']]);
- if(sales.querySelector('p:not(.edition-tag)')?.textContent.startsWith('분양가'))sales.querySelector('p:not(.edition-tag)').textContent='현재 공급 여부와 호실별 계약 조건은 1688-5650으로 문의해 주세요.';
+ const termsDirectory={
+ "byeolnae": {
+  "slug": "byeollae-xi",
+  "label": "분양가",
+  "rows": [
+   [
+    "59㎡",
+    "6억 930만 ~ 6억 9,810만원"
+   ],
+   [
+    "84㎡",
+    "7억 5,610만 ~ 8억 4,500만원"
+   ],
+   [
+    "92㎡",
+    "8억 4,240만 ~ 9억 7,340만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "10%"
+   ],
+   [
+    "잔금",
+    "90%"
+   ]
+  ],
+  "note": "부가세 포함",
+  "min": "6억 930만~",
+  "files": [
+   "location.jpg",
+   "community-map.jpg",
+   "unit-map.jpg"
+  ]
+ },
+ "theraum": {
+  "slug": "the-raum",
+  "label": "분양가",
+  "rows": [
+   [
+    "58㎡",
+    "10억 6,830만 ~ 17억 2,890만원"
+   ],
+   [
+    "61㎡",
+    "10억 3,230만원"
+   ],
+   [
+    "67㎡",
+    "13억 3,660만 ~ 20억 2,400만원"
+   ],
+   [
+    "69㎡",
+    "14억 4,200만 ~ 19억 7,160만원"
+   ],
+   [
+    "72㎡",
+    "13억 5,240만 ~ 21억 6,910만원"
+   ],
+   [
+    "74㎡",
+    "18억 600만 ~ 21억 10만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "10%"
+   ],
+   [
+    "잔금",
+    "90%"
+   ],
+   [
+    "잔금 유예",
+    "50% 1년 무이자 (일부 호실)"
+   ]
+  ],
+  "note": "부가세 별도 · 입주지원금 최대 1억 3,000만원. 일부 호실은 잔금 유예 조건이 다릅니다.",
+  "min": "10.3억~",
+  "files": [
+   "location.jpg",
+   "community-sauna.jpg",
+   "community-fitness.jpg",
+   "gallery-58.jpg",
+   "gallery-67.jpg",
+   "gallery-74.jpg"
+  ]
+ },
+ "roche": {
+  "slug": "parkroche",
+  "label": "보증금",
+  "rows": [
+   [
+    "70㎡",
+    "10억 1,000만 ~ 12억 7,000만원 · 월 86만 ~ 131만원"
+   ],
+   [
+    "73㎡",
+    "10억 6,000만 ~ 13억 5,000만원 · 월 91만 ~ 136만원"
+   ],
+   [
+    "80㎡",
+    "11억 9,000만 ~ 14억 7,000만원 · 월 98만 ~ 143만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "5%"
+   ],
+   [
+    "중도금",
+    "50% 무이자 대출"
+   ],
+   [
+    "잔금",
+    "45%"
+   ]
+  ],
+  "note": "2026년 계약자 대상 보증금 10년 동결 안내. 멤버십 비용은 월 임대료에 포함되지 않습니다.",
+  "min": "10.1억~",
+  "files": [
+   "location.jpg",
+   "community-map.jpg",
+   "community-library.jpg",
+   "community-fitness.jpg",
+   "community-golf.jpg",
+   "community-sauna.jpg",
+   "unit-map.jpg"
+  ]
+ },
+ "celstone": {
+  "slug": "cielstone-guro",
+  "label": "분양가",
+  "rows": [
+   [
+    "29㎡",
+    "3억 9,250만 ~ 4억 9,100만원"
+   ],
+   [
+    "59㎡",
+    "8억 5,250만 ~ 9억 8,450만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "5%"
+   ],
+   [
+    "중도금",
+    "50% 무이자"
+   ],
+   [
+    "잔금",
+    "45%"
+   ]
+  ],
+  "note": "부가세 별도",
+  "min": "3억 9,250만~",
+  "files": [
+   "location.jpg"
+  ]
+ },
+ "tiamo": {
+  "slug": "cheongna-tiamo",
+  "label": "분양가",
+  "rows": [
+   [
+    "76",
+    "8억 2,814만원"
+   ],
+   [
+    "84A",
+    "9억 2,963만원"
+   ],
+   [
+    "84B",
+    "9억 2,432만원"
+   ],
+   [
+    "211",
+    "33억 4,100만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "4,000만원 정액"
+   ],
+   [
+    "잔금",
+    "잔여 금액"
+   ]
+  ],
+  "note": "부가세 포함 · 20% 할인 및 잔금 30%의 2년 무이자 유예 조건은 호실별 확인이 필요합니다.",
+  "min": "8억 2,814만원~",
+  "files": [
+   "location.jpg",
+   "unit-map.jpg"
+  ]
+ },
+ "lewest": {
+  "slug": "magok-lewest",
+  "label": "분양가",
+  "rows": [
+   [
+    "69",
+    "11억 9,335.2만 ~ 14억 4,640만원"
+   ]
+  ],
+  "terms": [
+   [
+    "잔금 유예",
+    "30%"
+   ]
+  ],
+  "note": "부가세 별도 · 69타입 기준이며 약 10%의 입주지원금 적용 여부를 확인하세요.",
+  "min": "11.9억~",
+  "files": [
+   "location.jpg",
+   "community-fitness.jpg",
+   "community-golf.jpg",
+   "community-library.jpg"
+  ]
+ },
+ "ph1603": {
+  "slug": "ph1603",
+  "label": "분양가",
+  "rows": [
+   [
+    "59A",
+    "16억 230만 ~ 23억 221만 5,000원"
+   ],
+   [
+    "59B",
+    "17억 2,700만 ~ 23억 6,331만 5,000원"
+   ],
+   [
+    "59GA",
+    "16억 4,460만 ~ 17억 2,350만원"
+   ],
+   [
+    "59PA",
+    "31억 5,370만 ~ 32억 6,550만원"
+   ],
+   [
+    "59PB",
+    "31억 5,370만 ~ 32억 6,550만원"
+   ],
+   [
+    "59C",
+    "33억 540만원"
+   ],
+   [
+    "127P",
+    "69억 560만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "10%"
+   ],
+   [
+    "중도금",
+    "10%"
+   ],
+   [
+    "잔금",
+    "80%"
+   ]
+  ],
+  "note": "일부 세대 최대 4억원 할인 및 잔금 40% 유예. 표의 금액에서 일괄 차감되지 않습니다.",
+  "min": "16억~",
+  "files": [
+   "community-fitness.jpg"
+  ]
+ },
+ "deokgye": {
+  "slug": "deokgye-gwell",
+  "label": "분양가",
+  "rows": [
+   [
+    "49㎡",
+    "3억 2,600만 ~ 3억 3,000만원"
+   ],
+   [
+    "84A",
+    "4억 9,900만 ~ 5억 5,400만원"
+   ],
+   [
+    "84B",
+    "4억 9,800만 ~ 5억 5,300만원"
+   ],
+   [
+    "84C",
+    "4억 9,200만 ~ 5억 4,700만원"
+   ],
+   [
+    "122A",
+    "7억 1,200만 ~ 7억 9,100만원"
+   ],
+   [
+    "122B",
+    "7억 900만 ~ 7억 8,800만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "5%"
+   ],
+   [
+    "중도금",
+    "60%"
+   ],
+   [
+    "잔금",
+    "35%"
+   ]
+  ],
+  "note": "",
+  "min": "3억 2,600만~",
+  "files": [
+   "location.jpg",
+   "community-golf.jpg",
+   "community-fitness.jpg"
+  ]
+ },
+ "paragon": {
+  "slug": "hoecheon-paragon",
+  "label": "분양가",
+  "rows": [
+   [
+    "72㎡",
+    "4억 1,700만 ~ 4억 4,500만원"
+   ],
+   [
+    "84A",
+    "4억 8,700만 ~ 5억 1,800만원"
+   ],
+   [
+    "84B",
+    "4억 8,500만 ~ 5억 1,700만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "5%"
+   ]
+  ],
+  "note": "중도금 이자는 후불 방식입니다.",
+  "min": "4억 1,700만~",
+  "files": []
+ },
+ "gdmetro": {
+  "slug": "gd-metro",
+  "label": "분양가",
+  "rows": [
+   [
+    "24타입",
+    "3억 2,475만 ~ 3억 8,847만원"
+   ],
+   [
+    "28타입",
+    "3억 4,898만 ~ 4억 4,307만원"
+   ],
+   [
+    "29타입",
+    "3억 9,896만 ~ 4억 4,926만원"
+   ],
+   [
+    "45타입",
+    "6억 958만 ~ 7억 3,816만원"
+   ],
+   [
+    "46타입",
+    "6억 6,177만 ~ 7억 4,468만원"
+   ],
+   [
+    "53타입",
+    "6억 8,897만 ~ 8억 4,027만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "10%"
+   ],
+   [
+    "중도금",
+    "60% 무이자"
+   ],
+   [
+    "잔금",
+    "30%"
+   ]
+  ],
+  "note": "부가세 별도 · B동 공급 기준입니다.",
+  "min": "3억 2,475만~",
+  "files": [
+   "location.jpg",
+   "premium-1.jpg",
+   "premium-2.jpg",
+   "premium-3.jpg",
+   "premium-4.jpg",
+   "premium-5.jpg",
+   "community-fitness.jpg",
+   "community-golf.jpg",
+   "unit-map.jpg",
+   "gallery-02.jpg",
+   "gallery-03.jpg"
+  ]
+ },
+ "detre": {
+  "slug": "okjeong-detre2",
+  "label": "분양가",
+  "rows": [
+   [
+    "119OA",
+    "4억 5,658만 ~ 7억 2,504만원"
+   ],
+   [
+    "119OB",
+    "4억 9,056만 ~ 7억 1,899만원"
+   ],
+   [
+    "119OC",
+    "5억 3,422만 ~ 7억 6,321만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "10%"
+   ],
+   [
+    "중도금",
+    "60%"
+   ],
+   [
+    "잔금",
+    "30%"
+   ]
+  ],
+  "note": "부가세 별도",
+  "min": "4억 5,658만~",
+  "files": [
+   "location.jpg"
+  ]
+ },
+ "insignia": {
+  "slug": "insignia-banpo",
+  "label": "분양가",
+  "rows": [
+   [
+    "59A",
+    "15억 8,690만 ~ 16억 5,302만원"
+   ],
+   [
+    "84A",
+    "22억 7,540만 ~ 24억 1,620만원"
+   ],
+   [
+    "84B",
+    "22억 7,531만 ~ 24억 563만원"
+   ],
+   [
+    "84C",
+    "22억 8,876만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "10%"
+   ],
+   [
+    "잔금",
+    "90%"
+   ]
+  ],
+  "note": "부가세 별도 · 취득세 및 이자 지원 대상은 호실별로 확인하세요.",
+  "min": "15.9억~",
+  "files": [
+   "location.jpg",
+   "community-fitness.webp"
+  ]
+ },
+ "dk": {
+  "slug": "dk-valley-yongsan",
+  "label": "분양가",
+  "rows": [
+   [
+    "A타입",
+    "5억 9,900만 ~ 6억 6,000만원"
+   ],
+   [
+    "B타입",
+    "6억 9,900만원"
+   ],
+   [
+    "C타입",
+    "6억 8,000만원"
+   ],
+   [
+    "D타입",
+    "6억 9,000만원"
+   ],
+   [
+    "E타입",
+    "6억 8,000만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "10%"
+   ],
+   [
+    "잔금",
+    "90%"
+   ]
+  ],
+  "note": "부가세 포함 · 할인 대상 호실과 최종 계약가는 개별 확인이 필요합니다.",
+  "min": "5억 9,900만~",
+  "files": [
+   "location.jpg"
+  ]
+ },
+ "firstworld": {
+  "slug": "thesharp-firstworld-seoul",
+  "label": "분양가",
+  "rows": [
+   [
+    "84OA",
+    "8억 1,316만 ~ 9억 2,992만원"
+   ],
+   [
+    "84OB",
+    "7억 8,859만 ~ 10억 210만원"
+   ],
+   [
+    "84OC",
+    "8억 2,957만 ~ 10억 5,408만원"
+   ],
+   [
+    "84OD",
+    "8억 9,407만 ~ 10억 1,899만원"
+   ],
+   [
+    "84OE",
+    "8억 6,723만 ~ 9억 8,845만원"
+   ]
+  ],
+  "terms": [],
+  "note": "부가세 별도 · 중도금 60% 무이자 안내",
+  "min": "7억 8,859만~",
+  "files": [
+   "location.jpg",
+   "community-map.jpg"
+  ]
+ },
+ "thegrid": {
+  "slug": "the-grid",
+  "label": "분양가",
+  "rows": [
+   [
+    "1군 34~36㎡",
+    "4억 3,364만 ~ 5억 4,653만원"
+   ],
+   [
+    "2군 42~52㎡",
+    "5억 7,717만 ~ 8억 7,836만원"
+   ],
+   [
+    "3군 54~62㎡",
+    "8억 198만 ~ 10억 5,715만원"
+   ],
+   [
+    "4군 75~79㎡",
+    "11억 4,592만 ~ 13억 970만원"
+   ],
+   [
+    "5군 82~96㎡",
+    "12억 8,471만 ~ 16억 196만원"
+   ],
+   [
+    "6군 98~106㎡",
+    "14억 4,495만 ~ 18억 3,701만원"
+   ],
+   [
+    "7군 108~119㎡",
+    "16억 8,394만 ~ 20억 7,839만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "10%"
+   ],
+   [
+    "중도금",
+    "50%"
+   ],
+   [
+    "잔금",
+    "40%"
+   ]
+  ],
+  "note": "",
+  "min": "4억 3,364만~",
+  "files": [
+   "location.jpg",
+   "community-map.jpg"
+  ]
+ },
+ "luca831": {
+  "slug": "luca831",
+  "label": "분양가",
+  "rows": [
+   [
+    "54A",
+    "18억 4,290만 ~ 20억 7,690만원"
+   ],
+   [
+    "56D",
+    "16억 8,140만 ~ 19억 8,270만원"
+   ],
+   [
+    "56E",
+    "17억 420만원"
+   ],
+   [
+    "53F",
+    "15억 4,340만 ~ 17억 7,080만원"
+   ],
+   [
+    "55G",
+    "18억 9,330만 ~ 20억 6,360만원"
+   ],
+   [
+    "50H",
+    "17억 5,270만 ~ 17억 8,140만원"
+   ],
+   [
+    "71C",
+    "22억 9,690만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "5%"
+   ],
+   [
+    "중도금",
+    "5%"
+   ],
+   [
+    "잔금",
+    "90%"
+   ]
+  ],
+  "note": "부가세 별도 · 입주지원금 최대 4억 3,000만원. 이자 지원과 선임대 여부는 호실에 따라 다릅니다.",
+  "min": "15.4억~",
+  "files": [
+   "location.jpg",
+   "community-fitness.jpg",
+   "gallery-3.jpg"
+  ]
+ },
+ "clav60": {
+  "slug": "clav60",
+  "label": "분양가",
+  "rows": [
+   [
+    "E타입",
+    "10억 5,509만원"
+   ],
+   [
+    "B타입",
+    "17억 2,933만원"
+   ],
+   [
+    "C타입",
+    "20억 1,284만원"
+   ],
+   [
+    "A타입",
+    "28억 906만원"
+   ],
+   [
+    "D타입",
+    "28억 3,215만원"
+   ]
+  ],
+  "terms": [],
+  "note": "부가세 별도 · 중도금 무이자 안내",
+  "min": "10.6억~",
+  "files": [
+   "location.jpg",
+   "community-cafe.jpg",
+   "unit-map.jpg"
+  ]
+ },
+ "gwacheon": {
+  "slug": "gwacheon-sujain",
+  "label": "분양가",
+  "rows": [],
+  "terms": [],
+  "note": "",
+  "min": "",
+  "files": [
+   "location.jpg",
+   "unit-map.jpg"
+  ]
+ },
+ "metroble": {
+  "slug": "seongnam-metroble",
+  "label": "분양가",
+  "rows": [
+   [
+    "74타입",
+    "13억 1,908만원"
+   ],
+   [
+    "84A타입",
+    "15억 3,578만 ~ 16억 2,058만원"
+   ],
+   [
+    "84B타입",
+    "15억 4,520만 ~ 16억 3,000만원"
+   ],
+   [
+    "95타입",
+    "17억 4,307만 ~ 18억 3,727만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "5%"
+   ],
+   [
+    "중도금",
+    "60%"
+   ],
+   [
+    "잔금",
+    "35%"
+   ]
+  ],
+  "note": "부가세 별도",
+  "min": "13.2억~",
+  "files": [
+   "location.jpg",
+   "community-fitness.jpg",
+   "community-golf.jpg"
+  ],
+  "points": [
+   [
+    "교통",
+    "8호선 단대오거리역 생활권"
+   ],
+   [
+    "자연",
+    "희망대공원 인근"
+   ],
+   [
+    "개발 계획",
+    "법조타운 조성 예정"
+   ]
+  ]
+ },
+ "feliz": {
+  "slug": "uijeongbu-yangwoo",
+  "label": "분양가",
+  "rows": [
+   [
+    "59㎡",
+    "6억 334만 ~ 6억 3,720만원"
+   ],
+   [
+    "84A",
+    "7억 4,228만 ~ 8억 5,692만원"
+   ],
+   [
+    "84B",
+    "7억 2,483만 ~ 8억 3,678만원"
+   ],
+   [
+    "84C",
+    "7억 4,533만 ~ 8억 6,314만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "5%"
+   ],
+   [
+    "중도금",
+    "60% 이자후불제"
+   ],
+   [
+    "잔금",
+    "35%"
+   ]
+  ],
+  "note": "",
+  "min": "6억 334만~",
+  "files": [
+   "location.jpg",
+   "premium-1.jpg",
+   "premium-2.jpg",
+   "premium-3.jpg",
+   "premium-4.jpg",
+   "premium-5.jpg",
+   "unit-map.jpg",
+   "gallery-02.jpg",
+   "gallery-03.jpg",
+   "gallery-06.jpg"
+  ],
+  "points": [
+   [
+    "규모",
+    "최고 49층 주거단지"
+   ],
+   [
+    "생활",
+    "의정부역 주변 상업지구와 생활 편의시설"
+   ]
+  ]
+ },
+ "oceanpark": {
+  "slug": "cityociel9",
+  "label": "분양가",
+  "rows": [
+   [
+    "59㎡",
+    "4억 5,720만 ~ 4억 8,560만원"
+   ],
+   [
+    "75㎡",
+    "5억 6,920만 ~ 6억 90만원"
+   ],
+   [
+    "84A",
+    "6억 6,770만 ~ 7억 1,290만원"
+   ],
+   [
+    "84B",
+    "6억 3,300만 ~ 6억 7,590만원"
+   ],
+   [
+    "95㎡",
+    "6억 9,080만 ~ 7억 7,340만원"
+   ],
+   [
+    "101A",
+    "7억 3,060만 ~ 8억 1,790만원"
+   ],
+   [
+    "101B",
+    "6억 9,930만 ~ 8억 1,850만원"
+   ],
+   [
+    "110㎡",
+    "7억 6,400만 ~ 8억 8,980만원"
+   ],
+   [
+    "133P",
+    "16억 6,900만원"
+   ],
+   [
+    "136P",
+    "17억원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "5%"
+   ],
+   [
+    "중도금",
+    "60% 이자후불제"
+   ],
+   [
+    "잔금",
+    "35%"
+   ]
+  ],
+  "note": "",
+  "min": "4억 5,720만~",
+  "files": [
+   "location.jpg",
+   "premium-1.jpg",
+   "premium-2.jpg",
+   "premium-3.jpg",
+   "premium-4.jpg",
+   "premium-5.jpg",
+   "premium-6.jpg",
+   "premium-7.jpg",
+   "premium-8.jpg",
+   "community-fitness.jpg",
+   "community-golf.jpg",
+   "community-library.jpg",
+   "unit-map.jpg",
+   "gallery-01.jpg",
+   "gallery-09.jpg",
+   "gallery-12.jpg"
+  ]
+ },
+ "hwaseo": {
+  "slug": "hwaseo-honorsville",
+  "label": "분양가",
+  "rows": [
+   [
+    "84A",
+    "8억 3,200만 ~ 8억 9,800만원"
+   ],
+   [
+    "84B",
+    "8억 5,900만 ~ 8억 9,300만원"
+   ],
+   [
+    "84C",
+    "8억 5,600만 ~ 8억 9,300만원"
+   ],
+   [
+    "84D",
+    "8억 4,100만 ~ 8억 9,300만원"
+   ],
+   [
+    "84E",
+    "8억 5,900만 ~ 8억 9,300만원"
+   ],
+   [
+    "94A",
+    "8억 1,400만 ~ 9억 400만원"
+   ],
+   [
+    "94B",
+    "8억 6,800만 ~ 9억 400만원"
+   ],
+   [
+    "99A",
+    "8억 7,500만 ~ 9억 1,100만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "2천만원"
+   ],
+   [
+    "중도금",
+    "60% 무이자"
+   ]
+  ],
+  "note": "발코니 확장 무상 제공 안내",
+  "min": "8억 1,400만~",
+  "files": [
+   "location.jpg",
+   "premium-1.jpg",
+   "premium-2.jpg",
+   "premium-3.jpg",
+   "premium-4.jpg",
+   "premium-5.jpg",
+   "premium-6.jpg",
+   "community-cafe.jpg",
+   "community-fitness.jpg",
+   "unit-map.jpg",
+   "gallery-01.jpg",
+   "gallery-02.jpg",
+   "gallery-03.jpg",
+   "gallery-04.jpg",
+   "gallery-05.jpg",
+   "gallery-06.jpg",
+   "gallery-07.jpg",
+   "gallery-08.jpg",
+   "gallery-09.jpg",
+   "gallery-10.jpg",
+   "gallery-11.jpg",
+   "gallery-12.jpg"
+  ]
+ },
+ "elif": {
+  "slug": "elif",
+  "label": "분양가",
+  "rows": [
+   [
+    "84A",
+    "5억 6,940만 ~ 5억 9,930만원"
+   ],
+   [
+    "84B",
+    "5억 6,910만 ~ 5억 9,910만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "5%"
+   ],
+   [
+    "중도금",
+    "60%"
+   ],
+   [
+    "잔금",
+    "35%"
+   ]
+  ],
+  "note": "발코니 확장과 유상 선택품목은 별도입니다.",
+  "min": "5억 6,910만~",
+  "files": [
+   "location.jpg",
+   "premium-84.jpg",
+   "community-map.jpg",
+   "unit-map.jpg"
+  ],
+  "points": [
+   [
+    "면적",
+    "전용 84㎡ 두 가지 타입"
+   ],
+   [
+    "배치",
+    "남향 위주로 배치하고 동 사이에 통경축을 확보하는 설계입니다."
+   ]
+  ]
+ },
+ "hyangnam": {
+  "slug": "hyangnam-lottecastle",
+  "label": "분양가",
+  "rows": [
+   [
+    "84A",
+    "4억 6,700만 ~ 5억 3,600만원"
+   ],
+   [
+    "84B",
+    "4억 9,500만 ~ 5억 4,300만원"
+   ],
+   [
+    "84C",
+    "4억 6,700만 ~ 5억 3,500만원"
+   ],
+   [
+    "84D",
+    "4억 7,500만 ~ 5억 3,900만원"
+   ],
+   [
+    "84E",
+    "4억 7,300만 ~ 5억 4,200만원"
+   ],
+   [
+    "84F",
+    "5억 200만 ~ 5억 4,600만원"
+   ],
+   [
+    "84G",
+    "4억 9,500만 ~ 5억 3,200만원"
+   ],
+   [
+    "102",
+    "5억 9,500만 ~ 6억 4,000만원"
+   ],
+   [
+    "112",
+    "5억 9,700만 ~ 6억 7,800만원"
+   ],
+   [
+    "120",
+    "6억 4,700만 ~ 7억 2,700만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "5%"
+   ],
+   [
+    "중도금",
+    "60%"
+   ],
+   [
+    "잔금",
+    "35%"
+   ]
+  ],
+  "note": "중도금 무이자 대출 알선 예정",
+  "min": "4억 6,700만~",
+  "files": [
+   "location.jpg",
+   "premium-1.jpg",
+   "premium-2.jpg",
+   "premium-3.jpg",
+   "premium-4.jpg",
+   "premium-5.jpg",
+   "premium-6.jpg",
+   "premium-7.jpg",
+   "community-map.jpg",
+   "community-golf.jpg",
+   "community-fitness.jpg",
+   "community-library.jpg",
+   "community-cafe.jpg",
+   "community-guesthouse.jpg",
+   "unit-map.jpg",
+   "gallery-06.jpg",
+   "gallery-07.jpg",
+   "gallery-09.jpg",
+   "gallery-01.jpg",
+   "gallery-05.jpg",
+   "gallery-10.jpg",
+   "gallery-11.jpg",
+   "gallery-12.jpg",
+   "gallery-02.jpg",
+   "gallery-03.jpg"
+  ]
+ },
+ "grove": {
+  "slug": "hyangnam-grove-switzen",
+  "label": "분양가",
+  "rows": [],
+  "terms": [
+   [
+    "계약금",
+    "5%"
+   ],
+   [
+    "중도금",
+    "60% 무이자"
+   ],
+   [
+    "잔금",
+    "35%"
+   ]
+  ],
+  "note": "중도금 이자 지원은 입주지정기간 시작 전날까지입니다.",
+  "min": "",
+  "files": [
+   "location.jpg",
+   "premium-1.jpg",
+   "premium-2.jpg",
+   "premium-3.jpg",
+   "premium-4.jpg",
+   "community-map.jpg",
+   "community-fitness.jpg",
+   "community-golf.jpg",
+   "community-library.jpg",
+   "unit-map.jpg",
+   "gallery-01.jpg",
+   "gallery-02.jpg",
+   "gallery-03.jpg",
+   "gallery-04.jpg",
+   "gallery-05.jpg",
+   "gallery-06.jpg",
+   "gallery-07.jpg",
+   "gallery-08.jpg",
+   "gallery-09.jpg",
+   "gallery-10.jpg",
+   "gallery-11.jpg",
+   "gallery-12.jpg"
+  ],
+  "points": [
+   [
+    "통학",
+    "화원초·하길중·하길고가 가까이 있습니다."
+   ],
+   [
+    "교통",
+    "서해선 향남역을 이용할 수 있으며 신안산선 연장은 계획 단계입니다."
+   ],
+   [
+    "생활",
+    "향남제약산업단지와 발안산업단지 인근에 자리하며 풍경공원과 이어집니다."
+   ]
+  ]
+ },
+ "artpalace": {
+  "slug": "seocho-artpalace",
+  "label": "분양가",
+  "rows": [
+   [
+    "35",
+    "8억 3,740만 ~ 8억 8,350만원"
+   ],
+   [
+    "37A",
+    "9억 6,830만 ~ 10억 1,820만원"
+   ],
+   [
+    "37B",
+    "9억 7,020만 ~ 10억 1,970만원"
+   ],
+   [
+    "37C",
+    "9억 8,520만 ~ 10억 480만원"
+   ],
+   [
+    "39B",
+    "10억 4,100만 ~ 10억 9,260만원"
+   ],
+   [
+    "46",
+    "11억 7,340만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "10%"
+   ],
+   [
+    "중도금",
+    "없음"
+   ],
+   [
+    "잔금",
+    "90%"
+   ]
+  ],
+  "note": "발코니 확장 및 추가 설치비 1,072만~1,279만원 별도",
+  "min": "8억 3,740만~",
+  "files": [
+   "location.jpg",
+   "community-map.jpg",
+   "unit-map.jpg",
+   "gallery-01.jpg",
+   "gallery-02.jpg",
+   "gallery-03.jpg",
+   "gallery-04.jpg",
+   "gallery-05.jpg",
+   "gallery-06.jpg",
+   "gallery-07.jpg",
+   "gallery-08.jpg",
+   "gallery-09.jpg",
+   "gallery-10.jpg",
+   "gallery-11.jpg",
+   "gallery-12.jpg"
+  ],
+  "points": [
+   [
+    "교통",
+    "남부터미널역 인근"
+   ],
+   [
+    "자연",
+    "우면산 일대 산책로"
+   ],
+   [
+    "공급",
+    "분양가상한제 적용 단지"
+   ]
+  ]
+ },
+ "sangok": {
+  "slug": "sangok-xi",
+  "label": "분양가",
+  "rows": [
+   [
+    "50A",
+    "5억 1,100만 ~ 5억 5,600만원"
+   ],
+   [
+    "50B",
+    "5억 1,500만 ~ 5억 6,000만원"
+   ],
+   [
+    "59B",
+    "7억 1,000만 ~ 7억 8,000만원"
+   ],
+   [
+    "75A",
+    "8억 2,000만 ~ 9억 1,000만원"
+   ],
+   [
+    "75B",
+    "8억 6,700만 ~ 8억 9,400만원"
+   ],
+   [
+    "84A",
+    "9억 1,100만 ~ 9억 4,100만원"
+   ],
+   [
+    "84B",
+    "9억 7,200만 ~ 10억 2,200만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "5%"
+   ],
+   [
+    "중도금",
+    "60%"
+   ],
+   [
+    "잔금",
+    "35%"
+   ]
+  ],
+  "note": "무순위 모집공고 기준입니다. 59A·59C는 해당 가격표에 없습니다. 계약 시 1,000만원을 먼저 납부하며 중도금은 이자후불제 대출 알선 예정입니다.",
+  "min": "5억 1,100만~",
+  "files": [
+   "location.jpg",
+   "community-map.jpg",
+   "community-fitness.jpg",
+   "community-golf.jpg",
+   "community-sauna.jpg",
+   "community-library.jpg",
+   "community-guesthouse.jpg",
+   "community-cafe.jpg",
+   "unit-map.jpg",
+   "gallery-02.jpg"
+  ],
+  "points": [
+   [
+    "출퇴근",
+    "7호선 산곡역 5·6번 출구 앞에서 부평구청역과 서울 방면으로 이동합니다."
+   ],
+   [
+    "교육",
+    "산곡북초와 마곡초가 단지 인근에 있습니다. 실제 배정 학교는 교육청 안내를 확인하세요."
+   ],
+   [
+    "산책",
+    "원적산 둘레길과 인천나비공원이 가까워 주말 산책 코스를 고를 수 있습니다."
+   ]
+  ]
+ },
+ "gmshops": {
+  "slug": "gwangmyeong-skview-shop",
+  "label": "분양가",
+  "rows": [],
+  "terms": [
+   [
+    "계약금",
+    "10%"
+   ],
+   [
+    "중도금",
+    "40%"
+   ],
+   [
+    "잔금",
+    "50%"
+   ]
+  ],
+  "note": "",
+  "min": "",
+  "files": [
+   "location.jpg"
+  ],
+  "points": [
+   [
+    "상권",
+    "광명5R구역 아파트 단지 내 상가"
+   ],
+   [
+    "동선",
+    "대로변을 따라 점포가 이어지는 구조입니다."
+   ]
+  ]
+ },
+ "foredu": {
+  "slug": "foredu",
+  "label": "분양가",
+  "rows": [
+   [
+    "84A",
+    "6억 300만 ~ 6억 9,100만원"
+   ],
+   [
+    "84B",
+    "6억 300만 ~ 6억 9,100만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "5%"
+   ],
+   [
+    "중도금",
+    "60% 무이자"
+   ],
+   [
+    "잔금",
+    "35%"
+   ]
+  ],
+  "note": "",
+  "min": "6억 300만~",
+  "files": [
+   "location.jpg",
+   "premium-01.jpg",
+   "premium-02.jpg",
+   "premium-03.jpg",
+   "premium-04.jpg",
+   "premium-05.jpg",
+   "premium-06.jpg",
+   "community-map.jpg",
+   "unit-map.jpg",
+   "gallery-01.jpg"
+  ]
+ },
+ "riverfront": {
+  "slug": "hangang-prugio",
+  "label": "분양가",
+  "rows": [
+   [
+    "84A",
+    "6억 4,400만 ~ 7억 7,300만원"
+   ],
+   [
+    "84B",
+    "6억 8,000만 ~ 7억 6,800만원"
+   ],
+   [
+    "84C",
+    "6억 5,500만 ~ 7억 4,200만원"
+   ],
+   [
+    "84D",
+    "6억 7,000만 ~ 7억 3,700만원"
+   ],
+   [
+    "84E",
+    "6억 4,300만 ~ 7억 5,200만원"
+   ],
+   [
+    "84F",
+    "6억 7,600만 ~ 7억 4,200만원"
+   ],
+   [
+    "106A",
+    "7억 8,000만 ~ 9억 5,100만원"
+   ],
+   [
+    "106B",
+    "7억 8,000만 ~ 9억 5,000만원"
+   ],
+   [
+    "122",
+    "9억 800만 ~ 11억 8,600만원"
+   ],
+   [
+    "180A",
+    "29억 9,600만원"
+   ],
+   [
+    "180B",
+    "29억 2,200만원"
+   ],
+   [
+    "180C",
+    "29억 9,900만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "10%"
+   ],
+   [
+    "중도금",
+    "60% 이자후불제"
+   ],
+   [
+    "잔금",
+    "30%"
+   ]
+  ],
+  "note": "계약 시 1,000만원을 납부하고 한 달 안에 계약금 차액을 납부합니다.",
+  "min": "6억 4,300만~",
+  "files": [
+   "location.jpg",
+   "premium-01.jpg",
+   "premium-02.jpg",
+   "premium-04.jpg",
+   "premium-05.jpg",
+   "premium-06.jpg",
+   "community-map.jpg",
+   "community-fitness.jpg",
+   "community-golf.jpg",
+   "community-cafe.jpg",
+   "gallery-01.jpg",
+   "gallery-04.jpg",
+   "gallery-07.jpg"
+  ]
+ },
+ "parkfore": {
+  "slug": "suwon-parkfore",
+  "label": "최초 분양가",
+  "rows": [
+   [
+    "84A",
+    "8억 3,600만 ~ 8억 9,900만원"
+   ],
+   [
+    "84B",
+    "8억 2,800만 ~ 8억 9,400만원"
+   ],
+   [
+    "113",
+    "11억 900만 ~ 11억 9,200만원"
+   ]
+  ],
+  "terms": [
+   [
+    "잔금",
+    "일부 유예"
+   ]
+  ],
+  "note": "2023년 최초 공급가입니다. 발코니 확장과 시스템에어컨 제공 여부는 현재 조건을 확인하세요.",
+  "min": "8억 3,600만~",
+  "files": [
+   "location.jpg",
+   "premium-1.png",
+   "premium-2.png",
+   "premium-3.png",
+   "premium-4.png",
+   "premium-5.png",
+   "premium-6.png",
+   "community-map.jpg",
+   "community-guesthouse.jpg",
+   "community-golf.jpg",
+   "community-fitness.jpg",
+   "community-cafe.jpg",
+   "unit-map.jpg"
+  ]
+ },
+ "seonyu": {
+  "slug": "rivergrove",
+  "label": "분양가",
+  "rows": [
+   [
+    "B",
+    "3억대"
+   ],
+   [
+    "나",
+    "3억대"
+   ],
+   [
+    "A",
+    "4억대"
+   ],
+   [
+    "가",
+    "4억대"
+   ]
+  ],
+  "terms": [],
+  "note": "",
+  "min": "3억대~",
+  "files": [
+   "location.jpg",
+   "premium-1.jpg",
+   "premium-2.jpg",
+   "premium-3.jpg",
+   "premium-4.jpg",
+   "premium-5.jpg"
+  ],
+  "points": [
+   [
+    "교통",
+    "선유도역과 여의도 업무지구 접근성"
+   ],
+   [
+    "산책",
+    "안양천을 따라 이어지는 산책로"
+   ]
+  ]
+ },
+ "gochon": {
+  "slug": "gochon-xi",
+  "label": "분양가",
+  "rows": [
+   [
+    "63",
+    "5억 6,110만 ~ 5억 7,850만원"
+   ],
+   [
+    "76A",
+    "6억 7,080만 ~ 6억 9,150만원"
+   ],
+   [
+    "76B",
+    "6억 6,730만 ~ 6억 8,790만원"
+   ],
+   [
+    "84A",
+    "7억 3,560만 ~ 7억 5,840만원"
+   ],
+   [
+    "84B",
+    "7억 2,290만 ~ 7억 4,520만원"
+   ],
+   [
+    "105",
+    "9억 960만 ~ 9억 3,780만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "5%"
+   ],
+   [
+    "중도금",
+    "없음"
+   ],
+   [
+    "잔금",
+    "95%"
+   ],
+   [
+    "잔금 유예",
+    "최대 30% 2년 유예"
+   ]
+  ],
+  "note": "",
+  "min": "5억 6,110만~",
+  "files": [
+   "location.jpg",
+   "premium-1.jpg",
+   "premium-2.jpg",
+   "premium-3.jpg",
+   "premium-4.jpg",
+   "premium-5.jpg",
+   "premium-6.jpg",
+   "community-map.jpg",
+   "community-fitness.jpg",
+   "community-golf.jpg",
+   "community-library.jpg",
+   "unit-map.jpg",
+   "gallery-01.jpg",
+   "gallery-02.jpg",
+   "gallery-03.jpg",
+   "gallery-04.jpg",
+   "gallery-05.jpg",
+   "gallery-06.jpg",
+   "gallery-07.jpg",
+   "gallery-08.jpg",
+   "gallery-09.jpg",
+   "gallery-10.jpg",
+   "gallery-11.jpg",
+   "gallery-12.jpg"
+  ]
+ },
+ "arkoffice": {
+  "slug": "arkone-officetel",
+  "label": "분양가",
+  "rows": [
+   [
+    "105OA",
+    "7억 2,712만 ~ 9억 3,213만원"
+   ],
+   [
+    "105OB",
+    "7억 4,597만 ~ 9억 8,086만원"
+   ],
+   [
+    "105OC",
+    "7억 2,957만 ~ 9억 3,534만원"
+   ],
+   [
+    "105OD",
+    "7억 6,727만 ~ 9억 8,360만원"
+   ],
+   [
+    "121OA",
+    "9억 942만 ~ 11억 6,590만원"
+   ],
+   [
+    "121OB",
+    "8억 6,983만 ~ 11억 3,762만원"
+   ],
+   [
+    "136OA",
+    "10억 3,299만 ~ 13억 2,435만원"
+   ],
+   [
+    "136OB",
+    "10억 2,366만 ~ 13억 1,228만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "5%"
+   ],
+   [
+    "중도금",
+    "60% 무이자"
+   ],
+   [
+    "잔금",
+    "35%"
+   ]
+  ],
+  "note": "부가세 별도 · 첫 계약금은 1,000만원입니다.",
+  "min": "7억 2,712만~",
+  "files": [
+   "location.jpg",
+   "premium-1.jpg",
+   "premium-3.jpg",
+   "premium-4.jpg",
+   "premium-5.jpg",
+   "premium-7.jpg",
+   "unit-map.jpg"
+  ]
+ },
+ "arkapt": {
+  "slug": "arkone",
+  "label": "분양가",
+  "rows": [
+   [
+    "84A",
+    "8억 3,780만 ~ 9억 2,070만원"
+   ],
+   [
+    "84B",
+    "8억 5,880만 ~ 9억 50만원"
+   ],
+   [
+    "84C",
+    "8억 4,200만 ~ 9억 880만원"
+   ],
+   [
+    "84D",
+    "8억 4,720만 ~ 9억 520만원"
+   ],
+   [
+    "103A",
+    "11억 1,680만 ~ 11억 7,100만원"
+   ],
+   [
+    "103B",
+    "10억 8,880만 ~ 11억 6,340만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "5%"
+   ],
+   [
+    "중도금",
+    "60% 이자후불제"
+   ],
+   [
+    "잔금",
+    "35%"
+   ]
+  ],
+  "note": "첫 계약금은 1,000만원입니다.",
+  "min": "8억 3,780만~",
+  "files": [
+   "location.jpg",
+   "premium-1.jpg",
+   "premium-2.jpg",
+   "premium-3.jpg",
+   "premium-4.jpg",
+   "premium-5.jpg",
+   "premium-6.jpg",
+   "community-map.jpg",
+   "unit-map.jpg"
+  ]
+ },
+ "js-tower": {
+  "slug": "js-tower",
+  "label": "분양가",
+  "rows": [
+   [
+    "18타입",
+    "2억 4,000만 ~ 2억 6,500만원"
+   ],
+   [
+    "29타입",
+    "3억 3,500만 ~ 3억 6,500만원"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "10%"
+   ],
+   [
+    "잔금",
+    "90%"
+   ]
+  ],
+  "note": "부가세 별도",
+  "min": "2억 4,000만~",
+  "files": [],
+  "points": [
+   [
+    "설계",
+    "전 호실 복층 구조"
+   ],
+   [
+    "입지",
+    "신길뉴타운 내 주거지역"
+   ]
+  ]
+ },
+ "vl-lewest": {
+  "slug": "vl-lewest",
+  "label": "입소보증금",
+  "rows": [
+   [
+    "51㎡",
+    "7억 5,800만 ~ 7억 8,300만원 · 월 170만원(1인) / 200만원(2인)"
+   ],
+   [
+    "79A",
+    "11억 7,200만 ~ 11억 8,900만원 · 월 270만원(1인) / 300만원(2인)"
+   ],
+   [
+    "79B",
+    "11억 8,100만 ~ 11억 9,300만원 · 월 270만원(1인) / 300만원(2인)"
+   ],
+   [
+    "79C",
+    "11억 8,700만 ~ 11억 9,900만원 · 월 270만원(1인) / 300만원(2인)"
+   ],
+   [
+    "81㎡",
+    "12억 1,000만 ~ 12억 2,200만원 · 월 275만원(1인) / 305만원(2인)"
+   ],
+   [
+    "97A",
+    "14억 5,500만 ~ 14억 9,500만원 · 월 305만원(1인) / 335만원(2인)"
+   ],
+   [
+    "97B",
+    "14억 5,100만 ~ 14억 6,700만원 · 월 305만원(1인) / 335만원(2인)"
+   ],
+   [
+    "97C",
+    "14억 5,200만 ~ 14억 9,100만원 · 월 305만원(1인) / 335만원(2인)"
+   ],
+   [
+    "103㎡",
+    "15억 5,500만 ~ 15억 7,200만원 · 월 315만원(1인) / 345만원(2인)"
+   ],
+   [
+    "149㎡",
+    "22억 5,300만 ~ 22억 8,700만원 · 월 380만원(1인) / 410만원(2인)"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "10%"
+   ],
+   [
+    "잔금",
+    "90%"
+   ]
+  ],
+  "note": "",
+  "min": "7억 5,800만~",
+  "files": [
+   "community-map.jpg",
+   "community-golf.jpg",
+   "unit-map.jpg"
+  ]
+ },
+ "sangdong": {
+  "rows": [],
+  "terms": [
+   [
+    "계약금",
+    "5% · 1차 1,000만원"
+   ]
+  ],
+  "note": ""
+ },
+ "unjeong": {
+  "rows": [
+   [
+    "84㎡",
+    "5억대"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "5% · 1차 1,000만원"
+   ]
+  ],
+  "note": ""
+ },
+ "starsella": {
+  "rows": [],
+  "terms": [
+   [
+    "중도금",
+    "60% · 무이자"
+   ]
+  ],
+  "note": "금융 혜택 적용 조건은 별도 확인이 필요합니다."
+ },
+ "kaive": {
+  "rows": [
+   [
+    "84㎡",
+    "7억대 초반부터"
+   ]
+  ],
+  "terms": [
+   [
+    "계약금",
+    "5%"
+   ],
+   [
+    "중도금",
+    "60%"
+   ],
+   [
+    "잔금",
+    "35%"
+   ]
+  ],
+  "note": ""
+ },
+ "brownstone": {
+  "rows": [
+   [
+    "38㎡",
+    "6.28억~6.34억"
+   ],
+   [
+    "39㎡",
+    "5.60억~6.11억"
+   ],
+   [
+    "44㎡",
+    "6.26억~6.58억"
+   ],
+   [
+    "49㎡",
+    "7.96억"
+   ],
+   [
+    "59㎡",
+    "9.96억"
+   ],
+   [
+    "70㎡",
+    "10.72억~10.83억"
+   ],
+   [
+    "81㎡",
+    "12.31억~13.21억"
+   ],
+   [
+    "84B",
+    "12.77억~13.04억"
+   ]
+  ],
+  "terms": [],
+  "note": ""
+ },
+ "parkside": {
+  "rows": [
+   [
+    "53타입",
+    "32.7억원"
+   ],
+   [
+    "185타입",
+    "185억원"
+   ]
+  ],
+  "terms": [],
+  "note": "",
+  "min": "32.7억원~",
+  "label": "원분양가"
+ },
+ "insignia-retail": {
+  "rows": [
+   [
+    "101호",
+    "33억원"
+   ],
+   [
+    "102호",
+    "28억 8,000만원"
+   ],
+   [
+    "103호",
+    "25억원"
+   ],
+   [
+    "104호",
+    "23억 2,000만원"
+   ],
+   [
+    "B101호",
+    "13억원"
+   ],
+   [
+    "B102호",
+    "38억 8,000만원"
+   ],
+   [
+    "B103호",
+    "15억 7,000만원"
+   ],
+   [
+    "B104호",
+    "18억 7,000만원"
+   ],
+   [
+    "B105호",
+    "17억 1,000만원"
+   ]
+  ],
+  "terms": [],
+  "note": "부가세 별도"
+ }
+};
+ const offer=termsDirectory[project.id]||{};
+ const label=offer.label||(/민간임대/.test(project.type)?'임대 조건':'분양가');
+ const price=offer.min||facts['분양가']||facts['입소보증금']||project.price||'상담 문의';
+ const showPrices=()=>{
+  const grid=el('div','offer-columns');
+  function table(title,entries){
+   const group=el('div','offer-side');group.append(el('h3','',title));
+   const body=el('dl','offer-list');
+   for(const [k,v] of entries){
+    const pair=el('div');pair.append(el('dt','',k),el('dd','',v));body.append(pair)
+   }
+   group.append(body);grid.append(group);return group
+  }
+  const known=offer.rows?.length;
+  table(known?(project.id==='insignia-retail'?'호실별 ':'타입별 ')+label:label,known?offer.rows:[['금액',/문의|상담/.test(price)?'호실별 상담 안내':price.replace(/^분양가[: ]*/,'')]]);
+  const terms=offer.terms?.length?offer.terms:[['일정',facts['계약·입주']||facts['납부']||'계약 전 개별 확인']];
+  const side=table('납부 조건',terms);
+  if(offer.note)side.append(el('p','offer-note',offer.note));
+  const phone=el('a','offer-call','분양 문의 1688-5650');phone.href='tel:16885650';side.append(phone);
+  const foot=el('div','offer-foot',(offer.slug?'자료 기준  아파트갤러리 · 2026.12.13 확인':'자료 기준  분양알리미 현장 안내')+'  |  '+(known?'공개 금액은 동·층·호실에 따라 달라집니다. ':'')+'잔여 물량과 혜택 적용 여부는 최신 공급 안내와 계약서에서 확인해 주세요.');
+  sales.querySelectorAll(':scope>p:not(.edition-tag),:scope>a[href^="tel:"]').forEach(n=>n.remove());
+  sales.querySelector('h2').after(grid,foot);
+ };
+ showPrices();
+ const addVisuals=()=>{
+  if(!offer.files)return;
+  const source='https://aptgallery.kr/assets/sites/'+offer.slug+'/';
+  const names={'community-map':'커뮤니티 배치도','unit-map':'동·호수 배치도',location:'입지 안내도',fitness:'피트니스',golf:'골프연습장',library:'도서관',sauna:'사우나',guesthouse:'게스트하우스',cafe:'카페'};
+  const cards=el('div','amenity-grid'),galleryGroup=el('div','detail-photos'),features=el('div','amenity-grid');
+  const seen=new Set([...root.querySelectorAll('img')].map(n=>n.src.split('?')[0]));
+  for(const f of offer.files){
+   const url=source+f;if(seen.has(url)||!/^[-a-zA-Z0-9_.]+$/.test(f))continue;
+   const base=f.split('.')[0],key=base.replace('community-','');
+   const title=names[base]||names[key]||(base.startsWith('premium')?'프리미엄 ':'현장 사진 ')+base.split('-').at(-1);
+   const fig=el('figure','offer-figure'),img=el('img');
+   img.alt=project.name+' '+title;img.loading='lazy';img.decoding='async';img.onerror=()=>fig.remove();img.src=url;
+   fig.append(img,el('figcaption','',title));
+   if(base==='location'){if(!place.querySelector('img'))place.append(fig)}
+   else if(base==='unit-map')site.append(fig);
+   else if(base==='community-map')site.append(fig);
+   else if(base.startsWith('community-'))cards.append(fig);
+   else if(base.startsWith('premium-')){if(!premium.querySelector('img'))features.append(fig)}
+   else if(project.id!=='gdmetro'&&project.id!=='ph1603')galleryGroup.append(fig)
+  }
+  if(cards.childElementCount)site.append(el('h3','amenity-label','커뮤니티'),cards,el('small','offer-foot','시설 이미지는 이해를 돕기 위한 예시로 실제와 다를 수 있습니다.'));
+  if(features.childElementCount)premium.append(features);
+  if(galleryGroup.childElementCount)gallery.append(galleryGroup);
+  if(offer.points)info(premium,offer.points);
+  if(offer.files.length)gallery.append(el('small','offer-foot','추가 이미지 출처  아파트갤러리 · 실제 조경과 마감은 현장 여건에 따라 달라질 수 있습니다.'));
+ };
+
+
  info(place,[['현장 위치',facts['위치']],['교통',facts['교통']]]);
  if(project.highlights)info(premium,project.highlights);
  const site=ensure('community',5,'SITE PLAN','단지안내',premium);
@@ -190,12 +2276,13 @@
   }
   gallery.append(photos)
  }
+ addVisuals();
  const faq=ensure('faq',8,'Q&A','자주 묻는 질문',gallery);
  const controls=el('div','qa-controls'),all=el('button','','전체 펼치기');all.type='button';faq.append(controls);
  const groups=[
  ['위치·교통',[['현장 주소가 어떻게 되나요?',facts['위치']],['주변 교통편은 어떤가요?',facts['교통']]]],
  ['타입·시설',[['어떤 면적과 타입이 있나요?',facts['타입']],['단지 규모는 어떻게 되나요?',facts['규모']],['주차 공간은 얼마나 되나요?',facts['주차']]]],
- ['자금·대출',[['분양가는 어떻게 확인하나요?',(price&&/\d/.test(price)?'현장 안내 기준 '+price+'입니다. ':'')+'원하시는 타입과 층을 알려주시면 해당 호실의 공급 금액과 별도 옵션 비용을 구분해 안내해 드립니다.'],['대출 상담 전에 무엇을 준비해야 하나요?','희망 호실과 보유 자금, 기존 대출 내역을 정리해 두세요. 실제 대출 가능 금액과 금리는 금융기관 심사로 결정됩니다.']]],
+ ['자금·대출',[[label+' 확인 방법은 무엇인가요?',(offer.rows?.length?'위 분양조건 표에서 금액을 확인하실 수 있습니다. ':'')+'원하시는 타입과 층을 알려주시면 해당 호실의 공급 금액과 별도 옵션 비용을 구분해 안내해 드립니다.'],['대출 상담 전에 무엇을 준비해야 하나요?','희망 호실과 보유 자금, 기존 대출 내역을 정리해 두세요. 실제 대출 가능 금액과 금리는 금융기관 심사로 결정됩니다.']]],
  ['방문·입주',[['입주 일정은 어떻게 되나요?',facts['입주']||'계약 가능한 호실마다 일정이 다를 수 있습니다. 희망 입주 시기를 알려주시면 해당 호실의 일정을 확인해 드립니다.'],['방문 예약은 어떻게 하나요?', '아래 상담 신청에 성함과 연락처를 남기시거나 1688-5650으로 전화해 주세요. 상담사가 방문 가능 시간과 장소를 안내해 드립니다.']]]
  ];
  for(const [name,items] of groups){
@@ -250,7 +2337,7 @@
   return '타입별 안내';
  }
  const summary=el('div','project-summary');
- const money=/^계약금/.test(price)?'계약금':/^입소보증금/.test(price)?'입소보증금':/^원분양가/.test(price)?'원분양가':'분양가';
+ const money=offer.label||(/^계약금/.test(price)?'계약금':/^입소보증금/.test(price)?'입소보증금':/^원분양가/.test(price)?'원분양가':'분양가');
  for(const [key,value] of [[money,price?.replace(/^(원?분양가|입소보증금|계약금)[: ]*/,'')||'상담 문의'],['공급 규모',project.count||facts['규모']],[project.sizes.join('').includes('㎡')?'전용면적':'공급 타입',compactArea(project.sizes)],['입주',facts['입주']||(project.id==='ph1603'?'준공 완료':'일정 문의')]]){
   const item=el('div');item.append(el('small','',key),el('strong','',value));summary.append(item)
  }
@@ -262,6 +2349,7 @@ root.classList.add('detail-ready')
 }
 
 
+function termsForOverview(id){return ["byeolnae","theraum","roche","celstone","tiamo","lewest","ph1603","deokgye","paragon","gdmetro","detre","insignia","dk","firstworld","thegrid","luca831","clav60","metroble","feliz","oceanpark","hwaseo","elif","hyangnam","artpalace","sangok","foredu","riverfront","parkfore","seonyu","gochon","arkoffice","arkapt","js-tower","vl-lewest","parkside"].includes(id)}
 function formatOverview(section){
  if(!section)return;
  const directory={
@@ -1659,7 +3747,7 @@ function formatOverview(section){
  const area=take('대지면적 / 연면적')?.split(' / ')||[];
  row('대지면적',take('대지면적')||area[0]);row('연면적',take('연면적')||area[1]);
  if(originalName&&!originalName.startsWith(project.name)&&project.id!=='insignia')row('사업명',originalName);
- for(const [key,value] of values)row(key,value);
+ for(const [key,value] of values)if(!/^(분양가|공급금액|입소보증금)$/.test(key)||!termsForOverview(project.id))row(key,value);
  section.classList.add('project-overview');
  block.append(intro,facts);
  old?.remove();

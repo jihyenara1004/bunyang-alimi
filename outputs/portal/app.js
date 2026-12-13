@@ -1,5 +1,7 @@
 const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const properties=window.PORTAL_PROPERTIES||[];
+const publishedPrices={"byeolnae":"분양가 6억 930만~","theraum":"분양가 10.3억~","roche":"보증금 10.1억~","celstone":"분양가 3억 9,250만~","tiamo":"분양가 8억 2,814만원~","lewest":"분양가 11.9억~","ph1603":"분양가 16억~","deokgye":"분양가 3억 2,600만~","paragon":"분양가 4억 1,700만~","gdmetro":"분양가 3억 2,475만~","detre":"분양가 4억 5,658만~","insignia":"분양가 15.9억~","dk":"분양가 5억 9,900만~","firstworld":"분양가 7억 8,859만~","thegrid":"분양가 4억 3,364만~","luca831":"분양가 15.4억~","clav60":"분양가 10.6억~","metroble":"분양가 13.2억~","feliz":"분양가 6억 334만~","oceanpark":"분양가 4억 5,720만~","hwaseo":"분양가 8억 1,400만~","elif":"분양가 5억 6,910만~","hyangnam":"분양가 4억 6,700만~","artpalace":"분양가 8억 3,740만~","sangok":"분양가 5억 1,100만~","foredu":"분양가 6억 300만~","riverfront":"분양가 6억 4,300만~","parkfore":"최초 분양가 8억 3,600만~","seonyu":"분양가 3억대~","gochon":"분양가 5억 6,110만~","arkoffice":"분양가 7억 2,712만~","arkapt":"분양가 8억 3,780만~","js-tower":"분양가 2억 4,000만~","vl-lewest":"입소보증금 7억 5,800만~","parkside":"원분양가 32.7억원~"};
+for(const p of properties)if(publishedPrices[p.id])p.price=publishedPrices[p.id];
 const all = window.PORTAL_PROPERTIES;
 const totalLink = document.querySelector('.jump-list');
 if(totalLink){
@@ -53,6 +55,51 @@ document.addEventListener('error',event=>{
 function thumb(p){return `<button type="button" class="property-thumb" data-detail="${p.id}" aria-label="${esc(p.name)} 상세페이지 열기">${p.img?`<img src="${p.img}" alt="${esc(p.name)} 현장 안내 이미지" loading="lazy">`:`<span class="project-tile">${esc(p.area)}</span>`}<span class="property-status">${p.status}</span></button>`}
 function summary(p){return `<div class="compact-content">${nameButton(p)}${promotion(p)}<p class="feature-text">${esc(p.tag)}</p><p class="spec-text">${esc(p.type)} · ${esc(p.area)}</p><p class="spec-text">${esc(p.sizes?.join(' · ')||'타입 안내 확인')}</p><div class="price-line"><strong>${esc(p.price==='상담문의'?'분양가 확인 중':p.price)}</strong><span>${p.priceNote?'부가세 별도':'현재 조건 확인'}</span></div></div>`}
 const card=p=>`<article class="compact-property">${thumb(p)}${summary(p)}</article>`;
+let propertyKind='';
+const projectKinds=['아파트','오피스텔','재개발','사무실·상가'];
+const renewal=new Set(['sangok','gmshops','firstworld']);
+function matchesKind(p){
+ switch(propertyKind){
+ case '아파트':return /아파트|주상복합/.test(p.type);
+ case '오피스텔':return /오피스텔/.test(p.type)||p.id==='hanam';
+ case '재개발':return renewal.has(p.id);
+ case '사무실·상가':return isRetail(p)||/사무실|오피스(?!텔)|상가|상업시설/.test(p.type);
+ default:return true;
+ }
+}
+const quick=document.querySelector('.quick');
+quick.replaceChildren();quick.setAttribute('aria-label','분양현장 유형');quick.setAttribute('role','group');
+for(const kind of projectKinds){
+ const b=document.createElement('button');b.type='button';b.textContent=kind;b.dataset.kind=kind;b.setAttribute('aria-controls','featured-cards');
+ b.onclick=()=>{
+  propertyKind=kind;featuredRegion='';if(featuredSearch)featuredSearch.value='';renderFeatured();
+  const section=$('#featured');section.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  section.querySelector('h2').focus({preventScroll:true});
+ };
+ quick.append(b)
+}
+const heading=$('#featured h2');heading.tabIndex=-1;
+const resetKind=document.createElement('button');resetKind.type='button';resetKind.className='kind-clear';heading.after(resetKind);
+resetKind.onclick=()=>{featuredRegion='';propertyKind='';if(featuredSearch)featuredSearch.value='';renderFeatured();heading.focus({preventScroll:true})};
+const kindStyle=document.createElement('style');
+kindStyle.textContent=`
+body .portal-hero .quick{display:flex!important;flex-wrap:wrap!important;gap:9px!important;max-width:100%!important}
+body .portal-hero .quick button[data-kind]{display:inline-flex!important;justify-content:center;align-items:center;white-space:nowrap;min-width:0!important;width:auto!important;padding:0 21px!important;background:white!important;color:#102746!important;border:0!important;border-radius:32px!important}
+body .portal-hero .quick button[data-kind]:is(:hover,:focus-visible,.active){background:#86263d!important;color:white!important}
+#featured{scroll-margin-top:98px}
+#featured .kind-clear{border:1px solid #b6c8e6;padding:7px 15px;border-radius:22px;color:#164498;background:white;font-size:14px;font-weight:700;margin-top:8px;cursor:pointer}
+#featured .kind-clear[hidden]{display:none!important}
+@media(max-width:650px){body .portal-hero .quick{gap:4px!important;flex-wrap:nowrap!important}body .portal-hero .quick button[data-kind]{font-size:clamp(11px,3.4vw,15px)!important;padding:0 2.3vw!important;height:38px!important;letter-spacing:-.05em!important}}
+`;document.head.append(kindStyle);
+function showKind(list){
+ heading.textContent=(propertyKind||'전체')+' 분양현장 '+list.length+'곳';
+ resetKind.hidden=!propertyKind;resetKind.textContent='유형 해제 ×';
+ quick.querySelectorAll('button').forEach(b=>{const on=b.dataset.kind===propertyKind;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
+ for(const b of document.querySelectorAll('[data-featured-region]')){
+  const k=b.dataset.featuredRegion;
+  b.querySelector('b').textContent=properties.filter(p=>matchesKind(p)&&(!k||(k==='상가'?isRetail(p):p.region===k))).length;
+ }
+}
 let featuredRegion='';
 const featuredSearch=$('#featured-search');
 const normalizeFeaturedName=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
@@ -61,10 +108,11 @@ function renderFeatured(){
  const query=normalizeFeaturedName(featuredSearch?.value);
  const tokens=String(featuredSearch?.value??'').split(/\s+/).map(normalizeFeaturedName).filter(Boolean);
  const hay=p=>normalizeFeaturedName([p.name,p.buildingLabel,p.buildingName,p.region,p.area,p.type,p.tag,p.address,p.builder,p.intro,p.location,p.keywords].flat().join(' '));
- const list=properties.filter(p=>(featuredRegion==='상가'?isRetail(p):((!featuredRegion||p.region===featuredRegion)))&&(!tokens.length||tokens.every(t=>hay(p).includes(t)))).sort((a,b)=>(a.sort??99)-(b.sort??99));
+ const list=properties.filter(p=>matchesKind(p)&&(featuredRegion==='상가'?isRetail(p):((!featuredRegion||p.region===featuredRegion)))&&(!tokens.length||tokens.every(t=>hay(p).includes(t)))).sort((a,b)=>(a.sort??99)-(b.sort??99));
+ showKind(list);
  $('#featured-cards').innerHTML=list.length?list.map(card).join(''):'<p role="status">일치하는 단지가 없습니다.</p>';
  document.querySelectorAll('[data-featured-region]').forEach(b=>{const on=b.dataset.featuredRegion===featuredRegion;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)})}
-renderFeatured();document.addEventListener('click',e=>{const b=e.target.closest('[data-featured-region]');if(!b)return;if(!b.dataset.featuredRegion&&featuredSearch)featuredSearch.value='';featuredRegion=featuredRegion===b.dataset.featuredRegion?'':b.dataset.featuredRegion;renderFeatured()});
+renderFeatured();document.addEventListener('click',e=>{const b=e.target.closest('[data-featured-region]');if(!b)return;if(!b.dataset.featuredRegion){if(featuredSearch)featuredSearch.value='';propertyKind=''}featuredRegion=featuredRegion===b.dataset.featuredRegion?'':b.dataset.featuredRegion;renderFeatured()});
 /* 매주 월요일 한국시간 기준으로 아파트 두 곳을 순환하고 기존 고정 현장도 유지한다. */
 (function(){
  const box=$('#pick-cards');if(!box)return;
