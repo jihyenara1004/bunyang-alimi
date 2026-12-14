@@ -75,7 +75,7 @@ window.projectDirectory = [
     "status": "현장 안내",
     "price": "분양가 문의",
     "category": "아파트",
-    "detail": "/properties/?site=paragon",
+    "detail": "https://paragon.bunyang-alimi.com/",
     "img": "https://hoecheonparagon.co.kr/__l5e/assets-v1/64c697e9-223e-4a88-b1c8-266c3f4dab97/hero.webp",
     "caption": "회천중앙역 파라곤 단지 조감도",
     "plans": [
@@ -129,7 +129,7 @@ window.projectDirectory = [
     "status": "현장 안내",
     "price": "분양가 문의",
     "category": "오피스텔",
-    "detail": "/properties/?site=firstworld",
+    "detail": "https://firstworld.bunyang-alimi.com/",
     "img": "https://aptgallery.kr/assets/sites/thesharp-firstworld-seoul/hero-officetel.jpg",
     "caption": "더샵 퍼스트월드 서울 오피스텔 동 조감도",
     "plans": [
@@ -237,7 +237,7 @@ window.projectDirectory = [
     "status": "현장 안내",
     "price": "분양가 문의",
     "category": "아파트",
-    "detail": "/properties/?site=feliz",
+    "detail": "https://feliz.bunyang-alimi.com/",
     "img": "https://aptgallery.kr/assets/sites/uijeongbu-yangwoo/hero-wide.jpg",
     "caption": "의정부역 펠리스타워 양우내안愛 조감도",
     "plans": [
@@ -295,7 +295,7 @@ window.projectDirectory = [
     "status": "현장 안내",
     "price": "분양가 문의",
     "category": "아파트",
-    "detail": "/properties/?site=oceanpark",
+    "detail": "https://oceanpark.bunyang-alimi.com/",
     "img": "https://cityociel9.co.kr/images/%EC%8B%9C%ED%8B%B0%EC%98%A4%EC%94%A8%EC%97%98-9%EB%8B%A8%EC%A7%80-%EC%98%A4%EC%85%98-%ED%8C%8C%ED%81%AC%EB%B7%B0-%EC%A1%B0%EA%B0%90%EB%8F%842.webp",
     "caption": "시티오씨엘 9단지 오션파크뷰 조감도",
     "plans": [
@@ -369,7 +369,7 @@ window.projectDirectory = [
     "status": "현장 안내",
     "price": "분양가 문의",
     "category": "아파트",
-    "detail": "/properties/?site=elif",
+    "detail": "https://elif.bunyang-alimi.com/",
     "img": "https://aptgallery.kr/assets/sites/elif/aerial-1600.jpg",
     "caption": "엘리프 시흥 더프라임 단지 조감도",
     "plans": [
@@ -407,7 +407,7 @@ window.projectDirectory = [
     "status": "현장 안내",
     "price": "분양가 문의",
     "category": "아파트",
-    "detail": "/properties/?site=hyangnam",
+    "detail": "https://hyangnam.bunyang-alimi.com/",
     "img": "https://aptgallery.kr/assets/sites/hyangnam-lottecastle/aerial-1600.jpg",
     "caption": "화성 향남 롯데캐슬 시그니처 단지 조감도",
     "plans": [
@@ -472,7 +472,7 @@ window.projectDirectory = [
     "status": "현장 안내",
     "price": "분양가 문의",
     "category": "아파트",
-    "detail": "/properties/?site=grove",
+    "detail": "https://grove.bunyang-alimi.com/",
     "img": "https://hyangnamswitzen.co.kr/__l5e/assets-v1/059a062e-2a94-4750-9634-7b6391276ac8/hero.webp",
     "caption": "향남역 그로브 스위첸 조감도 전경",
     "plans": [
@@ -546,7 +546,7 @@ window.projectDirectory = [
     "status": "현장 안내",
     "price": "분양가 문의",
     "category": "아파트",
-    "detail": "/properties/?site=artpalace",
+    "detail": "https://artpalace.bunyang-alimi.com/",
     "img": "https://aptgallery.kr/assets/sites/seocho-artpalace/aerial.jpg",
     "caption": "서초 롯데캐슬 아트팰리스와 예술의전당 일대 야간 조감도",
     "plans": [
@@ -612,7 +612,7 @@ window.projectDirectory = [
     "status": "현장 안내",
     "price": "분양가 문의",
     "category": "아파트",
-    "detail": "/properties/?site=sangok",
+    "detail": "https://sangok.bunyang-alimi.com/",
     "img": "https://aptgallery.kr/assets/sites/sangok-xi/aerial-1600.jpg",
     "caption": "산곡역 자이힐스테이트&하늘채 단지 투시도",
     "plans": [
@@ -759,7 +759,7 @@ window.projectDirectory = [
     "status": "현장 안내",
     "price": "분양가 문의",
     "category": "아파트",
-    "detail": "/properties/?site=foredu",
+    "detail": "https://foredu.bunyang-alimi.com/",
     "img": "https://aptgallery.kr/assets/sites/foredu/aerial-1600.jpg",
     "caption": "제일풍경채 광주 포에듀 단지 투시도",
     "plans": [
@@ -797,7 +797,7 @@ window.projectDirectory = [
     "status": "현장 안내",
     "price": "분양가 문의",
     "category": "아파트",
-    "detail": "/properties/?site=parkfore",
+    "detail": "https://parkfore.bunyang-alimi.com/",
     "img": "https://aptgallery.kr/assets/sites/suwon-parkfore/hero.jpg",
     "caption": "힐스테이트 수원파크포레 주간 단지 투시도",
     "plans": [
@@ -839,7 +839,7 @@ window.projectDirectory = [
     "status": "현장 안내",
     "price": "분양가 문의",
     "category": "오피스텔·도시형생활주택",
-    "detail": "/properties/?site=seonyu",
+    "detail": "https://seonyu.bunyang-alimi.com/",
     "img": "https://aptgallery.kr/assets/sites/rivergrove/hero-wide.jpg",
     "caption": "선유 리버그로브 조감도",
     "plans": [
@@ -967,7 +967,7 @@ window.projectDirectory = [
     "status": "현장 안내",
     "price": "분양가 문의",
     "category": "아파트",
-    "detail": "/properties/?site=arkapt",
+    "detail": "https://arkapt.bunyang-alimi.com/",
     "img": "https://aptgallery.kr/assets/sites/arkone/aerial-1600.jpg",
     "caption": "청라 아크원 푸르지오 단지 조감도",
     "plans": [
@@ -1230,3 +1230,6 @@ if(window.PORTAL_PROPERTIES){
  for(const site of window.PORTAL_PROPERTIES)if(site.address?.startsWith('인천'))site.region='인천';
  window.PORTAL_PROPERTIES.push(...window.projectDirectory);
 }
+
+// Keep list cards, map previews and search links on the same public URL.
+;(function(){const links={"brighten":"https://brighten.bunyang-alimi.com/","luca831":"https://luca831.bunyang-alimi.com/","byeolnae":"https://byeolnae.bunyang-alimi.com/","lewest":"https://lewest.bunyang-alimi.com/","dk":"https://dkvalleyview.bunyang-alimi.com/","gochon":"https://gochon.bunyang-alimi.com/","thegrid":"https://thegrid.bunyang-alimi.com/","insignia":"https://insignia.bunyang-alimi.com/","ph1603":"https://ph1603.bunyang-alimi.com/","vl-lewest":"https://vl-lewest.bunyang-alimi.com/","riverfront":"https://riverfront.bunyang-alimi.com/","sangdong":"https://sangdong.bunyang-alimi.com/","hanam":"https://hanam.bunyang-alimi.com/","unjeong":"https://unjeong.bunyang-alimi.com/","onam":"https://onam.bunyang-alimi.com/","wonjong":"https://wonjong.bunyang-alimi.com/","kaive":"https://kaive.bunyang-alimi.com/","hwaseo":"https://hwaseo.bunyang-alimi.com/","zienheim":"https://zienheim.bunyang-alimi.com/","bluming":"https://bluming.bunyang-alimi.com/","raon":"https://raon.bunyang-alimi.com/","brownstone":"https://brownstone.bunyang-alimi.com/","deokgye":"https://deokgye.bunyang-alimi.com/","sharphigh":"https://sharphigh.bunyang-alimi.com/","paragon":"https://paragon.bunyang-alimi.com/","firstworld":"https://firstworld.bunyang-alimi.com/","feliz":"https://feliz.bunyang-alimi.com/","oceanpark":"https://oceanpark.bunyang-alimi.com/","elif":"https://elif.bunyang-alimi.com/","hyangnam":"https://hyangnam.bunyang-alimi.com/","grove":"https://grove.bunyang-alimi.com/","artpalace":"https://artpalace.bunyang-alimi.com/","sangok":"https://sangok.bunyang-alimi.com/","foredu":"https://foredu.bunyang-alimi.com/","parkfore":"https://parkfore.bunyang-alimi.com/","seonyu":"https://seonyu.bunyang-alimi.com/","arkapt":"https://arkapt.bunyang-alimi.com/","gdmetro":"https://gdmetro.bunyang-alimi.com/"};for(const site of (window.PORTAL_PROPERTIES||[])){if(Object.prototype.hasOwnProperty.call(links,site.id))site.detail=links[site.id];}})();

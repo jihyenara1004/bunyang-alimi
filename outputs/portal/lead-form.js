@@ -14,7 +14,7 @@ try{
 }catch{}
 const leadSource=id=>id==='gdmetro'&&gdDemandGen?'구글 디맨드젠 광고':'분양알리미 홈페이지';
 
-const sending=new WeakSet();document.addEventListener('submit',async e=>{const f=e.target;if(!f.matches('.gd-interest-form,#registration'))return;e.preventDefault();e.stopImmediatePropagation();if(sending.has(f)||!f.reportValidity())return;const status=f.querySelector('[role=status]');const set=s=>{if(status)status.textContent=s};const field=n=>f.querySelector('[name="'+n+'"]');let propertyName=field('propertyName')?.value||'';const id=f.dataset.leadProperty||field('property')?.value;const p=(window.PORTAL_PROPERTIES||[]).find(x=>x.id===id);if(p)propertyName=p.name;if(!propertyName){set('현장명을 선택해 주세요.');return}const name=(field('name')?.value||'').trim(),phone=(field('phone')?.value||'').replace(/[^0-9]/g,'');if(!name||name.length>30){set('성함을 입력해 주세요.');return}if(!/^0[0-9]{8,10}$/.test(phone)){set('연락처를 확인해 주세요. 예: 010-0000-0000');field('phone')?.focus();return}if(!field('consent')?.checked){set('개인정보 수집·이용에 동의해 주세요.');return}const button=f.querySelector('button[type=submit]');sending.add(f);button.disabled=true;button.textContent='전송 중…';set('접수 요청을 전송하고 있습니다.');try{const response=await fetch(endpoint,{method:'POST',body:new URLSearchParams({propertyName,name,phone,submittedAt:new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}),source:leadSource(id)}),signal:AbortSignal.timeout(20000),credentials:'omit',referrerPolicy:'no-referrer'});if(!response.ok)throw Error('http');if(id==='gdmetro'&&typeof window.gtag==='function'){try{window.gtag('event','conversion',{send_to:'AW-11126873407/p82-CNym67MdEL-62rkp'});}catch(trackingError){/* 접수 성공은 측정 오류와 무관하게 유지 */}}set(awaitingApproval?'접수 요청이 전송되었습니다. 현재 온라인 접수는 시험 운영 중입니다.':'접수 요청이 전송되었습니다. 확인 후 연락드리겠습니다. 급한 문의는 1688-5650으로 연락 주세요.');f.reset();if(field('propertyName'))field('propertyName').value=propertyName;}catch{set('전송 결과를 확인하지 못했습니다. 반복 등록하기 전에 1688-5650으로 문의해 주세요.');}finally{sending.delete(f);button.disabled=false;button.textContent='관심고객등록';}},true);
+const sending=new WeakSet();document.addEventListener('submit',async e=>{const f=e.target;if(!f.matches('.gd-interest-form,#registration'))return;e.preventDefault();e.stopImmediatePropagation();if(sending.has(f)||!f.reportValidity())return;const status=f.querySelector('[role=status]');const set=s=>{if(status)status.textContent=s};const field=n=>f.querySelector('[name="'+n+'"]');let propertyName=field('propertyName')?.value||'';const id=f.dataset.leadProperty||field('property')?.value;const p=(window.PORTAL_PROPERTIES||[]).find(x=>x.id===id);if(p)propertyName=p.name;if(!propertyName){set('현장명을 선택해 주세요.');return}const name=(field('name')?.value||'').trim(),phone=(field('phone')?.value||'').replace(/[^0-9]/g,'');if(!name||name.length>30){set('성함을 입력해 주세요.');return}if(!/^0[0-9]{8,10}$/.test(phone)){set('연락처를 확인해 주세요. 예: 010-0000-0000');field('phone')?.focus();return}if(!field('consent')?.checked){set('개인정보 수집·이용에 동의해 주세요.');return}const button=f.querySelector('button[type=submit]');sending.add(f);button.disabled=true;button.textContent='전송 중…';set('접수 요청을 전송하고 있습니다.');try{const response=await fetch(endpoint,{method:'POST',body:new URLSearchParams({propertyName,name,phone,submittedAt:new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}),source:leadSource(id)}),signal:AbortSignal.timeout(20000),credentials:'omit',referrerPolicy:'no-referrer'});if(!response.ok)throw Error('http');try{document.dispatchEvent(new CustomEvent('ba:accepted',{detail:id}))}catch(_){}if(id==='gdmetro'&&typeof window.gtag==='function'){try{window.gtag('event','conversion',{send_to:'AW-11126873407/p82-CNym67MdEL-62rkp'});}catch(trackingError){/* 접수 성공은 측정 오류와 무관하게 유지 */}}set(awaitingApproval?'접수 요청이 전송되었습니다. 현재 온라인 접수는 시험 운영 중입니다.':'접수 요청이 전송되었습니다. 확인 후 연락드리겠습니다. 급한 문의는 1688-5650으로 연락 주세요.');f.reset();if(field('propertyName'))field('propertyName').value=propertyName;}catch{try{document.dispatchEvent(new CustomEvent('ba:unconfirmed'))}catch(_){}set('전송 결과를 확인하지 못했습니다. 반복 등록하기 전에 1688-5650으로 문의해 주세요.');}finally{sending.delete(f);button.disabled=false;button.textContent='관심고객등록';}},true);
 
 // 개별 현장의 문의 버튼은 해당 페이지의 관심고객 접수로 연결한다.
 document.addEventListener('click',e=>{
@@ -141,3 +141,103 @@ if(viewport&&matchMedia('(max-width: 760px), (pointer: coarse)').matches){
   document.head.appendChild(script);
 })();
 // END GENERATED BORAWARE PROTECTION
+
+/* BA analytics: only after visitor choice. No form values, full referrers or free text. */
+;(function(){
+'use strict';
+var host=location.hostname.toLowerCase(), base='bunyang-alimi.com', ph='xn--ph1603-v05zv11e.org';
+var org=host===ph||host==='www.'+ph;
+if(window.__baChoice || (!org && host!==base && !host.endsWith('.'+base)))return;
+var root=org?ph:base, id='G-3XWYZVXQZH', consent='ba_stats_v1', enabled=false, loaded=false;
+var domain='; Domain='+root+'; Path=/; SameSite=Lax; Secure', formStarts=new WeakSet();
+function choice(){return (document.cookie.match(/(?:^|; )ba_stats_v1=(yes|no)(?:;|$)/)||[])[1]}
+function validSlug(x){return /^[a-z][a-z0-9-]{0,38}$/.test(x||'')?x:''}
+var query=new URLSearchParams(location.search), site=org?'seocho-ph1603':host===base||host==='www.'+base?(validSlug(query.get('site'))||validSlug(location.pathname.split('/')[1])||'home'):host.split('.')[0];
+var safePath=/^\/(?:[a-z0-9_-]+\/)*(?:[a-z0-9_-]+\.html)?$/i.test(location.pathname)?location.pathname:'/';
+var page=location.origin+safePath, ref='';
+try{var r=new URL(document.referrer); if(/^https?:$/.test(r.protocol))ref=r.origin+'/'}catch(e){}
+var opts={send_page_view:false,page_location:page,page_referrer:ref,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:15552000,cookie_update:false,ignore_referrer:false};
+var naver=['n_ad_group','n_ad','n_media','n_keyword_id','n_campaign_type'].some(function(k){return query.has(k)});
+if(naver){
+ opts.campaign_source='naver';opts.campaign_medium='cpc';
+ opts.campaign_name=site;
+ var media=query.get('n_media')||'', kw=query.get('n_keyword_id')||'';
+ if(/^\d{1,12}$/.test(media))opts.campaign_content='media_'+media;
+ if(/^nkw-[a-z0-9-]{3,55}$/i.test(kw))opts.campaign_term=kw;
+}else{
+ var src=(query.get('utm_source')||'').toLowerCase(), medium=(query.get('utm_medium')||'').toLowerCase();
+ if(/^(naver|google|daum|kakao|blog|bing|facebook|instagram|meta|ig|fb|chatgpt\.com|chatgpt|youtube|perplexity\.ai)$/.test(src)){
+  opts.campaign_source=src;
+  opts.campaign_medium=/^(cpc|ppc|paid_social|social|paid|organic|referral|display|email|banner|video|cpm)$/.test(medium)?medium:'referral';
+  opts.campaign_name=site;
+ }else if(query.has('gclid')||query.has('gbraid')||query.has('wbraid')){
+  opts.campaign_source='google';opts.campaign_medium='cpc';opts.campaign_name=site;
+ }
+}
+function send(name,target){
+ if(!enabled||choice()!=='yes'||typeof window.gtag!=='function')return;
+ var obj={send_to:id,page_location:page,page_referrer:ref,site_id:validSlug(target)||site};
+ window.gtag('event',name,obj);
+}
+function activate(){
+ if(enabled||choice()!=='yes')return;
+ enabled=true;window['ga-disable-'+id]=false;
+ if(!loaded){
+  loaded=true;window.dataLayer=window.dataLayer||[];
+  if(typeof window.gtag!=='function'){
+   window.gtag=function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());
+  }
+  if(!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')){
+   var t=document.createElement('script');t.async=true;t.referrerPolicy='origin';t.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(t);
+  }
+  window.gtag('config',id,opts);
+ }
+ send('page_view');
+}
+function setChoice(yes){
+ document.cookie=consent+'='+(yes?'yes':'no')+'; Max-Age=15552000'+domain;
+ if(yes)activate();
+ else{
+  enabled=false;window['ga-disable-'+id]=true;
+  ['_ga','_ga_'+id.slice(2)].forEach(function(k){document.cookie=k+'=; Max-Age=0'+domain;document.cookie=k+'=; Max-Age=0; Path=/; Secure; SameSite=Lax'});
+ }
+ box.remove();
+}
+function ask(){
+ if(document.getElementById('ba-stats'))return;
+ document.body.appendChild(box);
+}
+var box=document.createElement('aside');
+box.id='ba-stats';box.setAttribute('aria-label','방문 분석 선택');
+box.style.cssText='position:fixed;bottom:max(80px,calc(72px + env(safe-area-inset-bottom)));left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 32px));max-height:60vh;overflow:auto;box-sizing:border-box;padding:14px 16px;background:white;color:#162943;font:14px/1.5 system-ui,sans-serif;letter-spacing:-.25px;word-break:keep-all;border:1px solid #ccd8ea;border-radius:14px;box-shadow:0 5px 24px #112a4a24;z-index:1100;text-align:left';
+box.innerHTML='<strong>방문 분석 쿠키를 허용하시겠어요?</strong><div style="font-size:13px;margin:4px 0 10px">Google 애널리틱스로 유입 경로와 상담 버튼 이용을 분석합니다. 거부해도 상담할 수 있습니다. <a href="https://bunyang-alimi.com/privacy/#analytics" target="_blank" rel="noopener noreferrer" style="color:#184593;text-decoration:underline">자세히</a></div><div style="display:flex;gap:8px"></div>';
+['거부','허용'].forEach(function(label,i){
+ var button=document.createElement('button');button.type='button';button.textContent=label;
+ button.style.cssText='flex:1;min-height:38px;font:600 14px system-ui;border:1px solid #b3c7df;background:#f3f7ff;color:#173e80;border-radius:8px;cursor:pointer;padding:6px';
+ button.onclick=function(){setChoice(i===1)};box.lastElementChild.appendChild(button);
+});
+window.__baChoice=ask;
+function start(){
+ var footer=document.querySelector('footer')||document.body;
+ var b=document.createElement('button');b.type='button';b.textContent='방문 분석 설정';b.style.cssText='background:transparent;color:inherit;text-decoration:underline;cursor:pointer;border:0;font:inherit;font-size:13px;padding:8px 4px';b.onclick=ask;footer.appendChild(b);
+ if(choice()==='yes')activate();else if(!choice()&&navigator.globalPrivacyControl!==true)ask();
+}
+document.addEventListener('click',function(e){
+ var a=e.target.closest&&e.target.closest('a,button');if(!a)return;
+ var href=a.getAttribute('href')||'';
+ if(/^tel:/i.test(href))send('phone_click');
+ else if(/^https?:\/\/(?:pf|open|talk|channel)\.kakao\.com\//i.test(href)||a.matches('.quick-kakao,.kakao-channel-shortcut'))send('kakao_click');
+ else if(a.matches('[data-register],.quick-register,[href="#leadForm"],[href="#register"],[href="#contact-form"]'))send('consult_open');
+},true);
+document.addEventListener('focusin',function(e){
+ var f=e.target.form;
+ if(enabled&&f&&f.matches('.gd-interest-form,#registration,#leadForm')&&!formStarts.has(f)){
+  formStarts.add(f);send('consult_start',f.dataset.leadProperty);
+ }
+},true);
+document.addEventListener('ba:accepted',function(e){send('generate_lead',e.detail)});
+document.addEventListener('ba:unconfirmed',function(){send('consult_unconfirmed')});
+window.addEventListener('pageshow',function(){if(choice()==='no'){enabled=false;window['ga-disable-'+id]=true;box.remove()}else if(choice()==='yes'){box.remove();activate()}});
+if(org){var more=box.querySelector('a');more.href='#privacy';more.removeAttribute('target');more.onclick=function(e){e.preventDefault();var button=document.querySelector('[data-open="privacy"]');if(button){box.remove();button.click();var modal=document.getElementById('privacy');if(modal)modal.addEventListener('click',function(ev){if(!choice()&&(ev.target===modal||ev.target.closest('[data-close]')))ask()})}}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
