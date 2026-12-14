@@ -1,9 +1,21 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "kakaoUrl": "https://pf.kakao.com/_ERxkFX",
   "source": "한국부동산원 청약홈",
   "coverage": "아파트·오피스텔/도시형/민간임대·무순위 최근 모집공고",
   "items": [
+    {
+      "id": "2026850059-2026850059",
+      "name": "부경경마공원역 대방 디에트르 더리버(AP1BL)",
+      "region": "부산",
+      "type": "공공지원민간임대",
+      "applyStart": "2026-12-21",
+      "applyEnd": "2026-12-22",
+      "winnerDate": "2026-12-28",
+      "confirmed": true,
+      "source": "https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do?houseNm=%EB%B6%80%EA%B2%BD%EA%B2%BD%EB%A7%88%EA%B3%B5%EC%9B%90%EC%97%AD+%EB%8C%80%EB%B0%A9+%EB%94%94%EC%97%90%ED%8A%B8%EB%A5%B4+%EB%8D%94%EB%A6%AC%EB%B2%84%28AP1BL%29",
+      "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
+    },
     {
       "id": "2026000644-2026000644",
       "name": "시흥거모지구 A-10블록 공공분양주택(본청약)",
