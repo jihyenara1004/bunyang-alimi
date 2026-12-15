@@ -147,7 +147,7 @@ if(viewport&&matchMedia('(max-width: 760px), (pointer: coarse)').matches){
 'use strict';
 var host=location.hostname.toLowerCase(), base='bunyang-alimi.com', ph='xn--ph1603-v05zv11e.org';
 var org=host===ph||host==='www.'+ph;
-if(window.__baChoice || (!org && host!==base && !host.endsWith('.'+base)))return;
+if(window.__baChoice || !org)return;
 var root=org?ph:base, id='G-3XWYZVXQZH', consent='ba_stats_v1', enabled=false, loaded=false;
 var domain='; Domain='+root+'; Path=/; SameSite=Lax; Secure', formStarts=new WeakSet();
 function choice(){return (document.cookie.match(/(?:^|; )ba_stats_v1=(yes|no)(?:;|$)/)||[])[1]}
