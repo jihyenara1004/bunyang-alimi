@@ -108,7 +108,7 @@ function showKind(list,tokens){
  resetKind.hidden=!propertyKind&&!featuredRegion&&!tokens.length;resetKind.textContent='전체 조건 초기화 ×';
  quick.querySelectorAll('button').forEach(b=>{
   const on=b.dataset.kind===propertyKind;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));
-  const count=b.querySelector('b');count.hidden=b.dataset.kind==='재개발';count.textContent=count.hidden?'':properties.filter(p=>matchesKind(p,b.dataset.kind)&&matchesFeaturedRegion(p)&&matchesFeaturedQuery(p,tokens)).length;
+  const count=b.querySelector('b');count.textContent=properties.filter(p=>matchesKind(p,b.dataset.kind)&&matchesFeaturedRegion(p)&&matchesFeaturedQuery(p,tokens)).length;
  });
  for(const b of document.querySelectorAll('[data-featured-region]')){
   b.querySelector('b').textContent=properties.filter(p=>matchesKind(p)&&matchesFeaturedRegion(p,b.dataset.featuredRegion)&&matchesFeaturedQuery(p,tokens)).length;
