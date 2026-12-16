@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "kakaoUrl": "https://pf.kakao.com/_ERxkFX",
   "source": "한국부동산원 청약홈",
   "coverage": "아파트·오피스텔/도시형/민간임대·무순위 최근 모집공고",
@@ -38,6 +38,18 @@
       "winnerDate": "2026-12-29",
       "confirmed": true,
       "source": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancListView.do?houseNm=%EC%8B%9C%ED%9D%A5+%EC%9D%80%EA%B3%84+%EC%97%90%ED%94%BC%ED%8A%B8%28%EC%A1%B0%ED%95%A9%EC%9B%90+%EC%B7%A8%EC%86%8C%EB%B6%84%29%282%ED%9A%8C%EC%B0%A8%29",
+      "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
+    },
+    {
+      "id": "2026000634-2026000634",
+      "name": "영등 해모로 에클라임",
+      "region": "전북",
+      "type": "아파트",
+      "applyStart": "2026-12-21",
+      "applyEnd": "2026-12-23",
+      "winnerDate": "2026-12-30",
+      "confirmed": true,
+      "source": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancListView.do?houseNm=%EC%98%81%EB%93%B1+%ED%95%B4%EB%AA%A8%EB%A1%9C+%EC%97%90%ED%81%B4%EB%9D%BC%EC%9E%84",
       "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
     },
     {
