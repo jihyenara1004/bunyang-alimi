@@ -147,10 +147,10 @@ if(viewport&&matchMedia('(max-width: 760px), (pointer: coarse)').matches){
 'use strict';
 var host=location.hostname.toLowerCase(), base='bunyang-alimi.com', ph='xn--ph1603-v05zv11e.org';
 var org=host===ph||host==='www.'+ph;
-if(window.__baChoice || !org)return;
+if(window.__baChoice || (!org && host!==base && !host.endsWith('.'+base)))return;
 var root=org?ph:base, id='G-3XWYZVXQZH', consent='ba_stats_v1', enabled=false, loaded=false;
 var domain='; Domain='+root+'; Path=/; SameSite=Lax; Secure', formStarts=new WeakSet();
-function choice(){return (document.cookie.match(/(?:^|; )ba_stats_v1=(yes|no)(?:;|$)/)||[])[1]}
+function choice(){try{return (document.cookie.match(/(?:^|; *)ba_stats_v1=(yes|no)(?:;|$)/)||[])[1]}catch(e){return undefined}}
 function validSlug(x){return /^[a-z][a-z0-9-]{0,38}$/.test(x||'')?x:''}
 var query=new URLSearchParams(location.search), site=org?'seocho-ph1603':host===base||host==='www.'+base?(validSlug(query.get('site'))||validSlug(location.pathname.split('/')[1])||'home'):host.split('.')[0];
 var safePath=/^\/(?:[a-z0-9_-]+\/)*(?:[a-z0-9_-]+\.html)?$/i.test(location.pathname)?location.pathname:'/';
@@ -163,7 +163,19 @@ if(naver){
  opts.campaign_name=site;
  var media=query.get('n_media')||'', kw=query.get('n_keyword_id')||'';
  if(/^\d{1,12}$/.test(media))opts.campaign_content='media_'+media;
- if(/^nkw-[a-z0-9-]{3,55}$/i.test(kw))opts.campaign_term=kw;
+ // Only fixed public property labels can become terms. Never forward raw search text.
+ var term=(query.get('n_query')||'').replace(/\s/g,'').toUpperCase();
+ var labels='PH1603 서초PH1603 PH1603서초 GD메트로타워 지디메트로타워 지디메트로 서초아트팰리스 롯데캐슬아트팰리스 서초롯데캐슬아트팰리스 VL르웨스트 마곡르웨스트 마곡르웨스트실버타운 마곡실버타운 실버타운 마곡롯데캐슬르웨스트 시니어레지던스 선유리버그로브 선유도리버그로브 별내자이더스타 별내자이더스타이그제큐티브 별내자이 DK밸리뷰용산 디케이밸리뷰용산 계양신도시카이브유보라 계양카이브유보라 고촌센트럴자이 더샵분당하이스트 분당더샵하이스트 더샵퍼스트월드서울 상봉더샵퍼스트월드 브라운스톤목동 목동브라운스톤 브라이튼여의도 사우역지엔하임 산곡역자이힐스테이트 산곡역자이힐스테이트하늘채 상동역롯데캐슬시그니처 시티오씨엘9단지 덕계역신영지웰엘리움 엘리프시흥더프라임 엘리프시흥 오남서희스타힐스 오남역서희스타힐스 운정아이파크포레스트 원종역중앙하이츠 원종중앙하이츠 의정부역펠리스타워 제일풍경채광주포에듀 중화역라온프라이빗 중화역라온프라이빗센트로 천안삼거리공원벽산블루밍 청라아크원푸르지오 하남성원상떼빌 하남시청역성원상떼빌 한강푸르지오리버프론트 한강푸르지오리버프런트 향남역그로브스위첸 화서역호수공원아너스빌 화서역아너스빌 화성향남롯데캐슬시그니처 향남롯데캐슬시그니처 회천중앙역파라곤 힐스테이트수원파크포레 루카831 LUCA831 씨엘스톤 힐스테이트더그리드 인시그니아반포'.split(' '), suffixes=' 분양 분양가 분양조건 모델하우스 평면도 위치 가격 청약 아파트 오피스텔 입주'.split(' ');
+ var approved=term && labels.some(function(label){
+  return suffixes.some(function(suffix){return term===label+suffix});
+ });
+ if(approved)opts.campaign_term=term;
+ else if(/^nkw-[a-z0-9-]{3,55}$/i.test(kw))opts.campaign_term=kw;
+ // A sanitized landing URL also exposes the campaign in standard GA reports.
+ var tags=new URLSearchParams({utm_source:'naver',utm_medium:'cpc',utm_campaign:site});
+ if(opts.campaign_content)tags.set('utm_content',opts.campaign_content);
+ if(opts.campaign_term)tags.set('utm_term',opts.campaign_term);
+ page=opts.page_location=page+'?'+tags.toString();
 }else{
  var src=(query.get('utm_source')||'').toLowerCase(), medium=(query.get('utm_medium')||'').toLowerCase();
  if(/^(naver|google|daum|kakao|blog|bing|facebook|instagram|meta|ig|fb|chatgpt\.com|chatgpt|youtube|perplexity\.ai)$/.test(src)){
@@ -174,9 +186,10 @@ if(naver){
   opts.campaign_source='google';opts.campaign_medium='cpc';opts.campaign_name=site;
  }
 }
-function send(name,target){
+function send(name,target,placement){
  if(!enabled||choice()!=='yes'||typeof window.gtag!=='function')return;
  var obj={send_to:id,page_location:page,page_referrer:ref,site_id:validSlug(target)||site};
+ if(placement)obj.link_id=placement;
  window.gtag('event',name,obj);
 }
 function activate(){
@@ -220,12 +233,16 @@ window.__baChoice=ask;
 function start(){
  var footer=document.querySelector('footer')||document.body;
  var b=document.createElement('button');b.type='button';b.textContent='방문 분석 설정';b.style.cssText='background:transparent;color:inherit;text-decoration:underline;cursor:pointer;border:0;font:inherit;font-size:13px;padding:8px 4px';b.onclick=ask;footer.appendChild(b);
- if(choice()==='yes')activate();else if(!choice()&&navigator.globalPrivacyControl!==true)ask();
+ // Open settings only from the footer, never on arrival.
+ if(choice()==='yes')activate();
 }
 document.addEventListener('click',function(e){
  var a=e.target.closest&&e.target.closest('a,button');if(!a)return;
  var href=a.getAttribute('href')||'';
- if(/^tel:/i.test(href))send('phone_click');
+ if(/^tel:/i.test(href)){
+  var placement=a.closest('header')?'header':a.closest('.dock,.mobile-cta,#shared-quick-actions,.gd-floating-actions')?'quick':a.closest('footer')?'footer':'content';
+  send('phone_click',null,placement);
+ }
  else if(/^https?:\/\/(?:pf|open|talk|channel)\.kakao\.com\//i.test(href)||a.matches('.quick-kakao,.kakao-channel-shortcut'))send('kakao_click');
  else if(a.matches('[data-register],.quick-register,[href="#leadForm"],[href="#register"],[href="#contact-form"]'))send('consult_open');
 },true);
