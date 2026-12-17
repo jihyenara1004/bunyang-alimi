@@ -5,6 +5,18 @@
   "coverage": "아파트·오피스텔/도시형/민간임대·무순위 최근 모집공고",
   "items": [
     {
+      "id": "2026000623-2026000623",
+      "name": "대전도안 라온프라이빗",
+      "region": "대전",
+      "type": "아파트",
+      "applyStart": "2026-12-28",
+      "applyEnd": "2026-12-30",
+      "winnerDate": "2027-01-06",
+      "confirmed": true,
+      "source": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancListView.do?houseNm=%EB%8C%80%EC%A0%84%EB%8F%84%EC%95%88+%EB%9D%BC%EC%98%A8%ED%94%84%EB%9D%BC%EC%9D%B4%EB%B9%97",
+      "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
+    },
+    {
       "id": "2026910324-2026910324",
       "name": "두산위브더제니스 센트럴 사하",
       "region": "부산",
