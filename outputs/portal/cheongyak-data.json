@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "kakaoUrl": "https://pf.kakao.com/_ERxkFX",
   "source": "한국부동산원 청약홈",
   "coverage": "아파트·오피스텔/도시형/민간임대·무순위 최근 모집공고",
@@ -14,6 +14,18 @@
       "winnerDate": "2027-01-06",
       "confirmed": true,
       "source": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancListView.do?houseNm=%EB%8C%80%EC%A0%84%EB%8F%84%EC%95%88+%EB%9D%BC%EC%98%A8%ED%94%84%EB%9D%BC%EC%9D%B4%EB%B9%97",
+      "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
+    },
+    {
+      "id": "2026910323-2026910323",
+      "name": "동탄신도시 금강펜테리움 6차 센트럴파크(A59BL)(4차)",
+      "region": "경기",
+      "type": "무순위",
+      "applyStart": "2026-12-23",
+      "applyEnd": "2026-12-23",
+      "winnerDate": "2026-12-29",
+      "confirmed": true,
+      "source": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancListView.do?houseNm=%EB%8F%99%ED%83%84%EC%8B%A0%EB%8F%84%EC%8B%9C+%EA%B8%88%EA%B0%95%ED%8E%9C%ED%85%8C%EB%A6%AC%EC%9B%80+6%EC%B0%A8+%EC%84%BC%ED%8A%B8%EB%9F%B4%ED%8C%8C%ED%81%AC%28A59BL%29%284%EC%B0%A8%29",
       "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
     },
     {
