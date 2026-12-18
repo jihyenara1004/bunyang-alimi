@@ -5,6 +5,42 @@
   "coverage": "아파트·오피스텔/도시형/민간임대·무순위 최근 모집공고",
   "items": [
     {
+      "id": "2026000648-2026000648",
+      "name": "수원당수지구 B-3블록 공공분양주택",
+      "region": "경기",
+      "type": "아파트",
+      "applyStart": "2026-12-28",
+      "applyEnd": "2026-12-30",
+      "winnerDate": "2027-01-14",
+      "confirmed": true,
+      "source": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancListView.do?houseNm=%EC%88%98%EC%9B%90%EB%8B%B9%EC%88%98%EC%A7%80%EA%B5%AC+B-3%EB%B8%94%EB%A1%9D+%EA%B3%B5%EA%B3%B5%EB%B6%84%EC%96%91%EC%A3%BC%ED%83%9D",
+      "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
+    },
+    {
+      "id": "2026000641-2026000641",
+      "name": "엘리프 진주",
+      "region": "경남",
+      "type": "아파트",
+      "applyStart": "2026-12-28",
+      "applyEnd": "2026-12-30",
+      "winnerDate": "2027-01-06",
+      "confirmed": true,
+      "source": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancListView.do?houseNm=%EC%97%98%EB%A6%AC%ED%94%84+%EC%A7%84%EC%A3%BC",
+      "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
+    },
+    {
+      "id": "2026000628-2026000628",
+      "name": "영종에테르자이르네",
+      "region": "인천",
+      "type": "아파트",
+      "applyStart": "2026-12-28",
+      "applyEnd": "2026-12-30",
+      "winnerDate": "2027-01-07",
+      "confirmed": true,
+      "source": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancListView.do?houseNm=%EC%98%81%EC%A2%85%EC%97%90%ED%85%8C%EB%A5%B4%EC%9E%90%EC%9D%B4%EB%A5%B4%EB%84%A4",
+      "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
+    },
+    {
       "id": "2026000623-2026000623",
       "name": "대전도안 라온프라이빗",
       "region": "대전",
@@ -14,6 +50,42 @@
       "winnerDate": "2027-01-06",
       "confirmed": true,
       "source": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancListView.do?houseNm=%EB%8C%80%EC%A0%84%EB%8F%84%EC%95%88+%EB%9D%BC%EC%98%A8%ED%94%84%EB%9D%BC%EC%9D%B4%EB%B9%97",
+      "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
+    },
+    {
+      "id": "2026000620-2026000620",
+      "name": "괴정역 푸르지오 더 센트럴",
+      "region": "부산",
+      "type": "아파트",
+      "applyStart": "2026-12-28",
+      "applyEnd": "2026-12-30",
+      "winnerDate": "2027-01-07",
+      "confirmed": true,
+      "source": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancListView.do?houseNm=%EA%B4%B4%EC%A0%95%EC%97%AD+%ED%91%B8%EB%A5%B4%EC%A7%80%EC%98%A4+%EB%8D%94+%EC%84%BC%ED%8A%B8%EB%9F%B4",
+      "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
+    },
+    {
+      "id": "2026000616-2026000616",
+      "name": "검단 서해그랑블 라비에",
+      "region": "인천",
+      "type": "아파트",
+      "applyStart": "2026-12-28",
+      "applyEnd": "2026-12-30",
+      "winnerDate": "2027-01-07",
+      "confirmed": true,
+      "source": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancListView.do?houseNm=%EA%B2%80%EB%8B%A8+%EC%84%9C%ED%95%B4%EA%B7%B8%EB%9E%91%EB%B8%94+%EB%9D%BC%EB%B9%84%EC%97%90",
+      "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
+    },
+    {
+      "id": "2026000569-2026000569",
+      "name": "에르노 클래식 청주",
+      "region": "충북",
+      "type": "아파트",
+      "applyStart": "2026-12-28",
+      "applyEnd": "2026-12-31",
+      "winnerDate": "2027-01-08",
+      "confirmed": true,
+      "source": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancListView.do?houseNm=%EC%97%90%EB%A5%B4%EB%85%B8+%ED%81%B4%EB%9E%98%EC%8B%9D+%EC%B2%AD%EC%A3%BC",
       "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
     },
     {
