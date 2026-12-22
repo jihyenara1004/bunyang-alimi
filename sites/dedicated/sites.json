@@ -257,5 +257,12 @@
     "name": "청라 아크원 푸르지오",
     "icon": "AR",
     "url": "https://arkapt.bunyang-alimi.com/"
+  },
+  {
+    "id": "centro",
+    "subdomain": "centro",
+    "name": "더샵 분당센트로",
+    "icon": "CE",
+    "url": "https://centro.bunyang-alimi.com/"
   }
 ]

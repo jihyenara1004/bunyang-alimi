@@ -44,3 +44,9 @@
 ## 2026-12-14 추가 현장
 
 전용주소를 37개 현장으로 확장했습니다. 현재 현장 목록과 주소는 sites.json을 기준으로 확인합니다. 신규 27곳도 루트 <id>/index.html이 HTML 수정 원본입니다. 최초 10곳 검증 기록은 당시 이력이며 이번 변경은 docs/deployments/2026-12-14-powerlink-dedicated.md를 참고하세요.
+
+## 더샵 분당센트로 AWS 이전
+
+센트로는 기존 현장과 동일하게 AWS S3와 CloudFront를 사용합니다. 수정 원본은 `centro/index.html`입니다. 검색엔진용 운영 파일은 `sites/dedicated/centro/robots.txt`와 `sites/dedicated/centro/sitemap.xml`입니다. 이 세 파일만 기존 자동 게시 역할의 PublishCentroPublicFiles 정책에 추가했습니다. 이미지는 기존 `outputs/portal/assets/bd-centro-*.webp`를 사용합니다.
+
+공개 주소는 https://centro.bunyang-alimi.com/ 입니다. Cloudflare에서는 DNS 전용 CNAME으로 기존 배포판에 연결합니다. Cloudflare Pages의 bunyang-centro 프로젝트는 전환 전 보관본입니다. 평상시에는 Pages에 별도로 업로드할 필요가 없습니다.
