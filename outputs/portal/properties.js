@@ -12765,9 +12765,72 @@ window.PORTAL_PROPERTIES=[
     }
   },
   {
+    "id": "centro",
+    "name": "더샵 분당센트로",
+    "region": "경기",
+    "area": "경기 · 성남시 분당구 구미동",
+    "type": "아파트",
+    "tag": "오리역 생활권 · 647세대 · 일반분양 84세대",
+    "address": "경기도 성남시 분당구 미금로 66 (구미동)",
+    "mapAddress": "경기도 성남시 분당구 미금로 66",
+    "price": "분양가: 타입별 안내",
+    "checked": "2026.12.22",
+    "moveIn": "2027년 4월 예정",
+    "status": "현장 안내",
+    "scale": "지하 3층 ~ 지상 26층 · 7개 동",
+    "count": "총 647세대 중 일반분양 84세대",
+    "sizes": [
+      "60㎡",
+      "64㎡",
+      "71㎡",
+      "73㎡",
+      "78㎡",
+      "84㎡"
+    ],
+    "builder": "포스코이앤씨",
+    "img": "/outputs/portal/assets/bd-centro-sky-thumb.webp",
+    "heroImg": "/outputs/portal/assets/bd-centro-sky.webp",
+    "intro": "더샵 분당센트로 무지개마을4단지 리모델링 사업안내. 경기도 성남시 분당구 미금로 66 (구미동), 총 647세대 중 일반분양 84세대. 입지환경, 분양조건, 단지 배치도와 평면도, 방문 상담 안내.",
+    "highlights": [
+      [
+        "수인분당선 오리역",
+        "오리역에서 미금역과 정자역으로 이어지는 수인분당선을 이용할 수 있습니다."
+      ],
+      [
+        "탄천을 따라 걷는 일상",
+        "단지 주변 탄천 산책로를 따라 가볍게 걷거나 자전거로 분당의 녹지를 둘러볼 수 있습니다."
+      ],
+      [
+        "가까운 생활 편의시설",
+        "하나로마트 성남점에서 장을 보고, CGV 오리에서 영화를 즐길 수 있습니다. 분당서울대학교병원도 인근에 있습니다."
+      ]
+    ],
+    "location": "경기도 성남시 분당구 미금로 66 (구미동)",
+    "typesNote": "전용 60~84㎡ · 8개 타입 평면도",
+    "sources": [],
+    "links": [],
+    "x": 60,
+    "y": 59,
+    "sort": 1.1,
+    "recommended": false,
+    "planImg": "/outputs/portal/assets/bd-centro-complex.webp",
+    "gallery": [],
+    "plans": [],
+    "keywords": [
+      "더샵 분당센트로",
+      "분당더샵센트로",
+      "분당센트로",
+      "더샵분당센트로",
+      "무지개마을4단지",
+      "오리역",
+      "구미동 더샵"
+    ],
+    "detail": "https://bunyang-alimi.com/centro/"
+  },
+  {
     "price": "분양가: 상담 시 안내",
-    "moveIn": "상담 시 확인",
-    "checked": "2026.11.03",
+    "moveIn": "2027년 12월 예정",
+    "checked": "2026.12.22",
     "status": "현장 안내",
     "id": "sharphigh",
     "name": "더샵 분당하이스트",
@@ -12783,8 +12846,8 @@ window.PORTAL_PROPERTIES=[
       "74㎡",
       "84㎡"
     ],
-    "builder": "더샵",
-    "img": "https://thesharphigh.taeboksolution.com/img_up/shop_pds/thesharphigh/build/option/sub01-011776242823.jpg",
+    "builder": "포스코이앤씨",
+    "img": "/outputs/portal/assets/bd-high-sky-thumb.webp",
     "intro": "신분당선·수인분당선 정자역 더블 역세권 · 분당 정자동 · 총 1,149세대 중 일반분양 143세대 · 66·74·84㎡ · 스카이라운지·스크린골프 커뮤니티",
     "highlights": [
       [
@@ -12801,7 +12864,7 @@ window.PORTAL_PROPERTIES=[
       ]
     ],
     "location": "경기도 성남시 분당구 정자동 90번지. 신분당선·수인분당선 정자역 도보권, 네이버·SK하이닉스·HD현대·두산 등 직주근접(일부 계획 포함).",
-    "typesNote": "66㎡ · 74㎡ · 84㎡ · 타입별 평면은 상담 시 안내 1688-5650",
+    "typesNote": "전용 66·74·84㎡ · 84㎡ 평면도 및 분양조건 안내",
     "sources": [
       [
         "더샵 분당하이스트 홈페이지",
@@ -12811,9 +12874,9 @@ window.PORTAL_PROPERTIES=[
     "links": [],
     "x": 60,
     "y": 58,
-    "sort": 33,
+    "sort": 1.2,
     "recommended": false,
-    "heroImg": "https://thesharphigh.taeboksolution.com/img_up/shop_pds/thesharphigh/build/option/sub01-011776242823.jpg",
+    "heroImg": "/outputs/portal/assets/bd-high-sky.webp",
     "planImg": "",
     "gallery": [],
     "plans": [],
@@ -12875,7 +12938,10 @@ window.PORTAL_PROPERTIES=[
       "정자동 더샵",
       "정자역 아파트",
       "분당 신축 아파트",
-      "정자동 신축 분양"
+      "정자동 신축 분양",
+      "분당더샵하이스트",
+      "느티마을4단지",
+      "더샵분당하이스트"
     ],
     "page": {
       "cls": "sh",
@@ -12883,7 +12949,7 @@ window.PORTAL_PROPERTIES=[
       "brand": "THE SHARP",
       "brandSmall": "분당하이스트",
       "hero": {
-        "img": "https://thesharphigh.taeboksolution.com/img_up/shop_pds/thesharphigh/build/option/sub01-011776242823.jpg",
+        "img": "/outputs/portal/assets/bd-high-sky.webp",
         "pos": "center 12%",
         "en": "THE SHARP BUNDANG HIGHEST",
         "title": [
@@ -13052,7 +13118,9 @@ window.PORTAL_PROPERTIES=[
         ]
       },
       "plansBefore": []
-    }
+    },
+    "mapAddress": "경기도 성남시 분당구 정자동 90",
+    "detail": "https://sharphigh.bunyang-alimi.com/"
   },
   {
     "price": "분양가: 10.3억~",
