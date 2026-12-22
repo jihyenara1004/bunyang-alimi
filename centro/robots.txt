@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://centro.bunyang-alimi.com/sitemap.xml

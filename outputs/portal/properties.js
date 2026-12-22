@@ -12825,7 +12825,7 @@ window.PORTAL_PROPERTIES=[
       "오리역",
       "구미동 더샵"
     ],
-    "detail": "https://bunyang-alimi.com/centro/"
+    "detail": "https://centro.bunyang-alimi.com/"
   },
   {
     "price": "분양가: 상담 시 안내",
