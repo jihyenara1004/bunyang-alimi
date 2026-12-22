@@ -1,9 +1,21 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "kakaoUrl": "https://pf.kakao.com/_ERxkFX",
   "source": "한국부동산원 청약홈",
   "coverage": "아파트·오피스텔/도시형/민간임대·무순위 최근 모집공고",
   "items": [
+    {
+      "id": "2026000651-2026000651",
+      "name": "영등포자이 디그니티(조합원 취소분)",
+      "region": "서울",
+      "type": "아파트",
+      "applyStart": "2027-01-04",
+      "applyEnd": "2027-01-06",
+      "winnerDate": "2027-01-12",
+      "confirmed": true,
+      "source": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancListView.do?houseNm=%EC%98%81%EB%93%B1%ED%8F%AC%EC%9E%90%EC%9D%B4+%EB%94%94%EA%B7%B8%EB%8B%88%ED%8B%B0%28%EC%A1%B0%ED%95%A9%EC%9B%90+%EC%B7%A8%EC%86%8C%EB%B6%84%29",
+      "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
+    },
     {
       "id": "2026000613-2026000613",
       "name": "장안 솔렌시아 아파트",
@@ -17,6 +29,18 @@
       "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
     },
     {
+      "id": "2026930052-2026930052",
+      "name": "평택지제역자이",
+      "region": "경기",
+      "type": "무순위",
+      "applyStart": "2026-12-28",
+      "applyEnd": "2026-12-28",
+      "winnerDate": "2027-01-04",
+      "confirmed": true,
+      "source": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancListView.do?houseNm=%ED%8F%89%ED%83%9D%EC%A7%80%EC%A0%9C%EC%97%AD%EC%9E%90%EC%9D%B4",
+      "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
+    },
+    {
       "id": "2026910330-2026910330",
       "name": "호반써밋 초량",
       "region": "부산",
@@ -26,6 +50,18 @@
       "winnerDate": "2026-12-31",
       "confirmed": true,
       "source": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancListView.do?houseNm=%ED%98%B8%EB%B0%98%EC%8D%A8%EB%B0%8B+%EC%B4%88%EB%9F%89",
+      "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
+    },
+    {
+      "id": "2026910327-2026910327",
+      "name": "해링턴 플레이스 문래",
+      "region": "서울",
+      "type": "무순위",
+      "applyStart": "2026-12-28",
+      "applyEnd": "2026-12-28",
+      "winnerDate": "2027-01-04",
+      "confirmed": true,
+      "source": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancListView.do?houseNm=%ED%95%B4%EB%A7%81%ED%84%B4+%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4+%EB%AC%B8%EB%9E%98",
       "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
     },
     {
