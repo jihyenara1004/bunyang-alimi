@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "kakaoUrl": "https://pf.kakao.com/_ERxkFX",
   "source": "한국부동산원 청약홈",
   "coverage": "아파트·오피스텔/도시형/민간임대·무순위 최근 모집공고",
@@ -26,6 +26,30 @@
       "winnerDate": "2027-01-12",
       "confirmed": true,
       "source": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancListView.do?houseNm=%EC%9E%A5%EC%95%88+%EC%86%94%EB%A0%8C%EC%8B%9C%EC%95%84+%EC%95%84%ED%8C%8C%ED%8A%B8",
+      "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
+    },
+    {
+      "id": "2026950104-2026950104",
+      "name": "선유 노블레르",
+      "region": "서울",
+      "type": "오피스텔",
+      "applyStart": "2026-12-29",
+      "applyEnd": "2027-01-05",
+      "winnerDate": "2027-01-08",
+      "confirmed": true,
+      "source": "https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do?houseNm=%EC%84%A0%EC%9C%A0+%EB%85%B8%EB%B8%94%EB%A0%88%EB%A5%B4",
+      "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
+    },
+    {
+      "id": "2026930054-2026930054",
+      "name": "동작 보라매역 프리센트",
+      "region": "서울",
+      "type": "무순위",
+      "applyStart": "2026-12-29",
+      "applyEnd": "2026-12-30",
+      "winnerDate": "2027-01-05",
+      "confirmed": true,
+      "source": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancListView.do?houseNm=%EB%8F%99%EC%9E%91+%EB%B3%B4%EB%9D%BC%EB%A7%A4%EC%97%AD+%ED%94%84%EB%A6%AC%EC%84%BC%ED%8A%B8",
       "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
     },
     {
