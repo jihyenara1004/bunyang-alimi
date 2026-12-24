@@ -1,6 +1,6 @@
 {
   "source": "sites/gdmetro/source.html",
-  "sourceSha256": "c4aba91775005cd0a72f74946cd9296cd3fdeaf2ff8d4f278017adb70662fc44",
+  "sourceSha256": "4ac19597a0ef5ea0c5d449dada8abd98f56d3518e697b5561adfb824020115e5",
   "files": [
     {
       "path": "outputs/portal/assets/gd-intro-day-20261123.png",
@@ -39,7 +39,7 @@
       "url": "https://bunyang-alimi.com/gdmetro/",
       "kind": "html",
       "contentType": "text/html; charset=utf-8",
-      "sha256": "2f7505a0b68cd67f11ab80f0156b2329edd50ffa6ac24e3a373dd5378d9987d3",
+      "sha256": "53e5ad797994a212d6b3dcd51559a87b3de2589e72e4f859c7aff6ddd9d22521",
       "bytes": 45824
     },
     {
@@ -49,7 +49,7 @@
       "url": "https://bunyang-alimi.com/outputs/portal/properties/gdmetro.html",
       "kind": "html",
       "contentType": "text/html; charset=utf-8",
-      "sha256": "2f7505a0b68cd67f11ab80f0156b2329edd50ffa6ac24e3a373dd5378d9987d3",
+      "sha256": "53e5ad797994a212d6b3dcd51559a87b3de2589e72e4f859c7aff6ddd9d22521",
       "bytes": 45824
     },
     {
@@ -59,8 +59,8 @@
       "url": "https://gdmetro.bunyang-alimi.com/",
       "kind": "html",
       "contentType": "text/html; charset=utf-8",
-      "sha256": "98c344865b91c020d37a2c5d512e7a60703249a73e21f3291359647722ddc472",
-      "bytes": 48520
+      "sha256": "3e7c0278454b889a46981066ba72aa04e51b8b761ae91b55db6de6ead23d7cf6",
+      "bytes": 48742
     }
   ]
 }

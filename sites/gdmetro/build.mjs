@@ -15,10 +15,11 @@ export function renderPages(source){
  if(source.includes('name="gd-source-sha256"'))throw Error('Edit source.html, not generated HTML');
  if(/<div[^>]*class="[^"]*detail-popup-layer/.test(source))throw Error('Automatic popup exists');
  const beforeForm=source.match(/<form\b[\s\S]*?<\/form>/g);
- let dedicated=source.replace(/<title>[\s\S]*?<\/title>/,'<title>GD메트로타워 | GD메트로타워 분양 상담</title>')
+ let dedicated=source.replace('</head>','<meta name="naver-site-verification" content="02a6c42f9a0a65e9f8c482e46437a9beb116ff8c" /><meta name="google-site-verification" content="rM7nFLtJcg_SPFJlVllXVOYA7WuTpY-bXYJ233hBPA8" /></head>')
+  .replace(/<title>[\s\S]*?<\/title>/,'<title>GD메트로타워 | 구로디지털단지역 오피스텔 분양정보</title>')
   .replaceAll('https://bunyang-alimi.com/gdmetro/',origin+'/')
   .replace('<meta property="og:site_name" content="분양알리미">','<meta property="og:site_name" content="GD메트로타워">')
-  .replace('<meta property="og:title" content="GD메트로타워 분양정보">','<meta property="og:title" content="GD메트로타워 | GD메트로타워 분양 상담">')
+  .replace('<meta property="og:title" content="GD메트로타워 분양정보">','<meta property="og:title" content="GD메트로타워 | 구로디지털단지역 오피스텔 분양정보">')
   .replace(/<link rel="(?:icon|apple-touch-icon)"[^>]*>/g,'')
   .replace('<meta name="theme-color" content="#e6007e">','<meta name="theme-color" content="#682431"><link rel="icon" href="/favicon.svg" type="image/svg+xml">');
  dedicated=dedicated.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':origin+'/#website',name:'GD메트로타워',alternateName:['GD메트로타워','GD METRO TOWER'],url:origin+'/'},{'@type':'WebPage','@id':origin+'/#webpage',url:origin+'/',name:'GD메트로타워 분양 상담',isPartOf:{'@id':origin+'/#website'}}]})}</script>`);
