@@ -94,6 +94,13 @@ body #project.property-detail{box-sizing:border-box;padding-inline:18px;overflow
 <script>
 const projectInfo=window.projectDirectory.find(p=>p.id===new URLSearchParams(location.search).get('site'));
 if(projectInfo){
+ // Point legacy project links to the same dedicated URL used by the directory.
+ if(/^https:\/\/[a-z0-9-]+\.bunyang-alimi\.com\/$/.test(projectInfo.detail)){
+  const canonical=document.createElement('link');
+  canonical.rel='canonical';
+  canonical.href=projectInfo.detail;
+  document.head.appendChild(canonical);
+ }
  const isSangok=projectInfo.id==='sangok';
  const hero=document.querySelector('.landscape');
  const visual=hero.querySelector('img');
