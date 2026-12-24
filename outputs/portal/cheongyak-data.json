@@ -5,6 +5,18 @@
   "coverage": "아파트·오피스텔/도시형/민간임대·무순위 최근 모집공고",
   "items": [
     {
+      "id": "2026000534-2026000534",
+      "name": "천안역 파크드림 리센트",
+      "region": "충남",
+      "type": "아파트",
+      "applyStart": "2027-01-18",
+      "applyEnd": "2027-01-20",
+      "winnerDate": "2027-01-26",
+      "confirmed": true,
+      "source": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancListView.do?houseNm=%EC%B2%9C%EC%95%88%EC%97%AD+%ED%8C%8C%ED%81%AC%EB%93%9C%EB%A6%BC+%EB%A6%AC%EC%84%BC%ED%8A%B8",
+      "note": "청약홈 모집공고 기준. 특별공급·순위별 접수일과 자격은 원문 공고를 확인하세요."
+    },
+    {
       "id": "2026000651-2026000651",
       "name": "영등포자이 디그니티(조합원 취소분)",
       "region": "서울",
