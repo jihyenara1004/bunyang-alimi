@@ -259,3 +259,87 @@ if (homeRegisterDialog) {
   homeRegisterDialog.addEventListener('click', event => { if (event.target === homeRegisterDialog) homeRegisterDialog.close(); });
   homeRegisterDialog.addEventListener('close', () => { if (location.hash === '#register') history.replaceState(history.state, '', location.pathname + location.search); });
 }
+
+;(() => {
+  const anchor = document.querySelector('.search-section');
+  if (!anchor || !document.querySelector('#featured') || document.querySelector('#visit-picks')) return;
+  const slides = [
+    ['ph1603','ph1603-building','남부터미널역 가까이','서초동 신축 25평형','공간 구성과 동선을 직접 확인하세요'],
+    ['dk','dk','용산역 생활권에서 만나는','도심 속 투룸','거실과 침실이 분리된 공간을 만나보세요'],
+    ['riverfront','rf-card','한강을 곁에 둔 김포','2,432세대 푸르지오','단지 배치와 평면도를 살펴보세요'],
+    ['insignia','ins-building-full','반포의 일상에 가까이','사평대로 12','인시그니아 반포의 공간을 만나보세요'],
+    ['luca831','luca-hero','강남역 생활권을 누리는','나만의 오피스텔','루카831 타입별 구조를 확인하세요']
+  ].filter(([id]) => properties.find(p => p.id === id)?.detail);
+  if (!slides.length) return;
+  const host = document.createElement('div');
+  host.id = 'visit-picks';
+  host.setAttribute('role','region');
+  host.setAttribute('aria-label','추천 모델하우스 방문예약');
+  anchor.after(host);
+  const root = host.attachShadow({mode:'open'});
+  root.innerHTML = `<style>
+  :host{display:block;width:min(1120px,92%);margin:26px auto 0;font-family:inherit;letter-spacing:-.5px}
+  *{box-sizing:border-box}
+  a{display:flex;align-items:center;position:relative;overflow:hidden;border-radius:18px;height:218px;text-decoration:none;color:#fff;background:linear-gradient(110deg,#193559,#101f38 70%,#234263);box-shadow:0 10px 24px #1128441c}
+  a:after{content:'';position:absolute;right:-72px;top:-94px;width:370px;height:370px;border-radius:50%;border:1px solid #efca8429;box-shadow:0 0 0 16px #e8c6820a,0 0 0 34px #e8c68209,0 0 0 54px #e8c68208;pointer-events:none}
+  picture{width:36%;height:100%;flex:none;position:relative;overflow:hidden;display:flex}
+  picture:before{content:'';position:absolute;inset:-20px;background:var(--image) center/cover;filter:blur(14px);opacity:.55}
+  img{position:relative;object-fit:contain;width:100%;height:100%}
+  .room{display:none}
+  .ph img:first-child{width:142px}
+  .ph .room{display:block;width:calc(100% - 142px);object-fit:cover}
+  section{padding:0 34px;flex:1;z-index:1}
+  small{font-size:14px;font-weight:600;color:#f4cf90}
+  b{display:block;font-size:clamp(23px,2.4vw,31px);margin:7px 0;line-height:1.28;letter-spacing:-1.4px}
+  p{font-size:15px;color:#dce6f1;margin:0}
+  span{display:flex;align-items:center;gap:9px;border-radius:99px;background:#f7d596;color:#122643;padding:15px 25px;font-size:17px;font-weight:700;margin-right:34px;z-index:1}
+  a:hover span{background:#fff1cd}
+  nav{display:flex;justify-content:center;align-items:center;margin:6px auto;gap:2px}
+  button{font:20px Arial;cursor:pointer;background:transparent;border:none;color:#243951;width:36px;height:36px;padding:0}
+  .dot{width:20px;display:grid;place-items:center}
+  .dot:before{content:'';width:8px;height:8px;border-radius:10px;background:#c7d0db}
+  [aria-current=true]{width:28px}
+  [aria-current=true]:before{width:24px;background:#842944}
+  #pause{font-size:14px}
+  @media(max-width:920px){a{display:grid;grid-template-columns:36% 1fr;grid-template-rows:auto auto;height:190px}picture{grid-row:1/3;width:100%}section{padding:0 14px;align-self:end}span{justify-self:start;align-self:start;font-size:14px;padding:9px 17px;margin:10px 0 0 14px}small,p{font-size:12px}b{font-size:21px}}
+  @media(max-width:640px){:host{margin-top:16px}a{height:184px;grid-template-columns:34% 1fr;border-radius:13px}.ph img:first-child{width:100%}.ph .room{display:none}section{padding:0 10px}b{font-size:clamp(15px,4.7vw,21px);letter-spacing:-.9px}small,p{font-size:11px}span{margin-left:10px;font-size:13px}a:after{right:-250px}p{line-height:1.4}}
+  </style><a><picture><img alt=""><img class="room" alt="서초 PH1603 실내" src="/outputs/portal/assets/ph1603-interior-01.jpg"></picture><section><small></small><b></b><p></p></section><span>자세히보기<svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2L8 6L4 10"/></svg></span></a><nav aria-label="배너 넘기기"></nav>`;
+  const el = s => root.querySelector(s);
+  let index=0,timer,playing=true;
+  function schedule(){
+    clearTimeout(timer);
+    if(playing && !document.hidden && root.activeElement!==el('a')) timer=setTimeout(()=>show(index+1),5000);
+  }
+  function button(label,text,action){
+    const btn=document.createElement('button');
+    btn.type='button';btn.setAttribute('aria-label',label);btn.textContent=text;
+    btn.onclick=action;el('nav').append(btn);return btn;
+  }
+  button('이전 현장','‹',()=>show(index-1));
+  const dots=slides.map(([id],k)=>{
+    const dot=button(properties.find(p=>p.id===id).name,'',()=>show(k));
+    dot.className='dot';return dot;
+  });
+  button('다음 현장','›',()=>show(index+1));
+  const pause=button('자동 전환 일시정지','Ⅱ',()=>{
+    playing=!playing;pause.textContent=playing?'Ⅱ':'▶';
+    pause.setAttribute('aria-label',playing?'자동 전환 일시정지':'자동 전환 재생');schedule();
+  });
+  pause.id='pause';
+  function show(k){
+    index=(k+slides.length)%slides.length;
+    const [id,file,line1,line2,detail]=slides[index], site=properties.find(p=>p.id===id);
+    el('a').href=site.detail;
+    el('picture').className=id==='ph1603'?'ph':'';
+    el('img').src='/outputs/portal/assets/'+file+'.jpg';
+    el('picture').style.setProperty('--image','url("'+el('img').src+'")');
+    el('small').textContent=site.area+'  |  '+site.name;
+    el('b').replaceChildren(line1,document.createElement('br'),line2);
+    el('p').textContent=detail;
+    dots.forEach((dot,n)=>dot.setAttribute('aria-current',String(index===n)));
+    schedule();
+  }
+  document.addEventListener('visibilitychange',schedule);
+  el('a').onfocus=()=>clearTimeout(timer);el('a').onblur=()=>setTimeout(schedule,0);
+  show(0);
+})();
