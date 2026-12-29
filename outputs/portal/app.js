@@ -53,7 +53,7 @@ document.addEventListener('error',event=>{
  image.replaceWith(label)
 },true);
 function thumb(p){return `<button type="button" class="property-thumb" data-detail="${p.id}" aria-label="${esc(p.name)} 상세페이지 열기">${p.img?`<img src="${p.img}" alt="${esc(p.name)} 현장 안내 이미지" loading="lazy">`:`<span class="project-tile">${esc(p.area)}</span>`}<span class="property-status">${p.status}</span></button>`}
-function summary(p){return `<div class="compact-content">${nameButton(p)}${promotion(p)}<p class="feature-text">${esc(p.tag)}</p><p class="spec-text">${esc(p.type)} · ${esc(p.area)}</p><p class="spec-text">${esc(p.sizes?.join(' · ')||'타입 안내 확인')}</p><div class="price-line"><strong>${esc(p.price==='상담문의'?'분양가 확인 중':p.price)}</strong><span>${p.priceNote?'부가세 별도':'현재 조건 확인'}</span></div></div>`}
+function summary(p){return `<div class="compact-content">${nameButton(p)}<p class="feature-text">${esc(p.tag)}</p><p class="spec-text">${esc(p.type)} · ${esc(p.area)}</p><p class="spec-text">${esc(p.sizes?.join(' · ')||'타입 안내 확인')}</p><div class="price-line"><strong>${esc(p.price==='상담문의'?'분양가 확인 중':p.price)}</strong><span>${p.priceNote?'부가세 별도':'현재 조건 확인'}</span></div></div>`}
 const card=p=>`<article class="compact-property">${thumb(p)}${summary(p)}</article>`;
 let propertyKind='';
 const projectKinds=['아파트','오피스텔','재개발','사무실·상가'];
