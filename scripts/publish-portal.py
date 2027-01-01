@@ -3,6 +3,8 @@ import concurrent.futures as futures
 import hashlib, json, mimetypes, os, re, subprocess, sys, time, urllib.request, urllib.parse
 from pathlib import Path
 BASE = 'a645542bbb403fbca11f889e63d1ea6e3a75b552'
+# Last successful full release (run 52432264697). Leave unrelated live edits alone.
+RELEASE = '77951d6ecf41e1fad790d3ec01a0b2d76e1f1ab1'
 MAIN = 'bunyang-alimi-site-801178768218'
 GD = 'gdmetro-site-801178768218'
 CF = {MAIN:'E32LEWGSB3SNIZ', GD:'E3M5DDZ45DY2F9'}
@@ -59,6 +61,10 @@ def compare(p):
     h=hashlib.sha1(b'blob '+str(len(current)).encode()+b'\0'+current).hexdigest()
     known={line.split()[0] for line in git('rev-list','--objects',BASE+'..HEAD','--',p).decode().splitlines()}
     known.update(line.split()[2] for line in git('ls-tree',BASE,'--',p).decode().splitlines())
+    if h not in known and p==P+'cheongyak-data.json':
+        # The public calendar also receives independent updates. Never overwrite drift.
+        print('::warning::Retained independently updated live calendar. Compare with repository before re-publishing.')
+        return None
     if h not in known: raise RuntimeError('Conflicting production edit: '+p)
     return p,{'IfMatch':obj['ETag']}
 def put(item):
@@ -102,7 +108,7 @@ def parallel(fn,items):
     with futures.ThreadPoolExecutor(max_workers=10) as pool: return list(pool.map(fn,items))
 def deploy():
     if sts.get_caller_identity()['Account']!='801178768218': raise ValueError('Wrong account')
-    changed={p for p in git('diff','--name-only','--no-renames','-z',BASE,'HEAD').decode().split('\0') if approved(p)}
+    changed={p for p in git('diff','--name-only','--no-renames','-z',RELEASE,'HEAD').decode().split('\0') if approved(p)}
     gd=[Path(p).read_text() for p in ('gdmetro/index.html',P+'properties/gdmetro.html',DED)]
     photos=lambda s:[x.removeprefix('https://bunyang-alimi.com/') for x in re.findall(r'<img\b[^>]*\bsrc="([^"]+)"',s.replace('src="/outputs/','src="outputs/'))]
     assert photos(gd[0])==photos(gd[1])==photos(gd[2]) and len(photos(gd[0]))>0

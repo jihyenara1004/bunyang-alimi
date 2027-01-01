@@ -6,8 +6,10 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://aptgallery.kr'
 APPLY = 'https://www.applyhome.co.kr/ai/aia/'
+CALENDAR = 'outputs/portal/cheongyak-data.json'
+NOTICE_PDFS = {'2026000608-2026000608': 'https://the-h-banpo124.com/assets/pdf/모집공고축약.pdf'}
 KST = dt.timezone(dt.timedelta(hours=9))
-NAV = '<a href="/#featured">분양정보</a><a href="/#map">분양지도</a><a href="/cheongyak/">청약일정</a><a href="/news/">분양뉴스</a><a href="/guide/">분양가이드</a>'
+NAV = '<a href="/#map">분양지도</a><a href="/#featured">분양정보</a><a href="/cheongyak/">청약일정</a><a href="/news/">분양뉴스</a><a href="/guide/">분양가이드</a>'
 
 def fetch(url):
     for attempt in range(3):
@@ -81,7 +83,8 @@ def parse_rows(page, kind, endpoint):
 
 def schedules():
     today=dt.datetime.now(KST).date()
-    begin=(today.replace(day=1)-dt.timedelta(days=62)).strftime('%Y%m')
+    # Include the current month and the preceding four announcement months.
+    begin=(today.replace(day=1)-dt.timedelta(days=93)).strftime('%Y%m')
     end=today.strftime('%Y%m')
     items={}
     for endpoint,kind in [('selectAPTLttotPblancListView.do','아파트'),('selectOtherLttotPblancListView.do','기타'),('selectAPTRemndrLttotPblancListView.do','무순위')]:
@@ -90,7 +93,9 @@ def schedules():
             query=urllib.parse.urlencode({'beginPd':begin,'endPd':end,'pageIndex':n})
             page=fetch(APPLY+endpoint+'?'+query)
             rows=parse_rows(page,kind,endpoint)
-            if not rows: break
+            if not rows:
+                if n==1: raise ValueError('Empty official feed: '+endpoint)
+                break
             signature=tuple(x['id'] for x in rows)
             if signature in seen: raise ValueError('Pagination repeated: '+endpoint)
             seen.add(signature)
@@ -100,6 +105,12 @@ def schedules():
         else: raise ValueError('Pagination limit reached')
     if not items: raise ValueError('No official notices received; keeping previous data')
     old=json.loads((ROOT/'outputs/portal/cheongyak-data.json').read_text(encoding='utf8'))
+    # Preserve hand-checked notices only while their official dates still agree.
+    for prior in old['items']:
+        key=prior['id']
+        if key in items and key in NOTICE_PDFS and prior['source']==NOTICE_PDFS[key]:
+            if all(items[key][field]==prior[field] for field in ('name','applyStart','applyEnd','winnerDate')):
+                items[key]={**prior,**items[key],'source':prior['source'],'note':prior['note']}
     return {'updated':today.isoformat(),'kakaoUrl':old.get('kakaoUrl',''), 'source':'한국부동산원 청약홈',
         'coverage':'아파트·오피스텔/도시형/민간임대·무순위 최근 모집공고',
         'items':sorted(items.values(),key=lambda x:(x['applyStart'],x['id']),reverse=True)}
@@ -181,10 +192,11 @@ def render(data):
         for section,title,items,isguide in [('news','부동산뉴스',data['news'],False),('guide','분양가이드',data['guides'],True)]:
             chunks.append(f'<section id="{section}" class="section editorial-home"><div class="section-heading"><h2>{title}</h2><a href="/{section}/" class="all-sites">전체보기</a></div><div class="editorial-grid">'+cards(items,isguide,6)+'</div></section>')
         css='<style id="editorial-home-style">.editorial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.editorial-card{padding:22px 0;border-bottom:1px solid #dce3ec;min-width:0}.editorial-card p{font-size:14px;color:#607189;margin:0 0 8px}.editorial-card h3{font-size:19px;line-height:1.55;margin:0;word-break:keep-all;overflow-wrap:anywhere}.editorial-card h3 a{color:#152b47;text-decoration:none}.editorial-card a:hover{text-decoration:underline}.editorial-home{scroll-margin-top:110px}@media(max-width:650px){.editorial-grid{grid-template-columns:1fr}.editorial-card h3{font-size:17px}}</style>'
-        text=re.sub(r'<style id="editorial-home-style">.*?</style>','',text,flags=re.S).replace('</head>',css+'</head>')
+        text,count=re.subn(r'<style id="editorial-home-style">.*?</style>',lambda _:css,text,flags=re.S)
+        if not count: text=text.replace('</head>',css+'</head>')
         marker='<!--SITE-LIST-START-->'
         if marker not in text: raise ValueError('Missing home insertion marker')
-        text=text.replace(marker,featured+mapblock+'<!--EDITORIAL-HOME-START-->'+''.join(chunks)+'<!--EDITORIAL-HOME-END-->'+weekly+marker,1)
+        text=text.replace(marker,mapblock+featured+'<!--EDITORIAL-HOME-START-->'+''.join(chunks)+'<!--EDITORIAL-HOME-END-->'+weekly+marker,1)
         text=text.replace('cheongyak.js?v=20261103-m15','cheongyak.js?v=20261213-sync')
         write(file,text)
 
@@ -192,12 +204,24 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--offline',action='store_true');args=p.parse_args()
     if args.offline:
         render(json.loads((ROOT/'scripts/content-snapshot.json').read_text(encoding='utf8')));return
-    # Gather and validate everything before changing any published files.
-    data=editorial(); calendar=schedules()
-    data['updated']=dt.datetime.now(KST).date().isoformat()
-    write('scripts/content-snapshot.json',json.dumps(data,ensure_ascii=False,indent=2)+'\n')
-    write('outputs/portal/cheongyak-data.json',json.dumps(calendar,ensure_ascii=False,indent=2)+'\n')
-    render(data)
-    print(f'Synced {len(data["news"])} news, {len(data["guides"])} full guides, {len(calendar["items"])} official notices')
+    refresh()
+
+def refresh():
+    calendar=schedules()
+    write(CALENDAR,json.dumps(calendar,ensure_ascii=False))
+    print(f'Synced {len(calendar["items"])} official notices')
+    # Failed editorial fetches or renders must not discard validated notices.
+    paths=['scripts/content-snapshot.json','news/index.html','guide/index.html','index.html','outputs/portal/index.html']
+    previous={p:(ROOT/p).read_bytes() for p in paths}
+    try:
+        data=editorial()
+        data['updated']=dt.datetime.now(KST).date().isoformat()
+        render(data)
+        write(paths[0],json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+        print(f'Synced {len(data["news"])} news, {len(data["guides"])} full guides')
+    except Exception as error:
+        for p,original in previous.items():
+            if (ROOT/p).read_bytes()!=original: (ROOT/p).write_bytes(original)
+        print(f'::warning::Kept previous news and guides ({type(error).__name__})')
 
 if __name__=='__main__': main()
