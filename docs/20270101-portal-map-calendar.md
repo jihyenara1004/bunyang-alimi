@@ -7,3 +7,5 @@
 - 수집 범위는 이번 달과 직전 네 달이다. 반포124는 청약홈 공고명과 일정이 일치하는 동안 확인된 공고 PDF와 상세 일정을 유지한다.
 - 배포 전 별도 복사본에서 scripts/sync-content.py와 scripts/test-content.py를 실행했다. 뉴스·가이드 수집 실패 중에도 청약홈 388건이 운영 JSON과 바이트 단위까지 일치했다. 메뉴 순서, 중복 검사, 가이드 본문, 반복 생성 검사 통과. 다음 정기 실행 결과는 Actions에서 확인한다.
 - 운영 확인 주소 https://bunyang-alimi.com/ 및 https://bunyang-alimi.com/cheongyak/ . 저장본은 GitHub main과 Google Drive의 분양알리미_최신 폴더에서 관리한다.
+
+- 첫 배포 https://github.com/jihyenara1004/bunyang-alimi/actions/runs/53118555482 성공. 브라우저에서 지도가 먼저 표시되나 청약일정이 지도 바로 뒤에 자동 삽입되는 것을 확인했다. 홈 요약을 분양정보 뒤에 삽입하도록 보완해 메뉴와 본문 모두 분양지도 → 분양정보 → 청약일정 → 분양뉴스 → 분양가이드 순서로 맞춘다.

@@ -1,4 +1,4 @@
-// 청약일정: /cheongyak/ 페이지(#cy-list)와 홈 요약 칸(#picks 뒤)을 같은 데이터(cheongyak-data.json)로 그림.
+// 청약일정: /cheongyak/ 페이지(#cy-list)와 홈 요약 칸(#featured 뒤)을 같은 데이터(cheongyak-data.json)로 그림.
 // 데이터 칸: name, region(서울·경기·인천·기타), type(아파트·오피스텔·무순위), address, units, applyStart, applyEnd, winnerDate(YYYY-MM-DD),
 //            confirmed(true=청약홈 공고 확인), rate(경쟁률 글자), source(청약홈 공고 주소), note
 (function(){
@@ -80,7 +80,7 @@ function initCalc(form){
 const list=document.getElementById('cy-list'),calc=document.getElementById('cc-form');
 
 function homeMode(d){
- const after=document.getElementById('map'),today=kst();if(!after)return;
+ const after=document.getElementById('featured') || document.getElementById('map'),today=kst();if(!after)return;
  // 홈에는 6곳만 보이고, "전체보기"는 청약일정 전체 페이지(/cheongyak/)로 이동. 그 아래에 청약 가점 계산 코너.
  const SHOW=6;
  const all=(d.items||[]).filter(it=>['soon','open','wait'].includes(status(it,today).key)).sort(order);

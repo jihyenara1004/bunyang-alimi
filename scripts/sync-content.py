@@ -197,7 +197,7 @@ def render(data):
         marker='<!--SITE-LIST-START-->'
         if marker not in text: raise ValueError('Missing home insertion marker')
         text=text.replace(marker,mapblock+featured+'<!--EDITORIAL-HOME-START-->'+''.join(chunks)+'<!--EDITORIAL-HOME-END-->'+weekly+marker,1)
-        text=text.replace('cheongyak.js?v=20261103-m15','cheongyak.js?v=20261213-sync')
+        text=text.replace('cheongyak.js?v=20261103-m15','cheongyak.js?v=20270101-map')
         write(file,text)
 
 def main():
