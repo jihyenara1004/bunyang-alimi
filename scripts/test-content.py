@@ -22,18 +22,24 @@ for page in ('news','guide','cheongyak','cheongyak/calculator'):
 for kind,expected in [('news',len(data['news'])),('guide',len(data['guides']))]:
  s=B((root/kind/'index.html').read_text(encoding='utf8'),'html.parser')
  assert len(s.select('.editorial-card'))==expected
- if kind=='guide':
-  packed=json.loads(s.select_one('#guide-data').string)
-  expected_guides=copy.deepcopy(data['guides'])
-  for entry in expected_guides: entry['body']=m.public_guide_body(entry['body'])
-  assert packed==expected_guides
-  for original,published in zip(data['guides'],packed):
+ entries=data['guides' if kind=='guide' else 'news']
+ articles=[x for x in entries if 'body' in x]
+ assert len({x['url'] for x in entries})==len(entries)
+ assert len({x['id'] for x in articles})==len(articles)
+ assert [x['date'] for x in entries]==sorted([x['date'] for x in entries],reverse=True)
+ for card,entry in zip(s.select('.editorial-card'),entries):
+  assert card.a['href']==m.article_url(entry,kind=='guide')
+ packed=json.loads(s.select_one('#'+kind+'-data').string)
+ expected_articles=copy.deepcopy(articles)
+ for entry in expected_articles: entry['body']=m.public_guide_body(entry['body'])
+ assert packed==expected_articles
+ for original,published in zip(articles,packed):
    source=B(original['body'],'html.parser');visible=B(published['body'],'html.parser')
    assert '아파트갤러리' not in visible.get_text() and '아파트 갤러리' not in visible.get_text()
    assert '1877-2027' not in visible.get_text()
    assert [x.get_text() for x in source.select('h1,h2,h3')]==[x.get_text() for x in visible.select('h1,h2,h3')]
    assert [x.get('src') for x in source.select('img')]==[x.get('src') for x in visible.select('img')]
-for x in data['guides']:
+for x in data['guides']+[n for n in data['news'] if 'body' in n]:
  s=B(x['body'],'html.parser');assert s.h1.get_text()==x['title']
  assert not s.select('script,iframe,form')
  assert not any(k.startswith('on') for el in s.find_all(True) for k in el.attrs)
@@ -57,3 +63,17 @@ with tempfile.TemporaryDirectory() as tmp:
  assert json.loads((testroot/m.CALENDAR).read_bytes())==calendar
  assert before==[(testroot/p.relative_to(root)).read_bytes() for p in paths]
 print('Calendar refresh independent of unavailable editorial feeds')
+
+# A failed article or an absent tab must not drop the archive or block the other feed.
+fixture=B('<main><a data-kind="news" href="/guide/broken/"></a><a data-kind="news" href="/guide/new-release/"></a><a data-kind="news" href="/guide/new-release/"></a></main>','html.parser')
+def fake_fetch(url):
+ if url==m.ORIGIN+'/guide/':return fixture
+ if url.endswith('/broken/'):raise ValueError('unavailable')
+ return B('<article class="article-wrap"><h1>Title with <span>space</span></h1><time datetime="2027-01-01"></time><div class="article-copy"><p>Body</p></div></article>','html.parser')
+with patch.object(m,'fetch',side_effect=fake_fetch),patch('builtins.print'):
+ result=m.editorial()
+ assert result['guides']==data['guides']
+ assert sum(n.get('id')=='new-release' for n in result['news'])==1
+ assert all(n in result['news'] for n in data['news'])
+ assert next(n for n in result['news'] if n.get('id')=='new-release')['title']=='Title with space'
+print('News, guides and archived links validated independently')
