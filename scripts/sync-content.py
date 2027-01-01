@@ -58,7 +58,7 @@ def read_entry(link,kind):
     for el in article.select('.ig-car'):
         el.decompose()
     for el in article.select('.article-copy p'):
-        if re.search(r'@aptgallery\.kr|1877[- ]?2027',el.get_text(),re.I) and not el.select_one('.btn-call'):
+        if re.search(r'@aptgallery\.kr',el.get_text(),re.I) and not el.select_one('.btn-call'):
             el.decompose()
     entry={'id':match[1],'title':title,'date':date,'url':url,'body':article_body(page)}
     if kind=='news':
@@ -190,24 +190,45 @@ def listing_cards(items,guide=False):
     rows=''.join(out)
     return '<table class="guide-board" aria-label="분양가이드 목록"><thead><tr><th scope="col">번호</th><th scope="col">주제</th><th scope="col">제목</th><th scope="col">작성일</th></tr></thead><tbody>'+rows+'</tbody></table>' if guide else rows
 
-def public_guide_body(body):
+def article_links(data):
+    return {entry['url']:article_url(entry,kind=='guides')
+            for kind in ('news','guides') for entry in data[kind] if 'body' in entry}
+
+def public_guide_body(body,links=None):
     article=BeautifulSoup(body,'html.parser')
     for text in article.find_all(string=True):
-        if '아파트갤러리' not in text and '아파트 갤러리' not in text: continue
         cleaned=re.sub(r'아파트\s*갤러리에서[^.]*\.', '', str(text))
         cleaned=re.sub(r'아파트\s*갤러리\s*·?\s*', '', cleaned)
-        text.replace_with(cleaned)
-    for a in article.select('a.btn-call'):
-        if '1877-2027' in a.get_text():
-            a.clear();a.string='1688-5650';a['href']='tel:16885650'
-        elif '관심고객' in a.get_text():
-            a['href']='/#register';a.attrs.pop('target',None)
+        cleaned=re.sub(r'(?<!\d)1877[\s.-]*2027(?!\d)', '1688-5650', cleaned)
+        if cleaned!=str(text): text.replace_with(cleaned)
+    for a in article.select('a'):
+        href=a.get('href','')
+        if '관심고객' in a.get_text() or href.endswith('#contact'):
+            a['href']='/#register'
+        elif href.startswith('tel:') or '1688-5650' in a.get_text():
+            a.string='1688-5650'
+            a['href']='tel:16885650'
+        elif urllib.parse.urlsplit(href).hostname=='aptgallery.kr':
+            a['href']=(links or {}).get(href,'/guide/')
+        else:
+            continue
+        a.attrs.pop('target',None)
+    for paragraph in article.select('.article-copy p'):
+        if '1688-5650' in paragraph.get_text() and not paragraph.find('a'):
+            for text in paragraph.find_all(string=re.compile('1688-5650')):
+                left,_,right=str(text).partition('1688-5650')
+                call=article.new_tag('a',href='tel:16885650')
+                call.string='1688-5650'
+                text.replace_with(left,call,right)
     return str(article)
 
 def render(data):
     data=copy.deepcopy(data)
+    links=article_links(data)
     for entry in data['guides']+data['news']:
-        if 'body' in entry: entry['body']=public_guide_body(entry['body'])
+        if 'body' in entry:
+            entry['body']=public_guide_body(entry['body'],links)
+            entry['url']=links[entry['url']]
     template=(ROOT/'scripts/editorial-template.html').read_text(encoding='utf8')
     for section,title in [('news','부동산뉴스'),('guide','분양가이드')]:
         items=data['news' if section=='news' else 'guides']

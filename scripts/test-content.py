@@ -31,12 +31,16 @@ for kind,expected in [('news',len(data['news'])),('guide',len(data['guides']))]:
   assert card.a['href']==m.article_url(entry,kind=='guide')
  packed=json.loads(s.select_one('#'+kind+'-data').string)
  expected_articles=copy.deepcopy(articles)
- for entry in expected_articles: entry['body']=m.public_guide_body(entry['body'])
+ for entry in expected_articles:
+  entry['body']=m.public_guide_body(entry['body'],m.article_links(data))
+  entry['url']=m.article_url(entry,kind=='guide')
  assert packed==expected_articles
  for original,published in zip(articles,packed):
    source=B(original['body'],'html.parser');visible=B(published['body'],'html.parser')
    assert '아파트갤러리' not in visible.get_text() and '아파트 갤러리' not in visible.get_text()
-   assert '1877-2027' not in visible.get_text()
+   assert '1877-2027' not in visible.get_text() and '@aptgallery' not in visible.get_text()
+   assert not visible.select('a[href*="aptgallery.kr"]')
+   assert all(a['href']=='tel:16885650' for a in visible.select('a[href^="tel:"]'))
    assert [x.get_text() for x in source.select('h1,h2,h3')]==[x.get_text() for x in visible.select('h1,h2,h3')]
    assert [x.get('src') for x in source.select('img')]==[x.get('src') for x in visible.select('img')]
 for x in data['guides']+[n for n in data['news'] if 'body' in n]:
@@ -77,3 +81,6 @@ with patch.object(m,'fetch',side_effect=fake_fetch),patch('builtins.print'):
  assert all(n in result['news'] for n in data['news'])
  assert next(n for n in result['news'] if n.get('id')=='new-release')['title']=='Title with space'
 print('News, guides and archived links validated independently')
+
+sample=B(m.public_guide_body('<div class="article-copy"><p>아파트갤러리 분양 상담 1877-2027</p></div>'),'html.parser')
+assert sample.a['href']=='tel:16885650' and sample.get_text(strip=True).endswith('1688-5650')
