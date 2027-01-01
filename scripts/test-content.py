@@ -22,6 +22,9 @@ for page in ('news','guide','cheongyak','cheongyak/calculator'):
 for kind,expected in [('news',len(data['news'])),('guide',len(data['guides']))]:
  s=B((root/kind/'index.html').read_text(encoding='utf8'),'html.parser')
  assert len(s.select('.editorial-card'))==expected
+ share=s.select('main > #article + #article-share[hidden]')
+ assert len(share)==1 and share[0].button.get_text(strip=True)=='링크 복사'
+ assert share[0].p.get_text(' ',strip=True)=='이 글이 도움이 되셨나요? 가족이나 친구에게도 공유해 주세요.'
  entries=data['guides' if kind=='guide' else 'news']
  articles=[x for x in entries if 'body' in x]
  assert len({x['url'] for x in entries})==len(entries)
@@ -84,3 +87,8 @@ print('News, guides and archived links validated independently')
 
 sample=B(m.public_guide_body('<div class="article-copy"><p>아파트갤러리 분양 상담 1877-2027</p></div>'),'html.parser')
 assert sample.a['href']=='tel:16885650' and sample.get_text(strip=True).endswith('1688-5650')
+
+sample='<article class="article-wrap"><div class="article-copy"><p>저장해 두고, 전세 구하는 가족이나 친구에게 보내 주세요.</p><p>※ 실제 대출 금액은 은행 심사로 정해집니다.</p><p>※ 표지는 AI로 만든 이미지입니다.</p></div></article>'
+assert B(m.public_guide_body(sample),'html.parser').get_text(strip=True)=='※ 실제 대출 금액은 은행 심사로 정해집니다.'
+assert 'AI로 만든 이미지' in m.public_guide_body(sample.replace('<article class="article-wrap">','<article class="article-wrap"><img src="/cover.jpg">'))
+print('Share banner and disclaimer preservation passed')

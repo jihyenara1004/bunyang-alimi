@@ -196,6 +196,14 @@ def article_links(data):
 
 def public_guide_body(body,links=None):
     article=BeautifulSoup(body,'html.parser')
+    # Only remove standalone social prompts and AI cover notes from text-only posts.
+    for paragraph in article.select('.article-copy p'):
+        text=re.sub(r'\s+', ' ', paragraph.get_text(' ',strip=True))
+        if paragraph.find(['img','a']): continue
+        prompt=re.fullmatch(r'(?:저장해\s*두고,? [^.?!]*|[^.?!]*떠오르면 )보내\s*주세요[.!]?',text)
+        cover=re.fullmatch(r'[※&]?\s*표지는\s*AI로\s*만든\s*이미지(?:입니다|로 실제 (?:단지|세대)와 (?:다릅니다|달라요))[.!]?',text,re.I)
+        if prompt or (cover and not article.select_one('.article-wrap img')):
+            paragraph.decompose()
     for text in article.find_all(string=True):
         cleaned=re.sub(r'아파트\s*갤러리에서[^.]*\.', '', str(text))
         cleaned=re.sub(r'아파트\s*갤러리\s*·?\s*', '', cleaned)
