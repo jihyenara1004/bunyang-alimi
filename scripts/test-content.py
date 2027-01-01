@@ -40,6 +40,7 @@ for kind,expected in [('news',len(data['news'])),('guide',len(data['guides']))]:
  assert packed==expected_articles
  for original,published in zip(articles,packed):
    source=B(original['body'],'html.parser');visible=B(published['body'],'html.parser')
+   assert '⚠' not in visible.get_text()
    assert '아파트갤러리' not in visible.get_text() and '아파트 갤러리' not in visible.get_text()
    assert '1877-2027' not in visible.get_text() and '@aptgallery' not in visible.get_text()
    assert not visible.select('a[href*="aptgallery.kr"]')
@@ -92,3 +93,6 @@ sample='<article class="article-wrap"><div class="article-copy"><p>저장해 두
 assert B(m.public_guide_body(sample),'html.parser').get_text(strip=True)=='※ 실제 대출 금액은 은행 심사로 정해집니다.'
 assert 'AI로 만든 이미지' in m.public_guide_body(sample.replace('<article class="article-wrap">','<article class="article-wrap"><img src="/cover.jpg">'))
 print('Share banner and disclaimer preservation passed')
+
+markers='<div class="article-copy"><p>⚠️ 확인</p><table><tr><th>⚠ 주의점</th></tr></table><p>✅ 유지</p></div>'
+assert B(m.public_guide_body(markers),'html.parser').get_text('|',strip=True)=='✅ 확인|✅ 주의점|✅ 유지'

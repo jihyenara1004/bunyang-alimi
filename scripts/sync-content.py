@@ -208,6 +208,7 @@ def public_guide_body(body,links=None):
         cleaned=re.sub(r'아파트\s*갤러리에서[^.]*\.', '', str(text))
         cleaned=re.sub(r'아파트\s*갤러리\s*·?\s*', '', cleaned)
         cleaned=re.sub(r'(?<!\d)1877[\s.-]*2027(?!\d)', '1688-5650', cleaned)
+        cleaned=re.sub(r'⚠[\ufe0e\ufe0f]?', '✅', cleaned)
         if cleaned!=str(text): text.replace_with(cleaned)
     for a in article.select('a'):
         href=a.get('href','')
